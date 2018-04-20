@@ -30,3 +30,104 @@ Include ChatEngine
 ### Automagic PubNub Setup
 
 [![automated-chatengine-setup](https://user-images.githubusercontent.com/794617/39043196-6a8f92a0-4495-11e8-957a-a3347878dc72.png)](https://chat-engine-setup.pubnub.com)
+
+### Quick Setup
+
+Follow the instructions below to create a simple chat lobby where you can see who's online and invite one another to private chats.
+
+#### CONNECTION
+
+First, we need to connect to [ChatEngine](reference-chatengine) via [ChatEngine.connect](reference-chatengine#connect). The values input into [ChatEngine.connect](reference-chatengine#connect) create a new [User](reference-user) called [Me](reference-me) that this client will act as.
+```objc
+self.client.connect(@"serhii").state(@{  "team": @"red" }).perform();
+```
+
+This will connect to [ChatEngine](reference-chatengine) with [Me.uuid](reference-me#uuid) equal to `serhii` a [Me.state](reference-me#state) of `@{ @"team": @"red" }`.
+
+#### THE $.READY EVENT
+
+Because [ChatEngine](reference-chatengine) must do some work to connect to the server, we must wait for it to respond before working with [Chats](reference-chat) and [Users](reference-user).
+
+When [ChatEngine](reference-chatengine) is ready, it will emit [$.ready](reference-chatengine#event-ready). We can subscribe to this event with [ChatEngine.on](reference-chatengine#on).
+```objc
+self.client.on(@"$.ready", ^(CENMe *me) {
+    NSLog(@"ChatEngine ready to go!");
+});
+```
+
+The `$` represents a `system` event. You can read more about system events in the tutorial on [Namespaces](namespaces). You can subscribe to all system events via `self.client.on(@"$.*")`, read more in the tutorial on [Wildcards](wildcards).  
+
+#### ME
+
+When [ChatEngine.on](reference-chatengine#on) is fired, [Me](reference-me) is supplied.  
+```objc
+self.client.connect(@"serhii").state(@{  "team": @"red" }).perform();
+
+self.client.on(@"$.ready", ^(CENMe *me) {
+    self.me = me; // serhii
+});
+```
+
+All calls made to [ChatEngine](reference-chatengine) are made on behalf of [Me](reference-me).
+
+#### CHATS
+
+Let's create [Chat](reference-chat) for us to join. We'll make a [Chat](reference-chat) through which our users can communicate.
+```objc
+CENChat *lobby = self.client.Chat(@"lobby").create();
+```
+
+This will create a new [Chat](reference-chat). We'll be connected to it automatically.  
+
+#### USERS
+
+So how do we see other other people online? Well [Me](reference-me) is automatically recorded as joining our [Chat](reference-chat), and any other person who runs this program will see `serhii` as a [user](reference-user) online on the [Chat](reference-chat).
+
+You can get a list of online users via [Chat.users](reference-chat#users).   
+```objc
+NSLog(@"Users: %@", lobby.users);
+```
+
+Will output:
+```objc
+{
+    "serhii": <CENUser::0x000000 uuid: 'serhii'; state set: NO>
+}
+```
+
+If we were to open another window and connect as `stephen`, we would see `stephen` in `lobby.users`.
+```objc
+self.client.connect(@"stephen").state(@{  "team": @"blue" }).perform();
+```
+
+Let's chat with `stephen`.
+
+#### SENDING MESSAGES
+
+In order to chat, all we need to do is use the [Chat.emit](reference-chat#emit) method to send a message over the internet to all other clients who have the program running.
+```objc
+lobby.emit(@"message").data(@{ @"text": @"hey" }).perform();
+```
+
+`message` is an event name that is just a string identifier. It helps us tell the difference between different events. See [Events Namespaces](namespaces) and [Wildcards](wildcards) for more.
+
+`data` accept `NSDictionary` which represent the `message` payload. This data is sent over the internet to all subscribing parties.
+
+#### LISTENING FOR MESSAGES
+
+We can get notified a new message by using [Chat.on](reference-chat#on). The `text` value is available as `payload[CENEventData.data][@"text"]`.   
+```objc
+lobby.on(@"message", ^(NSDictionary *payload) {
+    NSLog(@"Greetings: %@", payload[CENEventData.data][@"text"]);
+});
+```
+
+We can also get the [User](reference-user) that sent the `message` and the [Chat](reference-chat) the message was sent to. For more on this, see [Event Payload](event-payload). 
+```objc
+lobby.on(@"message", ^(NSDictionary *payload) {
+    CENChat *chat = payload[CENEventData.chat];
+    CENUser *sender = payload[CENEventData.sender];
+
+    NSLog(@"%@ sent a message to %@ with value: %@", sender.uuid, chat.name, payload[CENEventData.data]);
+});
+```
