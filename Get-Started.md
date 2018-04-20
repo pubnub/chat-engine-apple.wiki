@@ -131,3 +131,43 @@ lobby.on(@"message", ^(NSDictionary *payload) {
     NSLog(@"%@ sent a message to %@ with value: %@", sender.uuid, chat.name, payload[CENEventData.data]);
 });
 ```
+
+#### STATE
+
+But hey, what if we want more information about the user that sent the `message`. Remember how we supplied `@{ @"team": @"red" }` during [ChatEngine.connect](reference-chatengine#connect)?  
+```objc
+self.client.connect(@"serhii").state(@{  "team": @"red" }).perform();
+```
+
+We can get that value with [User.state](reference-user#state). This value will be the same on every machine because state is synced between everybody.  
+```objc
+lobby.on(@"message", ^(NSDictionary *payload) {
+    CENUser *sender = payload[CENEventData.sender];
+
+    NSLog(@"%@ sent a message: %@", sender.uuid, payload[CENEventData.data][@"text"]);
+    NSLog(@"the are on '%@' team", sender.state[@"team"]);
+});
+```
+
+#### PRIVATE CHAT
+What if we want to invite `stephen` into a private chat? We can find `stephen` from our list of users in the lobby. See [Chat.users](reference-chat#users).
+
+We can use `stephen`'s uuid to get his [User](reference-user).
+```objc
+CENUser *stephen = lobby.users[@"stephen"];
+```
+
+Ok, let's make a new chat and invite him to it. We'll create a new [Chat](reference-chat) and then fire the [Chat.invite](reference-chat#invite) which invites a [User](reference-user) to a [Chat](reference-chat).
+```objc
+CENChat *privateChat = self.client.Chat(@"private").private(YES).create();
+privateChat.invite(stephen);
+```
+
+So how does `stephen` know that he got invited? [Chat.invite](reference-chat#invite) sends `stephen` a direct message that nobody else can see over a special [Chat](reference-chat) called [User.direct](reference-user#direct).
+
+`stephen` can find out when someone invites him by subscribing to the `$.invite` event via [Me.direct](reference-me#direct). The key for the new chat that we created is available as `payload[CENEventData.data][@"channel"]`.
+```objc
+me.direct.on(@"$.invite", ^(NSDictionary *payload) {
+    CENChat *privateChat = self.client.Chat(payload[CENEventData.data][@"channel"]).create();
+});
+```
