@@ -199,4 +199,4 @@ pluginChat.emit(@"This is some *markdown* **for sure**.").perform();
 
 The markdown plugin will parse markdown and replace it as **NSAttributedString**.  
   
-Check out the tutorials on [Plugins](plugins) and how [Build a Plugin](build-a-plugin).
+Check out the tutorials on [Plugins](concepts-plugins) and how [Build a Plugin](build-a-plugin).
