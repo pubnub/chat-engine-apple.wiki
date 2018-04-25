@@ -1,5 +1,5 @@
 * [Home](home)
 * [Getting Started](get-started)
-* [Reference]
+* Reference
   * [CENObject](reference-object)
   * [CENEventEmitter](reference-emitter)
