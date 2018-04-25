@@ -2,7 +2,7 @@ The [ChatEngine](reference-chatengine) object is `CENEventEmitter` subclass. Con
 
 ### METHODS
 
-[`off(NSString *event, id handler)`](#off)  
+<p id="off">[`off(NSString *event, id handler)`](#off)</p>  
 Stop a handler block from listening to an event.  
 
 #### EXAMPLE
@@ -25,7 +25,7 @@ object.off(@"event", self.eventHandlingBlock);
 | `handler` | id       | Reference on same handler block which has been used with `on()` or `onAny`. |  
 
 
-[`on(NSString *event, id handler)`](#on)  
+<p id="on">[`on(NSString *event, id handler)`](#on)</p>  
 Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
 
 #### EXAMPLE
@@ -72,7 +72,7 @@ self.client.on(@"event.*", ^(NSString *event, id emitter, NSDictionary *payload)
 | `handler` | id       | The handler block to run when the event is emitted. |  
 
 
-[`onAny(void(^)(NSString *event, NSDictionary *payload))`](#onany)  
+<p id="onAny">[`onAny(void(^)(NSString *event, NSDictionary *payload))`](#onany)</p>  
 Listen for any event on this object and fire a handler block when it's emitted.  
 
 #### EXAMPLE
@@ -99,7 +99,7 @@ self.client.onAny(^(NSString *event, id emitter, NSDictionary *payload) {
 | `handler` | id       | The handler block to run when any event is emitted. First parameter. |  
 
 
-[`once(NSString *event, id handler)`](#once)  
+<p id="once">[`once(NSString *event, id handler)`](#once)</p>  
 Listen for an event and only fire the handler block a single time.  
 
 #### EXAMPLE
