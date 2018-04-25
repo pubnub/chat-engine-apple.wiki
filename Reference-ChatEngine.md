@@ -6,7 +6,7 @@
 
 <a id="chat"/>
 
-[` - (CENChatBuilderInterface *)Chat`](#chat)  
+[` - Chat`](#chat)  
 Property provide access to builder which allow create or fetch [chat](reference-chat). `create()` API will instantiate new [Chat](reference-chat) instance, or returns an existing instance if chat has already been created.
 
 
