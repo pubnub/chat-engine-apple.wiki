@@ -76,7 +76,7 @@ self.client.on(@"event.*", ^(NSString *event, id emitter, NSDictionary *payload)
 | `handler` | id       | The handler block to run when the event is emitted. |  
 
 
-<br/><br/><a id="onAny"/>
+<br/><br/><a id="onany"/>
 
 `onAny(void(^)(NSString *event, NSDictionary *payload))`  
 Listen for any event on this object and fire a handler block when it's emitted.  
