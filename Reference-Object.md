@@ -30,3 +30,14 @@ Listen for any event on this object and fire a handler block when it's emitted.
 Inherited from: [Emitter.once](reference-emitter#once)  
 Listen for an event and only fire the handler block a single time.  
  
+<br/><a id="plugin"/>
+
+`plugin(id plugin)`  
+Tutorials: [Plugins](concepts-plugin)  
+Binds a plugin to this object.  
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+| --------- | -------- | ----------- |
+| `plugin ` | id       | The plugin class or identifier. |
