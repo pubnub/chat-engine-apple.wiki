@@ -6,7 +6,7 @@
 
 <a id="constructor"/>
 
-`+ (instancetype)clientWithConfiguration:(CENConfiguration *)configuration`  
+[`+ (instancetype)clientWithConfiguration:(CENConfiguration *)configuration`](#constructor)  
 Create and configure new [ChatEngine](reference-chatengine) client instance with pre-defined configuration.  
 
 #### EXAMPLE
@@ -25,7 +25,8 @@ self.client = [CENChatEngine clientWithConfiguration:configuration];
 
 <br/><br/><a id="chat"/>
 
-[`- (CENChat *)Chat().name(NSString *).private(BOOL).autoConnect(BOOL).meta(NSDictionary *).group(NSString *).create()`](#chat)
+[`- (CENChat *)Chat().name(NSString *).private(BOOL).autoConnect(BOOL)
+   .meta(NSDictionary *).group(NSString *).create()`](#chat)
 [`- (CENChat *)Chat().name(NSString *).private(BOOL).get()`](#chat)  
 Creates a new [Chat](reference-chat) instance, or returns an existing instance if chat has already been created.
 
