@@ -4,7 +4,7 @@ Base class for all [ChatEngine](reference-chatengine) objects which provide supp
 
 * [Emitter](reference-emitter)  
 
-### Method
+### Methods
 
 <a id="off"/>
 
