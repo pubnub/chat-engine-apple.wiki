@@ -26,8 +26,8 @@ object.off(@"event", self.eventHandlingBlock);
 | `event`   | NSString | The event name. |
 | `handler` | id       | Reference on same handler block which has been used with `on()` or `onAny`. |  
 
-<br/><br/>
-<a id="on"/>
+
+<br/><br/><a id="on"/>
 
 `on(NSString *event, id handler)`  
 Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
@@ -76,7 +76,7 @@ self.client.on(@"event.*", ^(NSString *event, id emitter, NSDictionary *payload)
 | `handler` | id       | The handler block to run when the event is emitted. |  
 
 
-<a id="onAny"/>
+<br/><br/><a id="onAny"/>
 
 `onAny(void(^)(NSString *event, NSDictionary *payload))`  
 Listen for any event on this object and fire a handler block when it's emitted.  
@@ -105,7 +105,7 @@ self.client.onAny(^(NSString *event, id emitter, NSDictionary *payload) {
 | `handler` | id       | The handler block to run when any event is emitted. First parameter. |  
 
 
-<a id="once"/>
+<br/><br/><a id="once"/>
 
 `once(NSString *event, id handler)`  
 Listen for an event and only fire the handler block a single time.  
