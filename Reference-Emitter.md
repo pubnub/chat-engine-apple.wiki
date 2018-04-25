@@ -2,7 +2,7 @@ The [ChatEngine](reference-chatengine) object is `CENEventEmitter` subclass. Con
 
 ### METHODS
 
-<p id="off">[`off(NSString *event, id handler)`](#off)</p>  
+<h1 id="off" />[`off(NSString *event, id handler)`](#off)  
 Stop a handler block from listening to an event.  
 
 #### EXAMPLE
