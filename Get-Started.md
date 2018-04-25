@@ -173,3 +173,30 @@ me.direct.on(@"$.invite", ^(NSDictionary *payload) {
     invitedChat.emit(@"message").data(@{ @"text": @"hello everybody!" }).perform();
 });
 ```
+
+#### USING PLUGINS
+What if we want to support [Markdown](https://en.wikipedia.org/wiki/Markdown) in our messages? We can use a ChatEngine plugin. Plugins are loaded via the [Chat.plugin](reference-chat#plugin), [User.plugin](reference-user#plugin), [Me.plugin](reference-me#plugin), or [ChatEngine.proto](reference-chatengine#proto).  
+First, we need to add corresponding plugin to `Podfile`:  
+```ruby
+pod 'CENChatEngine/Plugin/Markdown'
+```  
+
+Import plugin into file, where [Chat](reference-chat) will be created and plugin registered:  
+```objc
+#import <CENChatEngine/CENMarkdownPlugin.h>
+```
+  
+Then we create a new [Chat](reference-chat) and attach the plugin to it via [Chat.plugin](reference-chat#plugin).
+```objc
+CENChat *pluginChat = self.client.Chat(@"markdown-chat").create();
+pluginChat.plugin([CENMarkdownPlugin class]).store();
+```  
+
+And now, when someone sends a message via [Chat.emit](reference-chat#emit)...
+```objc
+pluginChat.emit(@"This is some *markdown* **for sure**.").perform();
+```
+
+The markdown plugin will parse markdown and replace it as **NSAttributedString**.  
+  
+Check out the tutorials on [Plugins](plugins) and how [Build a Plugin](build-a-plugin).
