@@ -52,6 +52,6 @@ CENChat *chat = self.client.Chat().name(@"lobby").get();
 | `autoConnect` | BOOL         | optional   | Whether chat should start receive updates on creation or not.<br/>If set to `YES`, [ChatEngine](reference-chatengine) will subscribe for real-time updates after chat instance will be created.<br/>**Default:** `YES` |  
 | `meta `       | NSDictionary | optional   | Reference on meta data which should be appended to created [chat](reference-chat).<br/>This option require to set
 `enableMeta` to `YES` in [CENConfiguration](reference-configuration) which used for [ChatEngine](reference-chatengine) configuration.  |  
-| `group `       | NSString     | optional   | Chat(s) aggregation group name. Available values descrived by [CENChatGroup](reference-structure-chat-groups) structure<br/>**Default:** `custom`.  |  
+| `group `       | NSString     | optional   | Chat(s) aggregation group name. Available values descrived by [this](reference-structure-chat-groups) structure<br/>**Default:** `custom`.  |  
 
 All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).
