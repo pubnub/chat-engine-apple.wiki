@@ -26,7 +26,7 @@ object.off(@"event", self.eventHandlingBlock);
 | `event`   | NSString | The event name. |
 | `handler` | id       | Reference on same handler block which has been used with `on()` or `onAny`. |  
 
-
+<br/><br/><br/>
 <a id="on"/>
 
 `on(NSString *event, id handler)`  
