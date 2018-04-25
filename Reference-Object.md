@@ -33,7 +33,7 @@ Listen for an event and only fire the handler block a single time.
 <br/><a id="plugin"/>
 
 `plugin(id plugin)`  
-Tutorials: [Plugins](concepts-plugin)  
+Tutorials: [Plugins](concepts-plugins)  
 Binds a plugin to this object.  
 
 #### PARAMETERS
