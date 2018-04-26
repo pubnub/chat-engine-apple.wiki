@@ -10,7 +10,7 @@ Stop a handler block from listening to an event.
 #### PARAMETERS
 
 | Name      | Type     | Description |
-| --------- | -------- | ----------- |
+|:---------:|:--------:| ----------- |
 | `event`   | NSString | The event name. |
 | `handler` | id       | Reference on same handler block which has been used with `on()` or `onAny`. |  
 
@@ -35,7 +35,7 @@ Listen for a specific event and fire a handler block when it's emitted. Supports
 #### PARAMETERS
 
 | Name      | Type     | Description |
-| --------- | -------- | ----------- |
+|:---------:|:--------:| ----------- |
 | `event`   | NSString | The event name. |
 | `handler` | id       | The handler block to run when the event is emitted. |  
 
@@ -84,7 +84,7 @@ Listen for any event on this object and fire a handler block when it's emitted.
 #### PARAMETERS
 
 | Name      | Type     | Description |
-| --------- | -------- | ----------- |
+|:---------:|:--------:| ----------- |
 | `handler` | id       | The handler block to run when any event is emitted. First parameter. |  
 
 #### EXAMPLE
@@ -113,7 +113,7 @@ Listen for an event and only fire the handler block a single time.
 #### PARAMETERS
 
 | Name      | Type     | Description |
-| --------- | -------- | ----------- |
+|:---------:|:--------:| ----------- |
 | `event`   | NSString | The event name. |
 | `handler` | id       | The handler block to run once. |  
 
