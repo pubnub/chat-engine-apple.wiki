@@ -131,13 +131,50 @@ Connect to realtime service and create instance of [Me](reference-me).
 
 #### PARAMETERS
 
+Next parameters can be passed to builder:  
+
 | Name    | Type         | Attributes | Description |
 |:-------:|:------------:|:----------:| ----------- |  
-| `configuration`   | [CENConfiguration](reference-configuration) | | Reference on instance which store all user-provided information about how client should operate and handle events. |  
+| `uuid`   | NSString | | A unique string for [Me](reference-me). It can be a device id, username, user id, email, etc. Must be alphanumeric. |  
+| `state`   | NSDictionary | optional | An object containing information about this client ([Me](reference-me)). This JSON object is sent to all other clients on the network, so no passwords! |  
+| `authKey`   | NSString | optional | A authentication secret. Will be sent to authentication backend for validation. This is usually an access token. See [Authentication](concepts-authentication) for more. |  
+
+All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).
+
+#### FIRES:
+
+* $.connected
 
 #### EXAMPLE
 
 ```objc
 CENConfiguration *configuration = [CENConfiguration configurationWithPublishKey:@"demo-36" subscribeKey:@"demo-36"];
-self.client = [CENChatEngine clientWithConfiguration:configuration];
+self.client = CENChatEngine.Client(configuration);
+self.client.connect(@"PubNub").authKey(@"secret").perform();
+```
+
+
+<br/><br/><a id="disconnect"/>
+
+[`@property (nonatomic, readonly, strong) CENChatEngine * (^disconnect)(void)`](#disconnect)  
+Disconnect from all [Chats](reference-chat) and mark them as asleep.  
+
+#### EXAMPLE
+
+```objc
+// Create a new chat.
+CENChat *chat = self.client.Chat().create();
+
+// Disconnect from ChatEngine.
+self.client.disconnect();
+
+// Every individual chat will be disconnected.
+chat.on(@"$.disconnected", ^{
+    // Chat disconnected and asleep.
+});
+
+// Changing User
+self.client.disconnect();
+self.client = CENChatEngine.Client(configuration);
+self.client.connect(@"ChatEngine").authKey(@"big-secret").perform();
 ```
