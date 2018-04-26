@@ -227,7 +227,11 @@ self.client.on(@"event", ^(id emitter, NSDictionary *payload) {
     NSLog(@"'event' was fired", event);
 });
 
-// Get notified of event.a and event.b emitted by passed emitter.
+/** 
+ * Get notified of event.a and event.b emitted by passed emitter. 
+ * Handler block include additional argument to which handled event 
+ * name will be passed. 
+ */
 self.client.on(@"event.*", ^(NSString *event, id emitter, NSDictionary *payload) {
     NSLog(@"'%@' was fired", event);
 });
