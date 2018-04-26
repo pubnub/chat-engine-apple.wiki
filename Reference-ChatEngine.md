@@ -122,3 +122,21 @@ self.client = [CENChatEngine clientWithConfiguration:configuration];
 | Name      | Type     | Description |
 | --------- | -------- | ----------- |
 | `configuration`   | [CENConfiguration](reference-configuration) | Reference on instance which store all user-provided information about how client should operate and handle events. |  
+
+<br/><br/><a id="connect"/>
+
+[`@property (nonatomic, readonly, strong) CENUserConnectBuilderInterface * (^connect)(NSString *uuid)`](#connect)  
+Connect to realtime service and create instance of [Me](reference-me).  
+
+#### EXAMPLE
+
+```objc
+CENConfiguration *configuration = [CENConfiguration configurationWithPublishKey:@"demo-36" subscribeKey:@"demo-36"];
+self.client = [CENChatEngine clientWithConfiguration:configuration];
+```
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+| --------- | -------- | ----------- |
+| `configuration`   | [CENConfiguration](reference-configuration) | Reference on instance which store all user-provided information about how client should operate and handle events. |  
