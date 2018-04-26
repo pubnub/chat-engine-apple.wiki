@@ -39,5 +39,5 @@ Binds a plugin to this object.
 #### PARAMETERS
 
 | Name      | Type     | Description |
-| --------- | -------- | ----------- |
+|:---------:|:--------:| ----------- |
 | `plugin ` | id       | The plugin class or identifier. |
