@@ -6,7 +6,7 @@
 
 <a id="chat"/>
 
-[` - Chat`](#chat)  
+[`@property (nonatomic, readonly, strong) CENChatBuilderInterface * (^Chat)(void)`](#chat)  
 Property provide access to builder which allow create or fetch [chat](reference-chat). `create()` API will instantiate new [Chat](reference-chat) instance, or returns an existing instance if chat has already been created.
 
 
@@ -36,9 +36,22 @@ Next parameters can be passed to builder:
 
 All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).  
 
+
+<br/><br/><a id="chats"/>
+
+[`@property (nonatomic, readonly, strong) NSDictionary<NSString *, CENChat *> *chats`](#chats)  
+A map of all known [Chats](reference-chat) in this instance of ChatEngine.
+
+
+<br/><br/><a id="chat-global"/>
+
+[`@property (nonatomic, readonly, strong) CENChat *global`](#chat-global)  
+A global [Chat](reference-chat) that all [Users](reference-user) join when they connect to ChatEngine. Useful for announcement, alerts, and global events.
+
+
 <br/><br/><a id="user"/>
 
-[` - User`](#user)  
+[`@property (nonatomic, readonly, strong) CENUserBuilderInterface * (^User)(NSString *uuid)`](#user)  
 Property provide access to builder which allow create or fetch [user](reference-user). `create()` API will instantiate new [User](reference-user) instance, or returns an existing instance if user has already been created.
 
 
@@ -58,15 +71,36 @@ CENUser *user = self.client.User(@"PubNub").get();
 #### PARAMETERS
 Next parameters can be passed to builder:  
 
-| Name          | Type         | Attributes | Description |
-| ------------- | ------------ | ---------- | ----------- |
-| `state`       | NSDictionary | optional   | Chat name.<br/>**Default:** Random unixtimestamp-based name.  |  
-| `private`     | BOOL         | optional   | Whether chat require owner's authorization to get access to it or not.<br/>Public chat(s) can be accessed by any user, but `private` require it's owner to grant access rights to read and write.<br/>**Default:** `NO` |  
-| `autoConnect` | BOOL         | optional   | Whether chat should start receive updates on creation or not.<br/>If set to `YES`, [ChatEngine](reference-chatengine) will subscribe for real-time updates after chat instance will be created.<br/>**Default:** `YES` |  
-| `meta `       | NSDictionary | optional   | Reference on meta data which should be appended to created [chat](reference-chat).<br/>This option require to set `enableMeta` to `YES` in [CENConfiguration](reference-configuration) which used for [ChatEngine](reference-chatengine) configuration.  |  
-| `group `       | NSString     | optional   | Chat(s) aggregation group name. Available values descrived by [this](reference-structure-chat-groups) structure<br/>**Default:** `custom`.  |  
+| Name    | Type         | Attributes | Description |
+| ------- | ------------ | ---------- | ----------- |  
+| `uuid`  | NSString     |            | Unique user identifier. |  
+| `state` | NSDictionary | optional   | Dictionary which may contain additional information about \c user and publicly available from ChatEngine network  |  
 
 All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).
+
+
+<br/><br/><a id="users"/>
+
+[`@property (nonatomic, readonly, strong) NSDictionary<NSString *, CENUser *> *users`](#users)  
+A map of all known [Users](reference-user) in this instance of ChatEngine.
+
+
+<br/><br/><a id="me"/>
+
+[`@property (nonatomic, nullable, readonly, strong) CENMe *me`](#me)  
+This instance of ChatEngine represented as a special [User](reference-user) known as [Me](reference-me).
+
+
+<br/><br/><a id="pubnub"/>
+
+[`@property (nonatomic, nullable, readonly, strong) PubNub *pubnub`](#me)  
+An instance of PubNub, the networking infrastructure that powers the realtime communication between [Users](reference-user) in Chats.
+
+
+<br/><br/><a id="isready"/>
+
+[`@property (nonatomic, readonly, getter = isReady, assign) BOOL ready`](#isready)  
+Indicates if ChatEngine has fired the `$.ready` event.
 
 
 ### Methods
