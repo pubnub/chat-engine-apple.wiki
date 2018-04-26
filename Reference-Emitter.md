@@ -7,6 +7,13 @@ The [ChatEngine](reference-chatengine) object is `CENEventEmitter` subclass. Con
 `off(NSString *event, id handler)`  
 Stop a handler block from listening to an event.  
 
+#### PARAMETERS
+
+| Name      | Type     | Description |
+| --------- | -------- | ----------- |
+| `event`   | NSString | The event name. |
+| `handler` | id       | Reference on same handler block which has been used with `on()` or `onAny`. |  
+
 #### EXAMPLE
 
 ```objc
@@ -19,18 +26,18 @@ object.on(@"event", self.eventHandlingBlock);
 object.off(@"event", self.eventHandlingBlock);
 ```
 
-#### PARAMETERS
-
-| Name      | Type     | Description |
-| --------- | -------- | ----------- |
-| `event`   | NSString | The event name. |
-| `handler` | id       | Reference on same handler block which has been used with `on()` or `onAny`. |  
-
 
 <br/><br/><a id="on"/>
 
 `on(NSString *event, id handler)`  
 Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+| --------- | -------- | ----------- |
+| `event`   | NSString | The event name. |
+| `handler` | id       | The handler block to run when the event is emitted. |  
 
 #### EXAMPLE
 
@@ -68,18 +75,17 @@ self.client.on(@"event.*", ^(NSString *event, id emitter, NSDictionary *payload)
 });
 ```
 
-#### PARAMETERS
-
-| Name      | Type     | Description |
-| --------- | -------- | ----------- |
-| `event`   | NSString | The event name. |
-| `handler` | id       | The handler block to run when the event is emitted. |  
-
 
 <br/><br/><a id="onany"/>
 
 `onAny(void(^)(NSString *event, NSDictionary *payload))`  
 Listen for any event on this object and fire a handler block when it's emitted.  
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+| --------- | -------- | ----------- |
+| `handler` | id       | The handler block to run when any event is emitted. First parameter. |  
 
 #### EXAMPLE
 
@@ -98,17 +104,18 @@ self.client.onAny(^(NSString *event, id emitter, NSDictionary *payload) {
 });
 ```
 
-#### PARAMETERS
-
-| Name      | Type     | Description |
-| --------- | -------- | ----------- |
-| `handler` | id       | The handler block to run when any event is emitted. First parameter. |  
-
 
 <br/><br/><a id="once"/>
 
 `once(NSString *event, id handler)`  
 Listen for an event and only fire the handler block a single time.  
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+| --------- | -------- | ----------- |
+| `event`   | NSString | The event name. |
+| `handler` | id       | The handler block to run once. |  
 
 #### EXAMPLE
 
@@ -126,10 +133,3 @@ self.client.once(@"message", ^(id emitter, NSDictionary *payload) {
     NSLog(@"This is only fired once!");
 });
 ```
-
-#### PARAMETERS
-
-| Name      | Type     | Description |
-| --------- | -------- | ----------- |
-| `event`   | NSString | The event name. |
-| `handler` | id       | The handler block to run once. |  
