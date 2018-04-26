@@ -2,7 +2,7 @@
 * [Getting Started](get-started)
 * Reference
   * [CENChatEngine](reference-chatengine)
-    * [Chat](reference-chatengine#off)
+    * [Chat](reference-chatengine#chat)
     * [chats](reference-chatengine#chats)
     * [global](reference-chatengine#chat-global)
     * [User](reference-chatengine#user)
