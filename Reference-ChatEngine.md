@@ -7,8 +7,21 @@
 <a id="chat"/>
 
 [`@property (nonatomic, readonly, strong) CENChatBuilderInterface * (^Chat)(void)`](#chat)  
-Property provide access to builder which allow create or fetch [chat](reference-chat). `create()` API will instantiate new [Chat](reference-chat) instance, or returns an existing instance if chat has already been created.
+Property provide access to builder which allow create or fetch [chat](reference-chat). `create()` API will instantiate new [Chat](reference-chat) instance, or returns an existing instance if chat has already been created.  
 
+#### PARAMETERS
+
+Next parameters can be passed to builder:  
+
+| Name          | Type         | Attributes | Description |
+|:-------------:|:------------:|:----------:| ----------- |
+| `name`        | NSString     | optional   | Chat name.<br/>**Default:** Random unixtimestamp-based name.  |  
+| `private`     | BOOL         | optional   | Whether chat require owner's authorization to get access to it or not.<br/>Public chat(s) can be accessed by any user, but `private` require it's owner to grant access rights to read and write.<br/>**Default:** `NO` |  
+| `autoConnect` | BOOL         | optional   | Whether chat should start receive updates on creation or not.<br/>If set to `YES`, [ChatEngine](reference-chatengine) will subscribe for real-time updates after chat instance will be created.<br/>**Default:** `YES` |  
+| `meta`        | NSDictionary | optional   | Reference on meta data which should be appended to created [chat](reference-chat).<br/>This option require to set `enableMeta` to `YES` in [CENConfiguration](reference-configuration) which used for [ChatEngine](reference-chatengine) configuration.  |  
+| `group`       | NSString     | optional   | Chat(s) aggregation group name. Available values descrived by [this](reference-structure-chat-groups) structure<br/>**Default:** `custom`.  |  
+
+All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).   
 
 #### EXAMPLE
 
@@ -22,19 +35,6 @@ self.client.once(@"$.ready", ^(CENMe *me) {
 // Find public chat instance with 'lobby' name.
 CENChat *chat = self.client.Chat().name(@"lobby").get();
 ```
-
-#### PARAMETERS
-Next parameters can be passed to builder:  
-
-| Name          | Type         | Attributes | Description |
-| ------------- | ------------ | ---------- | ----------- |
-| `name`        | NSString     | optional   | Chat name.<br/>**Default:** Random unixtimestamp-based name.  |  
-| `private`     | BOOL         | optional   | Whether chat require owner's authorization to get access to it or not.<br/>Public chat(s) can be accessed by any user, but `private` require it's owner to grant access rights to read and write.<br/>**Default:** `NO` |  
-| `autoConnect` | BOOL         | optional   | Whether chat should start receive updates on creation or not.<br/>If set to `YES`, [ChatEngine](reference-chatengine) will subscribe for real-time updates after chat instance will be created.<br/>**Default:** `YES` |  
-| `meta`        | NSDictionary | optional   | Reference on meta data which should be appended to created [chat](reference-chat).<br/>This option require to set `enableMeta` to `YES` in [CENConfiguration](reference-configuration) which used for [ChatEngine](reference-chatengine) configuration.  |  
-| `group`       | NSString     | optional   | Chat(s) aggregation group name. Available values descrived by [this](reference-structure-chat-groups) structure<br/>**Default:** `custom`.  |  
-
-All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).  
 
 
 <br/><br/><a id="chats"/>
@@ -52,7 +52,18 @@ A global [Chat](reference-chat) that all [Users](reference-user) join when they 
 <br/><br/><a id="user"/>
 
 [`@property (nonatomic, readonly, strong) CENUserBuilderInterface * (^User)(NSString *uuid)`](#user)  
-Property provide access to builder which allow create or fetch [user](reference-user). `create()` API will instantiate new [User](reference-user) instance, or returns an existing instance if user has already been created.
+Property provide access to builder which allow create or fetch [user](reference-user). `create()` API will instantiate new [User](reference-user) instance, or returns an existing instance if user has already been created.  
+
+#### PARAMETERS
+
+Next parameters can be passed to builder:  
+
+| Name    | Type         | Attributes | Description |
+|:-------:|:------------:|:----------:| ----------- |  
+| `uuid`  | NSString     |            | Unique user identifier. |  
+| `state` | NSDictionary | optional   | Dictionary which may contain additional information about \c user and publicly available from ChatEngine network  |  
+
+All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).
 
 
 #### EXAMPLE
@@ -67,16 +78,6 @@ self.client.once(@"$.ready", ^(CENMe *me) {
 // Find user instance with 'PubNub' name.
 CENUser *user = self.client.User(@"PubNub").get();
 ```
-
-#### PARAMETERS
-Next parameters can be passed to builder:  
-
-| Name    | Type         | Attributes | Description |
-| ------- | ------------ | ---------- | ----------- |  
-| `uuid`  | NSString     |            | Unique user identifier. |  
-| `state` | NSDictionary | optional   | Dictionary which may contain additional information about \c user and publicly available from ChatEngine network  |  
-
-All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).
 
 
 <br/><br/><a id="users"/>
@@ -110,33 +111,33 @@ Indicates if ChatEngine has fired the `$.ready` event.
 [`+ (instancetype)clientWithConfiguration:(CENConfiguration *)configuration`](#constructor)  
 Create and configure new [ChatEngine](reference-chatengine) client instance with pre-defined configuration.  
 
+#### PARAMETERS
+
+| Name    | Type         | Attributes | Description |
+|:-------:|:------------:|:----------:| ----------- |  
+| `configuration` | [CENConfiguration](reference-configuration) | | Reference on instance which store all user-provided information about how client should operate and handle events. |  
+
 #### EXAMPLE
 
 ```objc
 CENConfiguration *configuration = [CENConfiguration configurationWithPublishKey:@"demo-36" subscribeKey:@"demo-36"];
 self.client = [CENChatEngine clientWithConfiguration:configuration];
 ```
-
-#### PARAMETERS
-
-| Name      | Type     | Description |
-| --------- | -------- | ----------- |
-| `configuration`   | [CENConfiguration](reference-configuration) | Reference on instance which store all user-provided information about how client should operate and handle events. |  
 
 <br/><br/><a id="connect"/>
 
 [`@property (nonatomic, readonly, strong) CENUserConnectBuilderInterface * (^connect)(NSString *uuid)`](#connect)  
 Connect to realtime service and create instance of [Me](reference-me).  
 
+#### PARAMETERS
+
+| Name    | Type         | Attributes | Description |
+|:-------:|:------------:|:----------:| ----------- |  
+| `configuration`   | [CENConfiguration](reference-configuration) | | Reference on instance which store all user-provided information about how client should operate and handle events. |  
+
 #### EXAMPLE
 
 ```objc
 CENConfiguration *configuration = [CENConfiguration configurationWithPublishKey:@"demo-36" subscribeKey:@"demo-36"];
 self.client = [CENChatEngine clientWithConfiguration:configuration];
 ```
-
-#### PARAMETERS
-
-| Name      | Type     | Description |
-| --------- | -------- | ----------- |
-| `configuration`   | [CENConfiguration](reference-configuration) | Reference on instance which store all user-provided information about how client should operate and handle events. |  
