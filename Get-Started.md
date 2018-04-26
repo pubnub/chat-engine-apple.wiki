@@ -168,7 +168,7 @@ So how does `stephen` know that he got invited? [Chat.invite](reference-chat#inv
 `stephen` can find out when someone invites him by subscribing to the `$.invite` event via [Me.direct](reference-me#direct). The key for the new chat that we created is available as `payload[CENEventData.data][@"channel"]`.
 ```objc
 me.direct.on(@"$.invite", ^(NSDictionary *payload) {
-    CENChat *invitedChat = self.client.Chat(payload[CENEventData.data][@"channel"]).create();
+    CENChat *invitedChat = self.client.Chat().name(payload[CENEventData.data][@"channel"]).create();
 
     invitedChat.emit(@"message").data(@{ @"text": @"hello everybody!" }).perform();
 });
