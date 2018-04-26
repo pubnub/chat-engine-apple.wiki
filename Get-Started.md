@@ -74,7 +74,7 @@ All calls made to [ChatEngine](reference-chatengine) are made on behalf of [Me](
 
 Let's create [Chat](reference-chat) for us to join. We'll make a [Chat](reference-chat) through which our users can communicate.
 ```objc
-CENChat *lobby = self.client.Chat(@"lobby").create();
+CENChat *lobby = self.client.Chat().name(@"lobby").create();
 ```
 
 This will create a new [Chat](reference-chat). We'll be connected to it automatically.  
@@ -159,7 +159,7 @@ CENUser *stephen = lobby.users[@"stephen"];
 
 Ok, let's make a new chat and invite him to it. We'll create a new [Chat](reference-chat) and then fire the [Chat.invite](reference-chat#invite) which invites a [User](reference-user) to a [Chat](reference-chat).
 ```objc
-CENChat *privateChat = self.client.Chat(@"private").private(YES).create();
+CENChat *privateChat = self.client.Chat().name(@"private").private(YES).create();
 privateChat.invite(stephen);
 ```
 
@@ -188,7 +188,7 @@ Import plugin into file, where [Chat](reference-chat) will be created and plugin
   
 Then we create a new [Chat](reference-chat) and attach the plugin to it via [Chat.plugin](reference-chat#plugin).
 ```objc
-CENChat *pluginChat = self.client.Chat(@"markdown-chat").create();
+CENChat *pluginChat = self.client.Chat().name(@"markdown-chat").create();
 pluginChat.plugin([CENMarkdownPlugin class]).store();
 ```  
 
