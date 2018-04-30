@@ -124,7 +124,7 @@ Indicates if ChatEngine has fired the `$.ready` event.
 
 ### Methods
 
-<br/><br/><a id="connect"/>
+<a id="connect"/>
 
 [`@property (nonatomic, readonly, strong) CENUserConnectBuilderInterface * (^connect)(NSString *uuid)`](#connect)  
 Connect to realtime service and create instance of [Me](reference-me).  
