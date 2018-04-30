@@ -319,9 +319,6 @@ self.client.proto(@"Chat", @"my-typing-indicator").remove();
 ```
 
 
-
-
-
 <br/><br/><a id="reauthorize"/>
 
 [`@property (nonatomic, readonly, strong) CENChatEngine * (^reauthorize)(NSString *authKey)`](#reauthorize)  
@@ -350,4 +347,23 @@ self.client.reauthorize(authKey);
 self.client.once(@"$.connected", ^(CENChat *chat) {
     // Second connection established. 
 });
+```
+
+
+<br/><br/><a id="reconnect"/>
+
+[`@property (nonatomic, readonly, strong) CENChatEngine * (^reconnect)(void)`](#reconnect)  
+Performs authentication with server and restores connection to all sleeping chats.
+
+#### EXAMPLE
+
+```objc
+// Create a new chat.
+CENChat *chat = self.client.Chat().create();
+
+// Disconnect from ChatEngine.
+self.client.connect(@"PubNub").authKey(@"secret").perform();
+
+// Reconnect sometime later.
+self.client. reconnect();
 ```
