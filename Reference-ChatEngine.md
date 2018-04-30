@@ -367,3 +367,142 @@ self.client.connect(@"PubNub").authKey(@"secret").perform();
 // Reconnect sometime later.
 self.client. reconnect();
 ```
+
+### Events
+
+<br/><br/><a id="event-created-chat"/>
+
+[`$.created.chat`](#event-created-chat)  
+Fired when a [Chat](#reference-chat) has been created within ChatEngine.
+
+#### EXAMPLE
+
+```objc
+self.client.on(@"$.created.chat", ^(CENChat *chat) {
+    NSLog(@"Chat was created: %@", chat);
+});
+```
+
+
+<br/><br/><a id="event-created-me"/>
+
+[`$.created.me`](#event-created-me)  
+Fired when a [Me](#reference-me) has been created within ChatEngine.
+
+#### EXAMPLE
+
+```objc
+self.client.on(@"$.created.me", ^(CENMe *me) {
+    NSLog(@"Me was created: %@", me);
+});
+```
+
+
+<br/><br/><a id="event-created-user"/>
+
+[`$.created.user`](#event-created-user)  
+Fired when a [User](#reference-user) has been created within ChatEngine.
+
+#### EXAMPLE
+
+```objc
+self.client.on(@"$.created.user", ^(CENUser *user) {
+    NSLog(@"User was created: %@", user);
+});
+```
+
+
+<br/><br/><a id="event-network-down-badrequest"/>
+
+[`$.network.down.badrequest`](#event-network-down-badrequest)  
+ChatEngine was unable to connect to real-time network because of incomplete configuration of used PubNub client API.
+
+
+<br/><br/><a id="event-network-down-decryption"/>
+
+[`$.network.down.decryption`](#event-network-down-decryption)  
+If using decryption strategies and the decryption fails.
+
+
+<br/><br/><a id="event-network-down-denied"/>
+
+[`$.network.down.denied`](#event-network-down-denied)  
+PAM permission failure.
+
+
+<br/><br/><a id="event-network-down-issue"/>
+
+[`$.network.down.issue`](#event-network-down-issue)  
+A subscribe event experienced and exception when running.
+
+
+<br/><br/><a id="event-network-down-offline"/>
+
+[`$.network.down.offline`](#event-network-down-offline)  
+SDK detected that network is down.
+
+
+<br/><br/><a id="event-network-down-tlsuntrusted"/>
+
+[`$.network.down.tlsuntrusted`](#event-network-down-tlsuntrusted)  
+SDK detected issues with service certificates.
+
+
+<br/><br/><a id="event-network-down-disconnected"/>
+
+[`$.network.down.disconnected`](#event-network-down-disconnected)  
+SDK unsubscribed from channels on user's request.
+
+
+<br/><br/><a id="event-network-up-connected"/>
+
+[`$.network.up.connected`](#event-network-up-connected)  
+SDK subscribed with a new mix of channels.
+
+
+<br/><br/><a id="event-network-up-reconnected"/>
+
+[`$.network.up.reconnected`](#event-network-up-reconnected)  
+SDK was able to reconnect to pubnub.
+
+
+<br/><br/><a id="event-error-sync"/>
+
+[`$.error.sync`](#event-error-sync)  
+SDK was unable to complete local user session synchronization.
+
+#### EXAMPLE
+
+```objc
+self.client.on(@"$.error.sync", ^(NSError *error) {
+    // Session synchronization did fail.
+});
+```
+
+
+<br/><br/><a id="event-ready"/>
+
+[`$.ready`](#event-ready)  
+Fired when ChatEngine is connected to the internet and ready to go!
+
+#### EXAMPLE
+
+```objc
+self.client.on(@"$.ready", ^(CENMe *me) {
+    // Connected and ready to go!
+});
+```
+
+
+<br/><br/><a id="event-state"/>
+
+[`$.state`](#event-state)  
+Broadcast that [User](reference-user) has changed state.
+
+#### EXAMPLE
+
+```objc
+self.client.on(@"$.state", ^(CENUser *user) {
+    NSLog(@"'%@' has changed state: %@", user.uuid, user.state);
+});
+```
