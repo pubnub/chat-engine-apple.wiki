@@ -143,7 +143,7 @@ All `optional` parameters can be omitted from API call (API use builder pattern 
 
 #### FIRES:
 
-* $.connected
+* [$.connected](#event-network-up-connected)
 
 #### EXAMPLE
 
@@ -158,6 +158,10 @@ self.client.connect(@"PubNub").authKey(@"secret").perform();
 
 [`@property (nonatomic, readonly, strong) CENChatEngine * (^disconnect)(void)`](#disconnect)  
 Disconnect from all [Chats](reference-chat) and mark them as asleep.  
+
+#### FIRES:
+
+* [$.disconnected](#event-network-down-disconnected)
 
 #### EXAMPLE
 
@@ -354,6 +358,10 @@ self.client.once(@"$.connected", ^(CENChat *chat) {
 
 [`@property (nonatomic, readonly, strong) CENChatEngine * (^reconnect)(void)`](#reconnect)  
 Performs authentication with server and restores connection to all sleeping chats.
+
+#### FIRES:
+
+* [$.connected](#event-network-up-connected)
 
 #### EXAMPLE
 
