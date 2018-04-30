@@ -50,4 +50,91 @@ A list of users in this [Chat](reference-chat). Automatically keep in sync as us
 
 ### Methods
 
+<a id="connect"/>
 
+[`@property (nonatomic, readonly, strong) CENChat * (^connect)(void)`](#connect)  
+Establish authentication with the server, then subscribe with PubNub.  
+
+#### FIRES:
+
+* [$.connected](#event-connected)
+
+
+#### EXAMPLE
+
+```objc
+// Create chat w/o with disabled auto connection.
+CENChat *chat = self.client.Chat().autoConnect(NO).create();
+
+// Request to connect to chat
+chat.connect()
+```
+
+<br/><br/><a id="emit"/>
+
+[`@property (nonatomic, readonly, strong) CENChatEmitBuilderInterface * (^emit)(NSString *event)`](#emit)  
+Send events to other clients in this [Chat](reference-chat). Events are triggered over the network and all events are made on behalf of [Me](reference-me).  
+
+#### PARAMETERS
+
+Next parameters can be passed to builder:  
+
+| Name    | Type         | Attributes | Description        |
+|:-------:|:------------:|:----------:| ------------------ |  
+| `event` | NSString     |            | The `event` name.  |   
+| `data`  | NSDictionary |  optional  | The event payload. |   
+
+All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).
+
+#### EXAMPLE
+
+```objc
+chat.emit(@"custom-event").data(@{ @"value": @YES }).perform();
+chat.on(@"custom-event", ^(NSDictionary *payload) {
+    CENUser *sender = payload[CENEventData.sender];
+
+    NSLog(@"%@ emitted the value: %@", sender.uuid, payload[CENEventData.data]);
+});
+```
+
+<br/><br/><a id="fetchuserupdates"/>
+
+[`@property (nonatomic, readonly, strong) CENChat * (^fetchUserUpdates)(void)`](#fetchuserupdates)  
+Ask PubNub for information about Users in this [Chat](reference-chat).  
+
+
+#### EXAMPLE
+
+```objc
+chat.fetchUserUpdates().on(@"online.*", ^(NSString *event, CENUser *user) {
+    // Handle user presence event.
+});
+```
+
+
+
+<br/><br/><a id="invite"/>
+
+[`@property (nonatomic, readonly, strong) CENChat * (^invite)(CENUser *user)`](#invite)  
+Invite a user to this Chat. Authorizes the invited user in the Chat and send then an invite via [User.direct](reference-user#direct).  
+
+#### PARAMETERS
+
+Next parameters can be passed to builder:  
+
+| Name   | Type                      | Attributes | Description        |
+|:------:|:-------------------------:|:----------:| ------------------ |  
+| `user` | [CENUser](reference-user) |            | The [CENUser](reference-user) to invite to this chatroom. |   
+
+#### EXAMPLE
+
+```objc
+// One user running ChatEngine
+CENChat *secretChat = self.client.Chat(@"secret-channel").create();
+secretChat.invite(someoneElse);
+
+// someoneElse in another instance of ChatEngine
+me.direct.on(@"invite", ^(NSDictionary *payload) {
+    CENChat *secretChat = self.client.Chat(payload[@"channel"]).create();
+});
+```
