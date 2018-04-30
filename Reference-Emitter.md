@@ -96,13 +96,4 @@ Listen for an event and only fire the handler block a single time.
 object.once(@"message", ^(NSDictionary *payload) {
     NSLog(@"This is only fired once!");
 });
-
-/**
- * If handler block added to listen events from ChatEngine instance
- * itself, it should prepend parameter which represent object 
- * which sent event.
- */
-self.client.once(@"message", ^(id emitter, NSDictionary *payload) {
-    NSLog(@"This is only fired once!");
-});
 ```
