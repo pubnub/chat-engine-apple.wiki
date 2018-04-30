@@ -306,7 +306,7 @@ self.client.proto(@"Chat", [CENMarkdownPlugin class]).store();
 // Register Chat's proto plugin using custom identifier and configuration.
 self.client.proto(@"Chat", [CENTypingIndicatorPlugin class])
     .identifier(@"my-typing-indicator")
-    .configuration({ CENTypingIndicatorConfiguration.timeout: @(3.f) }).store();
+    .configuration(@{ CENTypingIndicatorConfiguration.timeout: @(3.f) }).store();
 
 // Check whether Chat has markdown proto plugin.
 if (self.client.proto(@"Chat", [CENMarkdownPlugin class]).exists()) {
