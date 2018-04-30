@@ -17,5 +17,7 @@
     * [onAny()](reference-chatengine#onAny)
     * [once()](reference-chatengine#once)
     * [proto()](reference-chatengine#proto)
+    * [reauthorize()](reference-chatengine#reauthorize)
+    * [reconnect()](reference-chatengine#reconnect)
   * [CENObject](reference-object)
   * [CENEventEmitter](reference-emitter)
