@@ -195,7 +195,7 @@ Stop a handler block from listening to an event.
 #### EXAMPLE
 
 ```objc
-self.eventHandlingBlock = ^(NSDictionary *payload) {
+self.eventHandlingBlock = ^(id emitter, NSDictionary *payload) {
     NSLog(@"Something happened!");
 };
 
