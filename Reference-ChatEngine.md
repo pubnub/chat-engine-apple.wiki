@@ -288,15 +288,36 @@ Listen for an event and only fire the handler block a single time.
 
 #### PARAMETERS
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `event`   | NSString | The event name. |
-| `handler` | id       | The handler block to run once. If `event` contain wildcard block in addition to emitter and event payload pass event name. |  
+| Name            | Type         | Attributes | Description |
+|:---------------:|:------------:|:----------:| ----------- |  
+| `object`        | NSString     |            | Name of object to which `plugin` should be attached: `User`, `Me`, `Chat` or `Search`. |
+| `plugin`        | id           |            | Reference on class which should be registered as `proto` plugin or plugin's identifier for removal or check . |   
+| `identifier`    | NSString     |  optional  | Custom identifier under which `proto` plugin should be registered. |   
+| `configuration` | NSDictionary |  optional  | Dictionary with set of data which required by plugin developer for it's proper operation. |   
+
+All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).
 
 #### EXAMPLE
 
 ```objc
-self.client.once(@"message", ^(id emitter, NSDictionary *payload) {
-    NSLog(@"This is only fired once!");
-});
+// Register Chat's proto plugin using plugin-defined identifier
+self.client.proto(@"Chat", [CENMarkdownPlugin class]).store();
+
+// Register Chat's proto plugin using custom identifier and configuration.
+self.client.proto(@"Chat", [CENTypingIndicatorPlugin class])
+    .identifier(@"my-typing-indicator")
+    .configuration({ CENTypingIndicatorConfiguration.timeout: @(3.f) }).store();
+
+// Check whether Chat has markdown proto plugin.
+if (self.client.proto(@"Chat", [CENMarkdownPlugin class]).exists()) {
+    // Markdown proto plugin already registered.
+}
+
+// Check whether Chat has typing indicator proto plugin.
+if (self.client.proto(@"Chat", @"my-typing-indicator").exists()) {
+    // Markdown proto plugin already registered.
+}
+
+// Remove Chat's typing indicator proto plugin.
+self.client.proto(@"Chat", @"my-typing-indicator").remove();
 ```
