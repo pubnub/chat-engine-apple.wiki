@@ -181,7 +181,7 @@ chat.on(@"$.disconnected", ^{
 
 <br/><br/><a id="off"/>
 
-[`@property (nonatomic, readonly, strong) CENEventEmitter * (^off)(NSString *event, id handler)`](#off)  
+[`@property (nonatomic, readonly, strong) CENChatEngine * (^off)(NSString *event, id handler)`](#off)  
 Inherited From: [Emitter.off](reference-emitter#off)  
 Stop a handler block from listening to an event.  
 
@@ -207,7 +207,7 @@ self.client.off(@"event", self.eventHandlingBlock);
 
 <br/><br/><a id="on"/>
 
-[`@property (nonatomic, readonly, strong) CENEventEmitter * (^on)(NSString *event, id handler)`](#on)  
+[`@property (nonatomic, readonly, strong) CENChatEngine * (^on)(NSString *event, id handler)`](#on)  
 Inherited From: [Emitter.on](reference-emitter#on)  
 Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
 
@@ -239,7 +239,7 @@ self.client.on(@"event.*", ^(NSString *event, id emitter, NSDictionary *payload)
 
 <br/><br/><a id="onany"/>
 
-[`@property (nonatomic, readonly, strong) CENEventEmitter * (^onAny)(NSString *event, id emitter, NSDictionary *payload)`](#onany)  
+[`@property (nonatomic, readonly, strong) CENChatEngine * (^onAny)(NSString *event, id emitter, NSDictionary *payload)`](#onany)  
 Inherited From: [Emitter.onAny](reference-emitter#onany)  
 Listen for any event on this object and fire a handler block when it's emitted.  
 
@@ -260,7 +260,7 @@ self.client.onAny(^(NSString *event, id emitter, NSDictionary *payload) {
 
 <br/><br/><a id="once"/>
 
-[`@property (nonatomic, readonly, strong) CENEventEmitter * (^once)(NSString *event, id handler)`](#once)  
+[`@property (nonatomic, readonly, strong) CENChatEngine * (^once)(NSString *event, id handler)`](#once)  
 Inherited From: [Emitter.once](reference-emitter#once)  
 Listen for an event and only fire the handler block a single time.  
 
