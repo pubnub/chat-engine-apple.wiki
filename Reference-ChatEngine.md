@@ -276,13 +276,9 @@ self.client.once(@"message", ^(id emitter, NSDictionary *payload) {
 ```
 
 
-
-
-
-
 <br/><br/><a id="proto"/>
 
-[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^proto)(NSString *object, id plugin)`](#once)  
+[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^proto)(NSString *object, id plugin)`](#proto)  
 Inherited From: [Emitter.once](reference-emitter#once)  
 Listen for an event and only fire the handler block a single time.  
 
@@ -320,4 +316,38 @@ if (self.client.proto(@"Chat", @"my-typing-indicator").exists()) {
 
 // Remove Chat's typing indicator proto plugin.
 self.client.proto(@"Chat", @"my-typing-indicator").remove();
+```
+
+
+
+
+
+<br/><br/><a id="reauthorize"/>
+
+[`@property (nonatomic, readonly, strong) CENChatEngine * (^reauthorize)(NSString *authKey)`](#reauthorize)  
+Disconnects, changes authentication token, performs handshake with server and reconnects with new auth key. Used for extending logged in session for active users.
+
+#### PARAMETERS
+
+| Name      | Type     | Attributes | Description |
+|:---------:|:--------:|:----------:| ----------- |  
+| `authKey` | NSString |            | Reference on key which should be used for `local` user from now on. |
+
+#### EXAMPLE
+
+```objc
+CENConfiguration *configuration = [CENConfiguration configurationWithPublishKey:@"demo-36" subscribeKey:@"demo-36"];
+self.client = CENChatEngine.Client(configuration);
+self.client.connect(@"PubNub").authKey(@"secret").perform();
+
+self.client.once(@"$.connected", ^(CENChat *chat) {
+    // First connection established. 
+});
+
+// Some time passes, session token expires.
+self.client.reauthorize(authKey);
+
+self.client.once(@"$.connected", ^(CENChat *chat) {
+    // Second connection established. 
+});
 ```
