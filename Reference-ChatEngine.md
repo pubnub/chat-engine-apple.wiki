@@ -434,7 +434,7 @@ If using decryption strategies and the decryption fails.
 #### EXAMPLE
 
 ```objc
-self.client.on(@"$.network.down.decryptiont", ^(PNErrorStatus *status) {
+self.client.on(@"$.network.down.decryption", ^(PNErrorStatus *status) {
     PNMessageData *messageData = status.associatedObject;
     NSLog(@"Unable to decrypt message sent from '%@': %@", messageData.publisher, messageData.message);
 });
@@ -449,7 +449,7 @@ PAM permission failure.
 #### EXAMPLE
 
 ```objc
-self.client.on(@"$.network.down.badrequest", ^(PNErrorStatus *status) {
+self.client.on(@"$.network.down.denied", ^(PNErrorStatus *status) {
     if (status.errorData.channels) {
         NSLog(@"Missing access rights for channels: %@", status.errorData.channels);
     }
@@ -466,11 +466,33 @@ self.client.on(@"$.network.down.badrequest", ^(PNErrorStatus *status) {
 [`$.network.down.issue`](#event-network-down-issue)  
 A subscribe event experienced and exception when running.
 
+#### EXAMPLE
+
+```objc
+self.client.on(@"$.network.down.issue", ^(PNErrorStatus *status) {
+    NSLog(@"Error information: %@", status.errorData.information);
+});
+```
+
 
 <br/><br/><a id="event-network-down-offline"/>
 
 [`$.network.down.offline`](#event-network-down-offline)  
 SDK detected that network is down.
+
+#### EXAMPLE
+
+```objc
+self.client.on(@"$.network.down.issue", ^(PNSubscribeStatus *status) {
+    if (status.subscribedChannels.count) {
+        NSLog(@"Unexpectedly disconnected from channels: %@", status.subscribedChannels);
+    }
+
+    if (status.subscribedChannelGroups.count) {
+        NSLog(@"Unexpectedly disconnected from channel groups: %@", status.subscribedChannelGroups);
+    }
+});
+```
 
 
 <br/><br/><a id="event-network-down-tlsuntrusted"/>
@@ -478,11 +500,27 @@ SDK detected that network is down.
 [`$.network.down.tlsuntrusted`](#event-network-down-tlsuntrusted)  
 SDK detected issues with service certificates.
 
+#### EXAMPLE
+
+```objc
+self.client.on(@"$.network.down.tlsuntrusted", ^(PNErrorStatus *status) {
+    NSLog(@"Error information: %@", status.errorData.information);
+});
+```
+
 
 <br/><br/><a id="event-network-down-disconnected"/>
 
 [`$.network.down.disconnected`](#event-network-down-disconnected)  
 SDK unsubscribed from channels on user's request.
+
+#### EXAMPLE
+
+```objc
+self.client.on(@"$.network.down.disconnected", ^(PNStatus *status) {
+    NSLog(@"Disconnected");
+});
+```
 
 
 <br/><br/><a id="event-network-up-connected"/>
@@ -490,11 +528,39 @@ SDK unsubscribed from channels on user's request.
 [`$.network.up.connected`](#event-network-up-connected)  
 SDK subscribed with a new mix of channels.
 
+#### EXAMPLE
+
+```objc
+self.client.on(@"$.network.up.connected", ^(PNSubscribeStatus *status) {
+    if (status.subscribedChannels.count) {
+        NSLog(@"Connected to channels: %@", status.subscribedChannels);
+    }
+
+    if (status.subscribedChannelGroups.count) {
+        NSLog(@"Connected to channel groups: %@", status.subscribedChannelGroups);
+    }
+});
+```
+
 
 <br/><br/><a id="event-network-up-reconnected"/>
 
 [`$.network.up.reconnected`](#event-network-up-reconnected)  
 SDK was able to reconnect to pubnub.
+
+#### EXAMPLE
+
+```objc
+self.client.on(@"$.network.up.reconnected", ^(PNSubscribeStatus *status) {
+    if (status.subscribedChannels.count) {
+        NSLog(@"Re-connected to channels: %@", status.subscribedChannels);
+    }
+
+    if (status.subscribedChannelGroups.count) {
+        NSLog(@"Re-connected to channel groups: %@", status.subscribedChannelGroups);
+    }
+});
+```
 
 
 <br/><br/><a id="event-error-sync"/>
