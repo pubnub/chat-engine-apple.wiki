@@ -19,7 +19,7 @@
     * [proto()](reference-chatengine#proto)
     * [reauthorize()](reference-chatengine#reauthorize)
     * [reconnect()](reference-chatengine#reconnect)
-      * Events
-        * [$.created.chat](feference-chatengine#event-created-chat)
+    * Events
+      * [$.created.chat](feference-chatengine#event-created-chat)
   * [CENObject](reference-object)
   * [CENEventEmitter](reference-emitter)
