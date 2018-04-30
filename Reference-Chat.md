@@ -112,7 +112,6 @@ chat.fetchUserUpdates().on(@"online.*", ^(NSString *event, CENUser *user) {
 ```
 
 
-
 <br/><br/><a id="invite"/>
 
 [`@property (nonatomic, readonly, strong) CENChat * (^invite)(CENUser *user)`](#invite)  
@@ -134,7 +133,35 @@ CENChat *secretChat = self.client.Chat(@"secret-channel").create();
 secretChat.invite(someoneElse);
 
 // someoneElse in another instance of ChatEngine
-me.direct.on(@"invite", ^(NSDictionary *payload) {
+me.direct.on(@"$.invite", ^(NSDictionary *payload) {
     CENChat *secretChat = self.client.Chat(payload[@"channel"]).create();
 });
+```
+
+<br/><br/><a id="leave"/>
+
+[`@property (nonatomic, readonly, strong) CENChat * (^leave)(void)`](#leave)  
+Leave from the [Chat](reference-chat) on behalf of [Me](reference-me). Disconnects from the [Chat](reference-chat) and will stop receiving events.  
+
+#### FIRES:
+
+* [$.left](#event-left)
+* [$.disconnected](#event-diconnected)
+
+#### EXAMPLE
+
+```objc
+chat.leave();
+```
+
+<br/><br/><a id="objectify"/>
+
+[`@property (nonatomic, readonly, strong) NSDictionary * (^objectify)(void)`](#objectify)  
+Turns [Chat](reference-chat) into NSDictionary representation.  
+
+#### EXAMPLE
+
+```objc
+ * CENChat *chat = self.client.Chat().name(@"test-chat").get();
+ * NSLog(@"Chat dictionary representation: %@", chat.objectify());
 ```
