@@ -417,17 +417,48 @@ self.client.on(@"$.created.user", ^(CENUser *user) {
 [`$.network.down.badrequest`](#event-network-down-badrequest)  
 ChatEngine was unable to connect to real-time network because of incomplete configuration of used PubNub client API.
 
+#### EXAMPLE
+
+```objc
+self.client.on(@"$.network.down.badrequest", ^(PNErrorStatus *status) {
+    NSLog(@"Error information: %@", status.errorData.information);
+});
+```
+
 
 <br/><br/><a id="event-network-down-decryption"/>
 
 [`$.network.down.decryption`](#event-network-down-decryption)  
 If using decryption strategies and the decryption fails.
 
+#### EXAMPLE
+
+```objc
+self.client.on(@"$.network.down.decryptiont", ^(PNErrorStatus *status) {
+    PNMessageData *messageData = status.associatedObject;
+    NSLog(@"Unable to decrypt message sent from '%@': %@", messageData.publisher, messageData.message);
+});
+```
+
 
 <br/><br/><a id="event-network-down-denied"/>
 
 [`$.network.down.denied`](#event-network-down-denied)  
 PAM permission failure.
+
+#### EXAMPLE
+
+```objc
+self.client.on(@"$.network.down.badrequest", ^(PNErrorStatus *status) {
+    if (status.errorData.channels) {
+        NSLog(@"Missing access rights for channels: %@", status.errorData.channels);
+    }
+
+    if (status.errorData.channelGroups) {
+        NSLog(@"Missing access rights for channel group: %@", status.errorData.channelGroups);
+    }
+});
+```
 
 
 <br/><br/><a id="event-network-down-issue"/>
