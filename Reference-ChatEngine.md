@@ -172,17 +172,12 @@ self.client.disconnect();
 chat.on(@"$.disconnected", ^{
     // Chat disconnected and asleep.
 });
-
-// Changing User
-self.client.disconnect();
-self.client = CENChatEngine.Client(configuration);
-self.client.connect(@"ChatEngine").authKey(@"big-secret").perform();
 ```
 
 
 <br/><br/><a id="off"/>
 
-`off(NSString *event, id handler)`  
+[`@property (nonatomic, readonly, strong) CENEventEmitter * (^off)(NSString *event, id handler)`](#off)  
 Inherited From: [Emitter.off](reference-emitter#off)  
 Stop a handler block from listening to an event.  
 
@@ -208,7 +203,7 @@ self.client.off(@"event", self.eventHandlingBlock);
 
 <br/><br/><a id="on"/>
 
-`on(NSString *event, id handler)`  
+[`@property (nonatomic, readonly, strong) CENEventEmitter * (^on)(NSString *event, id handler)`](#on)  
 Inherited From: [Emitter.on](reference-emitter#on)  
 Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
 
@@ -240,7 +235,7 @@ self.client.on(@"event.*", ^(NSString *event, id emitter, NSDictionary *payload)
 
 <br/><br/><a id="onany"/>
 
-`onAny(void(^)(NSString *event, NSDictionary *payload))`  
+[`@property (nonatomic, readonly, strong) CENEventEmitter * (^onAny)(NSString *event, id emitter, NSDictionary *payload)`](#onany)  
 Inherited From: [Emitter.onAny](reference-emitter#onany)  
 Listen for any event on this object and fire a handler block when it's emitted.  
 
@@ -261,7 +256,33 @@ self.client.onAny(^(NSString *event, id emitter, NSDictionary *payload) {
 
 <br/><br/><a id="once"/>
 
-`once(NSString *event, id handler)`  
+[`@property (nonatomic, readonly, strong) CENEventEmitter * (^once)(NSString *event, id handler)`](#once)  
+Inherited From: [Emitter.once](reference-emitter#once)  
+Listen for an event and only fire the handler block a single time.  
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+|:---------:|:--------:| ----------- |
+| `event`   | NSString | The event name. |
+| `handler` | id       | The handler block to run once. If `event` contain wildcard block in addition to emitter and event payload pass event name. |  
+
+#### EXAMPLE
+
+```objc
+self.client.once(@"message", ^(id emitter, NSDictionary *payload) {
+    NSLog(@"This is only fired once!");
+});
+```
+
+
+
+
+
+
+<br/><br/><a id="proto"/>
+
+[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^proto)(NSString *object, id plugin)`](#once)  
 Inherited From: [Emitter.once](reference-emitter#once)  
 Listen for an event and only fire the handler block a single time.  
 
