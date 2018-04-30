@@ -162,6 +162,111 @@ Turns [Chat](reference-chat) into NSDictionary representation.
 #### EXAMPLE
 
 ```objc
- * CENChat *chat = self.client.Chat().name(@"test-chat").get();
- * NSLog(@"Chat dictionary representation: %@", chat.objectify());
+CENChat *chat = self.client.Chat().name(@"test-chat").get();
+NSLog(@"Chat dictionary representation: %@", chat.objectify());
+```
+
+
+
+
+
+
+<br/><br/><a id="off"/>
+
+[`@property (nonatomic, readonly, strong) CENChat * (^off)(NSString *event, id handler)`](#off)  
+Inherited From: [Emitter.off](reference-emitter#off)  
+Stop a handler block from listening to an event.  
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+|:---------:|:--------:| ----------- |
+| `event`   | NSString | The event name. |
+| `handler` | id       | Reference on same handler block which has been used with `on()` or `onAny`. |  
+
+#### EXAMPLE
+
+```objc
+self.eventHandlingBlock = ^(NSDictionary *payload) {
+    NSLog(@"Something happened!");
+};
+
+chat.on(@"event", self.eventHandlingBlock);
+// .....
+chat.off(@"event", self.eventHandlingBlock);
+```
+
+
+<br/><br/><a id="on"/>
+
+[`@property (nonatomic, readonly, strong) CENChat * (^on)(NSString *event, id handler)`](#on)  
+Inherited From: [Emitter.on](reference-emitter#on)  
+Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+|:---------:|:--------:| ----------- |
+| `event`   | NSString | The event name. |
+| `handler` | id       | The handler block to run when the event is emitted. If `event` contain wildcard block in addition to emitter and event payload pass event name. |  
+
+#### EXAMPLE
+
+```objc
+// Get notified of 'event' emitted by passed emitter.
+chat.on(@"event", ^(id emitter, NSDictionary *payload) {
+    NSLog(@"'event' was fired", event);
+});
+
+/** 
+ * Get notified of event.a and event.b emitted by passed emitter. 
+ * Handler block include additional argument to which handled event 
+ * name will be passed. 
+ */
+chat.on(@"event.*", ^(NSString *event, id emitter, NSDictionary *payload) {
+    NSLog(@"'%@' was fired", event);
+});
+```
+
+
+<br/><br/><a id="onany"/>
+
+[`@property (nonatomic, readonly, strong) CENEventEmitter * (^onAny)(NSString *event, id emitter, NSDictionary *payload)`](#onany)  
+Inherited From: [Emitter.onAny](reference-emitter#onany)  
+Listen for any event on this object and fire a handler block when it's emitted.  
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+|:---------:|:--------:| ----------- |
+| `handler` | id       | The handler block to run when any event is emitted. Block pass three arguments: name of event, event emitter and event payload. |  
+
+#### EXAMPLE
+
+```objc
+self.client.onAny(^(NSString *event, id emitter, NSDictionary *payload) {
+    NSLog(@"All events trigger this.");
+});
+```
+
+
+<br/><br/><a id="once"/>
+
+[`@property (nonatomic, readonly, strong) CENEventEmitter * (^once)(NSString *event, id handler)`](#once)  
+Inherited From: [Emitter.once](reference-emitter#once)  
+Listen for an event and only fire the handler block a single time.  
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+|:---------:|:--------:| ----------- |
+| `event`   | NSString | The event name. |
+| `handler` | id       | The handler block to run once. If `event` contain wildcard block in addition to emitter and event payload pass event name. |  
+
+#### EXAMPLE
+
+```objc
+self.client.once(@"message", ^(id emitter, NSDictionary *payload) {
+    NSLog(@"This is only fired once!");
+});
 ```
