@@ -4,7 +4,7 @@ The [ChatEngine](reference-chatengine) object is `CENEventEmitter` subclass. Con
 
 <a id="off"/>
 
-`off(NSString *event, id handler)`  
+[`@property (nonatomic, readonly, strong) CENEventEmitter * (^off)(NSString *event, id handler)`](#off)  
 Stop a handler block from listening to an event.  
 
 #### PARAMETERS
@@ -29,7 +29,7 @@ object.off(@"event", self.eventHandlingBlock);
 
 <br/><br/><a id="on"/>
 
-`on(NSString *event, id handler)`  
+[`@property (nonatomic, readonly, strong) CENEventEmitter * (^on)(NSString *event, id handler)`](#on)  
 Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
 
 #### PARAMETERS
@@ -48,29 +48,11 @@ object.on(@"event", ^(NSDictionary *payload) {
 });
 
 /**
- * If handler block added to listen events from ChatEngine instance
- * itself, it should prepend parameter which represent object 
- * which sent 'event'.
- */
-self.client.on(@"event", ^(id emitter, NSDictionary *payload) {
-    NSLog(@"'event' was fired", event);
-});
-
-/**
  * Get notified of event.a and event.b.
  * Handler block include additional argument to which handled event 
- *  name will be passed. 
+ * name will be passed. 
  */
 object.on(@"event.*", ^(NSString *event, NSDictionary *payload) {
-    NSLog(@"'%@' was fired", event);
-});
-
-/**
- * If handler block added to listen events from ChatEngine instance
- * itself, it should add second parameter which represent object 
- * which sent 'event.a' or 'event.b'.
- */
-self.client.on(@"event.*", ^(NSString *event, id emitter, NSDictionary *payload) {
     NSLog(@"'%@' was fired", event);
 });
 ```
@@ -78,7 +60,7 @@ self.client.on(@"event.*", ^(NSString *event, id emitter, NSDictionary *payload)
 
 <br/><br/><a id="onany"/>
 
-`onAny(void(^)(NSString *event, NSDictionary *payload))`  
+[`@property (nonatomic, readonly, strong) CENEventEmitter * (^onAny)(id handler)`](#onany)  
 Listen for any event on this object and fire a handler block when it's emitted.  
 
 #### PARAMETERS
@@ -93,21 +75,12 @@ Listen for any event on this object and fire a handler block when it's emitted.
 object.onAny(^(NSString *event, NSDictionary *payload) {
     NSLog(@"All events trigger this.");
 });
-
-/**
- * If handler block added to listen events from ChatEngine instance
- * itself, it should add second parameter which represent object 
- * which sent event.
- */
-self.client.onAny(^(NSString *event, id emitter, NSDictionary *payload) {
-    NSLog(@"All events trigger this.");
-});
 ```
 
 
 <br/><br/><a id="once"/>
 
-`once(NSString *event, id handler)`  
+[`@property (nonatomic, readonly, strong) CENEventEmitter * (^once)(NSString *event, id handler)`](#once)  
 Listen for an event and only fire the handler block a single time.  
 
 #### PARAMETERS
