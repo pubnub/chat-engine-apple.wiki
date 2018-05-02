@@ -262,7 +262,7 @@ Listen for an event and only fire the handler block a single time.
 #### EXAMPLE
 
 ```objc
-self.client.once(@"message", ^(id emitter, NSDictionary *payload) {
+self.client.once(@"message", ^(NSDictionary *payload) {
     NSLog(@"This is only fired once!");
 });
 ```
