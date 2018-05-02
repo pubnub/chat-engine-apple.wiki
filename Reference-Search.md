@@ -242,3 +242,97 @@ Search for events which conform to configured search criteria.
 ```objc
 chat.search().sender(someUser).event(@"whisper").search();
 ```
+
+
+
+
+
+
+
+### Events
+
+<a id="event-error-search"/>
+
+[`$.error.search`](#event-error-search)  
+There was a problem fetching the history of this chat.
+
+#### PARAMETERS
+
+| Name    | Type    | Description     |
+|:-------:|:-------:| --------------- |
+| `error` | NSError | Error instance with error information. |
+
+#### EXAMPLE
+
+```objc
+search.on(@"$.error.search", ^(NSError *error) {
+    NSLog(@"Chat history fetch did fail: %@", error);
+});
+```
+
+<br/><br/><a id="event-search-finish"/>
+
+[`$.search.finish`](#event-search-finish)  
+Search has returned all results or reached the end of history.
+
+#### EXAMPLE
+
+```objc
+search.on(@"$.search.finish", ^{
+    NSLog(@"Search completed!");
+});
+```
+
+<br/><br/><a id="event-search-page-request"/>
+
+[`$.search.page.request`](#event-search-page-request)  
+Requesting another page from PubNub History.
+
+#### EXAMPLE
+
+```objc
+search.on(@"$.search.page.request", ^{
+    // Update search progress.
+});
+```
+
+<br/><br/><a id="event-search-page-response"/>
+
+[`$.search.page.response`](#event-search-page-response)  
+PubNub History returned a response.
+
+#### EXAMPLE
+
+```objc
+search.on(@"$.search.page.response", ^{
+    // Prepare to layout new set of events (if any match search criteria).
+});
+```
+
+<br/><br/><a id="event-search-pause"/>
+
+[`$.search.pause`](#event-search-pause)  
+Search has reached `pages` limit while tried to fetch `limit` events.
+
+#### EXAMPLE
+
+```objc
+search.on(@"$.search.pause", ^{
+    if (search.hasMore) {
+        // Enable next search page button.
+    }
+});
+```
+
+<br/><br/><a id="event-search-start"/>
+
+[`$.search. start `](#event-search-start)  
+Search has started.
+
+#### EXAMPLE
+
+```objc
+search.on(@"$.search.start", ^{
+    NSLog(@"Search started!");
+});
+```
