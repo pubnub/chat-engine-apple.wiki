@@ -418,7 +418,7 @@ chat.invite(otherUser).on(@"$.error.auth", ^(NSError *error) {
 <br/><br/><a id="event-error-chat"/>
 
 [`$.error.chat`](#event-error-chat)  
-Broadcast that the [Chat](#reference-chat) did fail _handshake_ process.
+There was a problem during manipulate or access to chat data.
 
 #### PARAMETERS
 
