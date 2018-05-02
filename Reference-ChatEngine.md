@@ -378,7 +378,7 @@ self.client. reconnect();
 
 ### Events
 
-<br/><br/><a id="event-created-chat"/>
+<a id="event-created-chat"/>
 
 [`$.created.chat`](#event-created-chat)  
 Fired when a [Chat](#reference-chat) has been created within ChatEngine.
