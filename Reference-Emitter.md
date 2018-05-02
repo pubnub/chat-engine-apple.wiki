@@ -41,7 +41,7 @@ self.eventHandlingBlock = ^(NSString *event, NSDictionary *payload) {
 
 object.onAny(self.eventHandlingBlock);
 // .....
-object.onAny(self.eventHandlingBlock);
+object.offAny(self.eventHandlingBlock);
 ```
 
 
