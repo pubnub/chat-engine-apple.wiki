@@ -13,6 +13,7 @@ When ChatEngine has been connected, a fancy [Me](reference-me) object is returne
 self.client.on(@"$.ready", ^(CENMe *me) {
     // Now me can be used.
 });
+```
 
 At this point the [Me](reference-me) object is fully usable:  
 ```objc
