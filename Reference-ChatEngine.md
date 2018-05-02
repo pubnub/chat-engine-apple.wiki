@@ -31,13 +31,13 @@ Property provide access to builder which allow create or fetch [chat](reference-
 
 Next parameters can be passed to builder:  
 
-| Name          | Type         | Attributes | Description |
-|:-------------:|:------------:|:----------:| ----------- |
-| `name`        | NSString     | optional   | Chat name.<br/>**Default:** Random unixtimestamp-based name.  |  
-| `private`     | BOOL         | optional   | Whether chat require owner's authorization to get access to it or not.<br/>Public chat(s) can be accessed by any user, but `private` require it's owner to grant access rights to read and write.<br/>**Default:** `NO` |  
-| `autoConnect` | BOOL         | optional   | Whether chat should start receive updates on creation or not.<br/>If set to `YES`, [ChatEngine](reference-chatengine) will subscribe for real-time updates after chat instance will be created.<br/>**Default:** `YES` |  
-| `meta`        | NSDictionary | optional   | Reference on meta data which should be appended to created [chat](reference-chat).<br/>This option require to set `enableMeta` to `YES` in [CENConfiguration](reference-configuration) which used for [ChatEngine](reference-chatengine) configuration.  |  
-| `group`       | NSString     | optional   | Chat(s) aggregation group name. Available values descrived by [this](reference-structure-chat-groups) structure<br/>**Default:** `custom`.  |  
+| Name          | Type         | Attributes | Default | Description |
+|:-------------:|:------------:|:----------:|:-------:| ----------- |
+| `name`        | NSString     | optional   | Random unixtimestamp-based name. | Chat name.  |  
+| `private`     | BOOL         | optional   | `NO` | Whether chat require owner's authorization to get access to it or not.<br/>Public chat(s) can be accessed by any user, but `private` require it's owner to grant access rights to read and write. |  
+| `autoConnect` | BOOL         | optional   | `YES` |Whether chat should start receive updates on creation or not.<br/>If set to `YES`, [ChatEngine](reference-chatengine) will subscribe for real-time updates after chat instance will be created |  
+| `meta`        | NSDictionary | optional   | | Reference on meta data which should be appended to created [chat](reference-chat).<br/>This option require to set `enableMeta` to `YES` in [CENConfiguration](reference-configuration) which used for [ChatEngine](reference-chatengine) configuration.  |  
+| `group`       | NSString     | optional   | `custom` |Chat(s) aggregation group name. Available values descrived by [this](reference-structure-chat-groups) structure.  |  
 
 All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).   
 
