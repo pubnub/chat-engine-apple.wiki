@@ -32,7 +32,6 @@ them.direct.emit(@"private-message").data(@{ @"secret": @42 }).perform();
 
 [`@property (nonatomic, readonly, strong) CENChat *feed`](#feed)  
 See: [Chat](reference-chat)  
-Inherited From: [User.feed](reference-user#feed)  
 Feed is a Chat that only streams things a User does, like 'startTyping' or 'idle' events for example. Anybody can subscribe to a User's feed, but only the User can publish to it. Users will not be able to converse in this channel.
 
 #### EXAMPLE
