@@ -6,6 +6,8 @@
   * [Chats](concepts-chats)
   * [Events](concepts-events)
   * [Event Payload](concepts-event-payload)
+  * [Namespaces](concepts-namespaces)
+  * [Wildcards](concepts-wildcards)
 * Reference
   * [CENChat](reference-chat)
     * [asleep](reference-chat#asleep)
