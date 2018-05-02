@@ -187,6 +187,21 @@ this.client.me.once(@"$.error.getState", ^(NSDictionary *payload) {
     NSLog(@"This is only fired once!");
 });
 ```
+ 
+
+<br/><br/><a id="plugin"/>
+
+[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^plugin)(id plugin)`](#plugin)  
+Inherited From: [Object.plugin](reference-object#plugin)  
+Tutorials: [Plugins](concepts-plugins)  
+Binds a plugin to this object.  
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+|:---------:|:--------:| ----------- |
+| `plugin ` | id       | The plugin class or identifier. |
+
 
 <br/><br/><a id="removeall"/>
 
@@ -205,20 +220,6 @@ Stop all handler blocks from listening to an event.
 ```objc
 this.client.me.removeAll(@"$.error.*");
 ```
- 
-
-<br/><br/><a id="plugin"/>
-
-[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^plugin)(id plugin)`](#plugin)  
-Inherited From: [Object.plugin](reference-object#plugin)  
-Tutorials: [Plugins](concepts-plugins)  
-Binds a plugin to this object.  
-
-#### PARAMETERS
-
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `plugin ` | id       | The plugin class or identifier. |
 
 
 <br/><br/><a id="update"/>
