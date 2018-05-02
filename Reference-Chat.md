@@ -321,3 +321,26 @@ Binds a plugin to this object.
 | Name      | Type     | Description |
 |:---------:|:--------:| ----------- |
 | `plugin ` | id       | The plugin class or identifier. |
+
+
+<br/><br/><a id="search"/>
+
+[`@property (nonatomic, readonly, strong) CENChatSearchBuilderInterface * (^search)(void)`](#search)  
+See: [Search](reference-search)  
+Search through previously emitted events. Parameters act as `AND` operators. Returns an instance of the emitted based Search. Which will emit all old events unless `event` is supplied.
+
+#### PARAMETERS
+
+Next parameters can be passed to builder:  
+
+| Name      | Type                      | Attributes | Default | Description |
+|:---------:|:-------------------------:|:----------:|:-------:| ----------- |
+| `name`   | NSString                  |  optional  |         | The [Event](reference-event) to search for.  |  
+| `sender` | [CENUser](reference-user) |  optional  |         | The [User](reference-user) who sent the message. |  
+| `limit`  | NSInteger                 |  optional  |   `20`  | The maximum number of results to return that match search criteria. Search will continue operating until it returns this number of results or it reached the end of history. Limit will be ignored in case if both `start` and `end` timetokens has been passed to search configuration. |  
+| `pages`  | NSInteger                 |  optional  |   `10`  | Maximum number of search request which can be performed to reach specified search end criteria: `limit`. |  
+| `count`  | NSInteger                 |  optional  |  `100`  | Maximum number of events returned with single search request. |  
+| `start`  | NSNumber                  |  optional  |   `0`   | The timetoken to begin searching  between. |  
+| `end`    | NSNumber                  |  optional  |   `0`   | The timetoken to end searching  between. |  
+
+All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).   
