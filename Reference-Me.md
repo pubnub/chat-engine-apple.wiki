@@ -19,7 +19,7 @@ Direct is a private channel that anybody can publish to but only the user can su
 
 ```objc
 // Me
-me.direct.on(@"private-message", ^(NSDictionary *payload) {
+this.client.me.direct.on(@"private-message", ^(NSDictionary *payload) {
     CENUser *sender = payload[CENEventData.sender];
 
     NSLog(@"'%@' sent you a direct message", sender.uuid);
@@ -41,7 +41,7 @@ Feed is a Chat that only streams things a User does, like 'startTyping' or 'idle
 
 ```objc
 // Me
-me.feed.emit(@"update").data(@{ @"msg": @"I may be away from my computer right now" }).perform();
+this.client.me.feed.emit(@"update").data(@{ @"msg": @"I may be away from my computer right now" }).perform();
 
 // Another user.
 them.feed.on(@"update", ^(NSDictionary *payload) {
@@ -58,7 +58,7 @@ Gets the user state. See [Me.update](reference-me#update) for how to assign stat
 #### EXAMPLE
 
 ```objc
-NSLog(@"User's state: %@", me.state);
+NSLog(@"User's state: %@", this.client.me.state);
 ```
 
 
@@ -82,9 +82,9 @@ self.eventHandlingBlock = ^(NSDictionary *payload) {
     NSLog(@"Something happened!");
 };
 
-me.on(@"$.error.getState", self.eventHandlingBlock);
+this.client.me.on(@"$.error.getState", self.eventHandlingBlock);
 // .....
-me.off(@"$.error.getState", self.eventHandlingBlock);
+this.client.me.off(@"$.error.getState", self.eventHandlingBlock);
 ```
 
 <br/><br/><a id="offany"/>
@@ -106,9 +106,9 @@ self.eventHandlingBlock = ^(NSString *event, NSDictionary *payload) {
     NSLog(@"Something happened!");
 };
 
-me.onAny(self.eventHandlingBlock);
+this.client.me.onAny(self.eventHandlingBlock);
 // .....
-me.offAny(self.eventHandlingBlock);
+this.client.me.offAny(self.eventHandlingBlock);
 ```
 
 
@@ -129,7 +129,7 @@ Listen for a specific event and fire a handler block when it's emitted. Supports
 
 ```objc
 // Get notified of '$.error.getState' emitted by passed emitter.
-me.on(@"$.error.getState", ^(NSError *error) {
+this.client.me.on(@"$.error.getState", ^(NSError *error) {
     NSLog(@"'$.error.getState' was fired", event);
 });
 
@@ -138,7 +138,7 @@ me.on(@"$.error.getState", ^(NSError *error) {
  * Handler block include additional argument to which handled event 
  * name will be passed. 
  */
-chat.on(@"$.error.*", ^(NSString *event, NSDictionary *payload) {
+this.client.me.on(@"$.error.*", ^(NSString *event, NSDictionary *payload) {
     NSLog(@"'%@' was fired", event);
 });
 ```
@@ -159,7 +159,7 @@ Listen for any event on this object and fire a handler block when it's emitted.
 #### EXAMPLE
 
 ```objc
-me.onAny(^(NSString *event, NSDictionary *payload) {
+this.client.me.onAny(^(NSString *event, NSDictionary *payload) {
     NSLog(@"All events trigger this.");
 });
 ```
@@ -181,7 +181,7 @@ Listen for an event and only fire the handler block a single time.
 #### EXAMPLE
 
 ```objc
-chat.once(@"$.error.getState", ^(NSDictionary *payload) {
+this.client.me.once(@"$.error.getState", ^(NSDictionary *payload) {
     NSLog(@"This is only fired once!");
 });
 ```
@@ -201,7 +201,7 @@ Stop all handler blocks from listening to an event.
 #### EXAMPLE
 
 ```objc
-chat.removeAll(@"$.error.*");
+this.client.me.removeAll(@"$.error.*");
 ```
  
 
