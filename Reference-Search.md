@@ -79,7 +79,7 @@ search.search();
 
 <br/><br/><a id="off"/>
 
-[`@property (nonatomic, readonly, strong) CENChat * (^off)(NSString *event, id handler)`](#off)  
+[`@property (nonatomic, readonly, strong) CENSearch * (^off)(NSString *event, id handler)`](#off)  
 Inherited From: [Emitter.off](reference-emitter#off)  
 Stop a handler block from listening to an event.  
 
@@ -104,7 +104,7 @@ search.off(@"event", self.eventHandlingBlock);
 
 <br/><br/><a id="offany"/>
 
-[`@property (nonatomic, readonly, strong) CENChat * (^offAny)(id handlerBlock)`](#offany)  
+[`@property (nonatomic, readonly, strong) CENSearch * (^offAny)(id handlerBlock)`](#offany)  
 Inherited from: [Emitter.offAny](reference-emitter#offany)  
 Stop a handler block from listen to any events.   
 
@@ -129,7 +129,7 @@ search.offAny(self.eventHandlingBlock);
 
 <br/><br/><a id="on"/>
 
-[`@property (nonatomic, readonly, strong) CENChat * (^on)(NSString *event, id handler)`](#on)  
+[`@property (nonatomic, readonly, strong) CENSearch * (^on)(NSString *event, id handler)`](#on)  
 Inherited From: [Emitter.on](reference-emitter#on)  
 Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
 
@@ -161,7 +161,7 @@ search.on(@"$.search.*", ^(NSString *event, NSDictionary *payload) {
 
 <br/><br/><a id="onany"/>
 
-[`@property (nonatomic, readonly, strong) CENChat * (^onAny)(NSString *event, NSDictionary *payload)`](#onany)  
+[`@property (nonatomic, readonly, strong) CENSearch * (^onAny)(NSString *event, NSDictionary *payload)`](#onany)  
 Inherited From: [Emitter.onAny](reference-emitter#onany)  
 Listen for any event on this object and fire a handler block when it's emitted.  
 
@@ -182,7 +182,7 @@ search.onAny(^(NSString *event, NSDictionary *payload) {
 
 <br/><br/><a id="once"/>
 
-[`@property (nonatomic, readonly, strong) CENChat * (^once)(NSString *event, id handler)`](#once)  
+[`@property (nonatomic, readonly, strong) CENSearch * (^once)(NSString *event, id handler)`](#once)  
 Inherited From: [Emitter.once](reference-emitter#once)  
 Listen for an event and only fire the handler block a single time.  
 
@@ -216,7 +216,7 @@ Binds a plugin to this object.
 
 <br/><br/><a id="removeall"/>
 
-[`@property (nonatomic, readonly, strong) CENChat * (^removeAll)(NSString *event)`](#removeall)  
+[`@property (nonatomic, readonly, strong) CENSearch * (^removeAll)(NSString *event)`](#removeall)  
 Inherited from: [Emitter.removeAll](reference-emitter#removeall)  
 Stop all handler blocks from listening to an event.  
 
