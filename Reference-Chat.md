@@ -203,7 +203,7 @@ Stop a handler block from listen to any events.
 
 | Name      | Type     | Description |
 |:---------:|:--------:| ----------- |
-| `handler` | id       | Reference on same handler block which has been used with `onAny`. |  
+| `handler` | id       | Reference on same handler block which has been used with `onAny()`. |  
 
 #### EXAMPLE
 
