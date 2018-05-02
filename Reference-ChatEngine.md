@@ -223,7 +223,7 @@ self.eventHandlingBlock = ^(NSString *event, id emitter, NSDictionary *payload) 
     NSLog(@"Something happened!");
 };
 
-self.client.offAny(self.eventHandlingBlock);
+self.client.onAny(self.eventHandlingBlock);
 // .....
 self.client.offAny(self.eventHandlingBlock);
 ```
