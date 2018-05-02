@@ -27,6 +27,24 @@ object.off(@"event", self.eventHandlingBlock);
 ```
 
 
+<br/><br/><a id="offany"/>
+
+[`@property (nonatomic, readonly, strong) CENEventEmitter * (^offAny)(id handlerBlock)`](#offany)  
+Stop a handler block from listen to any events.   
+
+#### EXAMPLE
+
+```objc
+self.eventHandlingBlock = ^(NSString *event, NSDictionary *payload) {
+    NSLog(@"Something happened!");
+};
+
+object.onAny(self.eventHandlingBlock);
+// .....
+object.onAny(self.eventHandlingBlock);
+```
+
+
 <br/><br/><a id="on"/>
 
 [`@property (nonatomic, readonly, strong) CENEventEmitter * (^on)(NSString *event, id handler)`](#on)  
@@ -97,3 +115,15 @@ object.once(@"message", ^(NSDictionary *payload) {
     NSLog(@"This is only fired once!");
 });
 ```
+
+<br/><a id="removeall"/>
+
+[`@property (nonatomic, readonly, strong) CENObject * (^removeAll)(NSString *event)`](#removeall)  
+Stop all handler blocks from listening to an event.  
+
+#### EXAMPLE
+
+```objc
+object.removeAll(@"message");
+```
+ 
