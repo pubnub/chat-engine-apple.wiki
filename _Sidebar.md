@@ -1,7 +1,7 @@
 * [Home](home)
 * [Getting Started](get-started)
 * Reference
-  * [CENChatEngine](reference-chat)
+  * [CENChat](reference-chat)
     * [asleep](reference-chat#asleep)
     * [channel](reference-chat#channel)
     * [connected](reference-chat#connected)
