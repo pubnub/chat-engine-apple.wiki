@@ -224,7 +224,6 @@ Binds a plugin to this object.
 <br/><br/><a id="update"/>
 
 [`@property (nonatomic, readonly, strong) CENChat * (^update)(NSDictionary * __nullable meta)`](#update)  
-Overrides: [User.update](reference-user#update)  
 Update [Me](reference-me)'s state in a [Chat](reference-chat). All other [Users](reference-user) will be notified of this change via [$.state](reference-chatengine#event-state). Retrieve state at any time with [Me.state](reference-me#state).
 
 #### PARAMETERS
