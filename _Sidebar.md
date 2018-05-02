@@ -1,5 +1,11 @@
 * [Home](home)
 * [Getting Started](get-started)
+* Concepts
+  * [Me](concepts-me)
+  * [Users and State](concepts-users-and-state)
+  * [Chats](concepts-chats)
+  * [Events](concepts-events)
+  * [Event Payload](concepts-event-payload)
 * Reference
   * [CENChat](reference-chat)
     * [asleep](reference-chat#asleep)
