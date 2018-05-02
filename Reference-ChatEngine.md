@@ -31,9 +31,9 @@ Property provide access to builder which allow create or fetch [chat](reference-
 
 Next parameters can be passed to builder:  
 
-| Name          | Type         | Attributes | Default | Description |
-|:-------------:|:------------:|:----------:|:-------:| ----------- |
-| `name`        | NSString     | optional   | Random unixtimestamp-based name. | Chat name.  |  
+| Name          | Type         | Attributes | Default                            | Description |
+|:-------------:|:------------:|:----------:|:----------------------------------:| ----------- |
+| `name`        | NSString     | optional   | `Random unixtimestamp-based name.` | Chat name.  |  
 | `private`     | BOOL         | optional   | `NO` | Whether chat require owner's authorization to get access to it or not.<br/>Public chat(s) can be accessed by any user, but `private` require it's owner to grant access rights to read and write. |  
 | `autoConnect` | BOOL         | optional   | `YES` |Whether chat should start receive updates on creation or not.<br/>If set to `YES`, [ChatEngine](reference-chatengine) will subscribe for real-time updates after chat instance will be created |  
 | `meta`        | NSDictionary | optional   | | Reference on meta data which should be appended to created [chat](reference-chat).<br/>This option require to set `enableMeta` to `YES` in [CENConfiguration](reference-configuration) which used for [ChatEngine](reference-chatengine) configuration.  |  
