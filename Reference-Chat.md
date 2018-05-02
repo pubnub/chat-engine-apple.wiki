@@ -341,8 +341,8 @@ Next parameters can be passed to builder:
 | `limit`  | NSInteger                 |  optional  |   `20`  | The maximum number of results to return that match search criteria. Search will continue operating until it returns this number of results or it reached the end of history. Limit will be ignored in case if both `start` and `end` timetokens has been passed to search configuration. |  
 | `pages`  | NSInteger                 |  optional  |   `10`  | Maximum number of search request which can be performed to reach specified search end criteria: `limit`. |  
 | `count`  | NSInteger                 |  optional  |  `100`  | Maximum number of events returned with single search request. |  
-| `start`  | NSNumber                  |  optional  |   `0`   | The timetoken to begin searching  between. |  
-| `end`    | NSNumber                  |  optional  |   `0`   | The timetoken to end searching  between. |  
+| `start`  | NSNumber                  |  optional  |   `0`   | The timetoken to begin searching between. |  
+| `end`    | NSNumber                  |  optional  |   `0`   | The timetoken to end searching between. |  
 
 All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).   
 
