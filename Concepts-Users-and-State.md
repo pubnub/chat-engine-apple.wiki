@@ -44,7 +44,7 @@ Let's give [Me](reference-me) a unique username color. Here's a function to choo
         @"SlateGray", @"SlateGrey", @"Snow", @"SpringGreen", @"SteelBlue", @"Tan", @"Teal", @"Thistle", 
         @"Tomato", @"Turquoise", @"Violet", @"Wheat", @"White", @"WhiteSmoke", @"Yellow", @"YellowGreen"];
 
-        return colors[(arc4random() % colors.count)];
+    return colors[(arc4random() % colors.count)];
 }
 ```  
 
