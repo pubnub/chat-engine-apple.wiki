@@ -15,7 +15,7 @@ Stop a handler block from listening to an event.
 <br/><a id="offany"/>
 
 [`@property (nonatomic, readonly, strong) CENObject * (^offAny)(id handlerBlock)`](#offany)  
-Inherited from: [Emitter.off](reference-emitter#offany)  
+Inherited from: [Emitter.offAny](reference-emitter#offany)  
 Stop a handler block from listen to any events.   
 
 <br/><a id="on"/>
@@ -39,7 +39,7 @@ Listen for an event and only fire the handler block a single time.
 <br/><a id="removeall"/>
 
 [`@property (nonatomic, readonly, strong) CENObject * (^removeAll)(NSString *event)`](#removeall)  
-Inherited from: [Emitter.once](reference-emitter#removeall)  
+Inherited from: [Emitter.removeAll](reference-emitter#removeall)  
 Stop all handler blocks from listening to an event.  
  
 <br/><a id="plugin"/>
