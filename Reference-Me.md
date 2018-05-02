@@ -236,3 +236,32 @@ Update [Me](reference-me)'s state in a [Chat](reference-chat). All other [Users]
 ```objc
 me.update(@{ @"value": @YES });
 ```
+
+### Events
+
+<a id="event-invite"/>
+
+[`$.invite`](#event-invite)  
+Tutorials: [Private Chats](concepts-private-chat)  
+Notified [Me](reference-me) that they've been invited to a new private [Chat](reference-chat). Fired by the [Chat.invite](reference-chat#invite) method.
+
+#### EXAMPLE
+
+```objc
+self.client.me.on(@"$.invite", ^(NSDictionary *payload) {
+    CENChat *privateChat = self.client.Chat().name(payload[@"channel"]).create();
+});
+```
+
+<br/><br/><a id="event-error-getstate"/>
+
+[`$.error.getState`](#event-error-getstate)  
+There was a problem fetching the state of this user.
+
+#### EXAMPLE
+
+```objc
+chat.on(@"$.error.getState", ^(NSError *error) {
+    NSLog(@"State fetch did fail: %@", error);
+});
+```
