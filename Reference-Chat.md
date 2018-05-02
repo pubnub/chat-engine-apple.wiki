@@ -194,7 +194,7 @@ chat.off(@"event", self.eventHandlingBlock);
 
 <br/><br/><a id="offany"/>
 
-[`@property (nonatomic, readonly, strong) CENObject * (^offAny)(id handlerBlock)`](#offany)  
+[`@property (nonatomic, readonly, strong) CENChat * (^offAny)(id handlerBlock)`](#offany)  
 Inherited from: [Emitter.offAny](reference-emitter#offany)  
 Stop a handler block from listen to any events.   
 
@@ -251,7 +251,7 @@ chat.on(@"event.*", ^(NSString *event, NSDictionary *payload) {
 
 <br/><br/><a id="onany"/>
 
-[`@property (nonatomic, readonly, strong) CENEventEmitter * (^onAny)(NSString *event, NSDictionary *payload)`](#onany)  
+[`@property (nonatomic, readonly, strong) CENChat * (^onAny)(NSString *event, NSDictionary *payload)`](#onany)  
 Inherited From: [Emitter.onAny](reference-emitter#onany)  
 Listen for any event on this object and fire a handler block when it's emitted.  
 
@@ -272,7 +272,7 @@ chat.onAny(^(NSString *event, NSDictionary *payload) {
 
 <br/><br/><a id="once"/>
 
-[`@property (nonatomic, readonly, strong) CENEventEmitter * (^once)(NSString *event, id handler)`](#once)  
+[`@property (nonatomic, readonly, strong) CENChat * (^once)(NSString *event, id handler)`](#once)  
 Inherited From: [Emitter.once](reference-emitter#once)  
 Listen for an event and only fire the handler block a single time.  
 
