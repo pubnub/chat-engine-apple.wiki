@@ -503,7 +503,7 @@ Fired specifically when [User](reference-user) looses network connection to the 
 
 ```objc
 chat.on(@"$.offline.disconnect", ^(CENUser *user) {
-    NSLog(@"User disconnected from the network: %@", user.uuid);
+    NSLog(@"'%@' disconnected from the network.", user.uuid);
 });
 ```
 
@@ -522,6 +522,44 @@ Fired when a [User](reference-user) intentionally leaves a [Chat](reference-chat
 
 ```objc
 chat.on(@"$.offline.left", ^(CENUser *user) {
-    NSLog(@"User disconnected from the network: %@", user.uuid);
+    NSLog(@"'%@' left the room manually.", user.uuid);
+});
+```
+
+<br/><br/><a id="event-online-here"/>
+
+[`$.online.here`](#event-online-here)  
+Broadcast that a [User](reference-user) has come online. This is when the framework already know this user.
+
+#### PARAMETERS
+
+| Name    | Type    | Description     |
+|:-------:|:-------:| --------------- |
+| `user` | [CENUser](reference-user) | The [User](reference-user) that came online. |
+
+#### EXAMPLE
+
+```objc
+chat.on(@"$.online.here", ^(CENUser *user) {
+    NSLog(@"'%@' has come online!", user.uuid);
+});
+```
+
+<br/><br/><a id="event-online-join"/>
+
+[`$.online.join`](#event-online-join)  
+Broadcast that a [User](reference-user) has come online. This is when the framework first learn of a user. This can be triggered by `$.join`, or other network events that notify the framework of a new user.
+
+#### PARAMETERS
+
+| Name    | Type    | Description     |
+|:-------:|:-------:| --------------- |
+| `user` | [CENUser](reference-user) | The [User](reference-user) that came online. |
+
+#### EXAMPLE
+
+```objc
+chat.on(@"$.online.join", ^(CENUser *user) {
+    NSLog(@"'%@' has joined the room!", user.uuid);
 });
 ```
