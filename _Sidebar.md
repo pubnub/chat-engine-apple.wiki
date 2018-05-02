@@ -127,3 +127,4 @@
     * [removeAll()](reference-user#removeall)
   * [CENObject](reference-object)
   * [CENEventEmitter](reference-emitter)
+  * [CENEvent](reference-event)
