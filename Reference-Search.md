@@ -5,3 +5,240 @@ Powered by [PubNub History](https://www.pubnub.com/docs/ios-objective-c/storage-
 
 * [Object](reference-object)  
 * [Emitter](reference-emitter)  
+
+### Properties
+
+<a id="chat"/>
+
+[`@property (nonatomic, readonly, strong) CENChat *chat`](#chat)  
+See: [Chat](reference-chat)  
+The [Chat](reference-chat) used for searching.
+
+<br/><a id="count"/>
+
+[`@property (nonatomic, readonly, assign) NSInteger count`](#count)  
+Maximum number of events returned with single search request.  
+
+<br/><a id="end"/>
+
+[`@property (nonatomic, readonly, nullable, strong) NSNumber *end`](#end)  
+The timetoken to end searching between.  
+
+<br/><a id="event"/>
+
+[`@property (nonatomic, readonly, nullable, copy) NSString *event`](#event)  
+The [Event](reference-event) to search for.  
+
+<br/><a id="hasmore"/>
+
+[`@property (nonatomic, readonly, assign) BOOL hasMore`](#hasmore)  
+Flag which represent whether there is potentially more data available in [Chat](reference-chat) history. This flag can be used for conditional call of [Search.next](reference-search#next).
+
+<br/><a id="limit"/>
+
+[`@property (nonatomic, readonly, assign) NSInteger limit`](#limit)  
+The maximum number of results to return that match search criteria. Search will continue operating until it returns this number of results or it reached the end of history.  
+Limit will be ignored in case if both `start` and `end` timetokens has been passed to search configuration.  
+
+<br/><a id="pages"/>
+
+[`@property (nonatomic, readonly, assign) NSInteger pages`](#pages)  
+Maximum number of search request which can be performed to reach specified search end criteria: `limit`.  
+
+<br/><a id="sender"/>
+
+[`@property (nonatomic, readonly, nullable, strong) CENUser *sender`](#sender)  
+The [User](reference-user) who sent the message.  
+
+<br/><a id="start"/>
+
+[`@property (nonatomic, readonly, nullable, strong) NSNumber *start`](#start)  
+The timetoken to begin searching between.  
+
+### Methods
+
+<a id="next"/>
+
+[`@property (nonatomic, readonly, strong) CENSearch * (^next)(void)`](#next)  
+Search for older events (if possible).  
+
+
+#### EXAMPLE
+
+```objc
+CENSearch *search = chat.search().limit(400).pages(3);
+search.on(@"$.search.pause", ^{
+    if (search.hasMore) {
+        search.next();
+    }
+});
+
+search.search();
+```
+
+
+<br/><br/><a id="off"/>
+
+[`@property (nonatomic, readonly, strong) CENChat * (^off)(NSString *event, id handler)`](#off)  
+Inherited From: [Emitter.off](reference-emitter#off)  
+Stop a handler block from listening to an event.  
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+|:---------:|:--------:| ----------- |
+| `event`   | NSString | The event name. |
+| `handler` | id       | Reference on same handler block which has been used with `on()`. |  
+
+#### EXAMPLE
+
+```objc
+self.eventHandlingBlock = ^(NSDictionary *payload) {
+    NSLog(@"Something happened!");
+};
+
+search.on(@"event", self.eventHandlingBlock);
+// .....
+search.off(@"event", self.eventHandlingBlock);
+```
+
+<br/><br/><a id="offany"/>
+
+[`@property (nonatomic, readonly, strong) CENChat * (^offAny)(id handlerBlock)`](#offany)  
+Inherited from: [Emitter.offAny](reference-emitter#offany)  
+Stop a handler block from listen to any events.   
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+|:---------:|:--------:| ----------- |
+| `handler` | id       | Reference on same handler block which has been used with `onAny()`. |  
+
+#### EXAMPLE
+
+```objc
+search.eventHandlingBlock = ^(NSString *event, NSDictionary *payload) {
+    NSLog(@"Something happened!");
+};
+
+search.onAny(self.eventHandlingBlock);
+// .....
+search.offAny(self.eventHandlingBlock);
+```
+
+
+<br/><br/><a id="on"/>
+
+[`@property (nonatomic, readonly, strong) CENChat * (^on)(NSString *event, id handler)`](#on)  
+Inherited From: [Emitter.on](reference-emitter#on)  
+Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+|:---------:|:--------:| ----------- |
+| `event`   | NSString | The event name. |
+| `handler` | id       | The handler block to run when the event is emitted. If `event` contain wildcard block in addition to event payload pass event name. |  
+
+#### EXAMPLE
+
+```objc
+// Get notified of 'event' emitted by passed emitter.
+search.on(@"event", ^(NSDictionary *payload) {
+    NSLog(@"'event' was fired", event);
+});
+
+/** 
+ * Get notified of $.search.start and $.search.finish emitted by passed emitter. 
+ * Handler block include additional argument to which handled event 
+ * name will be passed. 
+ */
+search.on(@"$.search.*", ^(NSString *event, NSDictionary *payload) {
+    NSLog(@"'%@' was fired", event);
+});
+```
+
+
+<br/><br/><a id="onany"/>
+
+[`@property (nonatomic, readonly, strong) CENChat * (^onAny)(NSString *event, NSDictionary *payload)`](#onany)  
+Inherited From: [Emitter.onAny](reference-emitter#onany)  
+Listen for any event on this object and fire a handler block when it's emitted.  
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+|:---------:|:--------:| ----------- |
+| `handler` | id       | The handler block to run when any event is emitted. Block pass name of event and event payload. |  
+
+#### EXAMPLE
+
+```objc
+search.onAny(^(NSString *event, NSDictionary *payload) {
+    NSLog(@"All events trigger this.");
+});
+```
+
+
+<br/><br/><a id="once"/>
+
+[`@property (nonatomic, readonly, strong) CENChat * (^once)(NSString *event, id handler)`](#once)  
+Inherited From: [Emitter.once](reference-emitter#once)  
+Listen for an event and only fire the handler block a single time.  
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+|:---------:|:--------:| ----------- |
+| `event`   | NSString | The event name. |
+| `handler` | id       | The handler block to run once. If `event` contain wildcard block in addition to payload pass event name. |  
+
+#### EXAMPLE
+
+```objc
+search.once(@"message", ^(NSDictionary *payload) {
+    NSLog(@"This is only fired once!");
+});
+```
+ 
+
+<br/><br/><a id="plugin"/>
+
+[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^plugin)(id plugin)`](#plugin)  
+Tutorials: [Plugins](concepts-plugins)  
+Binds a plugin to this object.  
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+|:---------:|:--------:| ----------- |
+| `plugin ` | id       | The plugin class or identifier. |
+
+<br/><br/><a id="removeall"/>
+
+[`@property (nonatomic, readonly, strong) CENChat * (^removeAll)(NSString *event)`](#removeall)  
+Inherited from: [Emitter.removeAll](reference-emitter#removeall)  
+Stop all handler blocks from listening to an event.  
+
+#### PARAMETERS
+
+| Name    | Type     | Description     |
+|:-------:|:--------:| --------------- |
+| `event` | NSString | The event name. |
+
+#### EXAMPLE
+
+```objc
+search.removeAll(@"message");
+```
+
+<br/><br/><a id="search"/>
+
+[`@property (nonatomic, readonly, strong) CENSearch * (^search)(void)`](#search)  
+Search for events which conform to configured search criteria.    
+
+#### EXAMPLE
+
+```objc
+chat.search().sender(someUser).event(@"whisper").search();
+```
