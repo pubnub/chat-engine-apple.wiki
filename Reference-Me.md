@@ -1,5 +1,4 @@
 Represent the client connection as a special [User](reference-user) with write permissions. Has the ability to update it's state on the network.
-```
 
 ### Subclass  
 
