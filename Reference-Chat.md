@@ -344,3 +344,122 @@ Next parameters can be passed to builder:
 | `end`    | NSNumber                  |  optional  |   `0`   | The timetoken to end searching  between. |  
 
 All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).   
+
+
+<br/><br/><a id="update"/>
+
+[`@property (nonatomic, readonly, strong) CENChat * (^update)(NSDictionary * __nullable meta)`](#update)  
+Update the [Chat](reference-chat) metadata on the server.
+
+#### PARAMETERS
+
+| Name      | Type        | Description |
+|:---------:|:-----------:| ----------- |
+| `meta`   | NSDictionary | Dictionary object representing chat metadata. |  
+
+#### EXAMPLE
+
+```objc
+chat.update(@{ @"title": @"Chat title" });
+```
+
+### Events
+
+<a id="event-connected"/>
+
+[`$.connected`](#event-connected)  
+Broadcast that the [Chat](#reference-chat) is connected to the network.
+
+#### EXAMPLE
+
+```objc
+chat.on(@"$.connected", ^{
+    NSLog(@"Chat is ready to go!");
+});
+```
+
+<br/><br/><a id="event-connected"/>
+
+[`$.disconnected`](#event-connected)  
+Broadcast that the [Chat](#reference-chat) is disconnected from the network.
+
+#### EXAMPLE
+
+```objc
+chat.on(@"$.disconnected", ^{
+    NSLog(@"Chat has been disconnected.");
+});
+```
+
+<br/><br/><a id="event-error-auth"/>
+
+[`$.error.auth`](#event-error-auth)  
+Broadcast that the [Chat](#reference-chat) did fail _handshake_ process.
+
+#### EXAMPLE
+
+```objc
+chat.on(@"$.error.auth", ^(NSError *error) {
+    NSLog(@"Unable to authorize with chat. Don't have enough access permissions: %@", error);
+});
+
+chat.invite(otherUser).on(@"$.error.auth", ^(NSError *error) {
+    NSLog(@"Don't have enough access permissions: %@", error);
+});
+```
+
+<br/><br/><a id="event-error-chat"/>
+
+[`$.error.chat`](#event-error-chat)  
+Broadcast that the [Chat](#reference-chat) did fail _handshake_ process.
+
+#### EXAMPLE
+
+```objc
+chat.update(@{ @"title": @"Chat title" }).on(@"$.error.chat", ^(NSError *error) {
+    NSLog(@"Unable to change chat metadata: %@", error);
+});
+
+chat.leave().on(@"$.error.chat", ^(NSError *error) {
+    NSLog(@"Don't have enough access permissions: %@", error);
+});
+```
+
+<br/><br/><a id="event-error-presence"/>
+
+[`$.error.presence`](#event-error-presence)  
+There was a problem fetching the presence of this chat.
+
+#### EXAMPLE
+
+```objc
+chat.fetchUserUpdates().on(@"$.error.presence", ^(NSError *error) {
+    NSLog(@"Presence information fetch did fail: %@", error);
+});
+```
+
+<br/><br/><a id="event-error-search"/>
+
+[`$.error.search`](#event-error-search)  
+There was a problem fetching the history of this chat.
+
+#### EXAMPLE
+
+```objc
+chat.search().limit(3).create().search().on(@"$.error.search", ^(NSError *error) {
+    NSLog(@"Search did fail: %@", error);
+});
+```
+
+<br/><br/><a id="event-left"/>
+
+[`$.left`](#event-left)  
+Fired when [Me](reference-me) leaves [Chat](reference-chat).
+
+#### EXAMPLE
+
+```objc
+chat.leave().on(@"$.left", ^{
+    NSLog(@"Left chat.");
+});
+```
