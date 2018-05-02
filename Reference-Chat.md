@@ -211,9 +211,9 @@ self.eventHandlingBlock = ^(NSString *event, NSDictionary *payload) {
     NSLog(@"Something happened!");
 };
 
-chat.onAny(self.eventHandlingBlock);
+chat.offAny(self.eventHandlingBlock);
 // .....
-chat.onAny(self.eventHandlingBlock);
+chat.offAny(self.eventHandlingBlock);
 ```
 
 
