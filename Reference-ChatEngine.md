@@ -190,7 +190,7 @@ Stop a handler block from listening to an event.
 | Name      | Type     | Description |
 |:---------:|:--------:| ----------- |
 | `event`   | NSString | The event name. |
-| `handler` | id       | Reference on same handler block which has been used with `on()` or `onAny`. |  
+| `handler` | id       | Reference on same handler block which has been used with `on()`. |  
 
 #### EXAMPLE
 
@@ -202,6 +202,30 @@ self.eventHandlingBlock = ^(id emitter, NSDictionary *payload) {
 self.client.on(@"event", self.eventHandlingBlock);
 // .....
 self.client.off(@"event", self.eventHandlingBlock);
+```
+
+<br/><br/><a id="offany"/>
+
+[`@property (nonatomic, readonly, strong) CENChatEngine * (^offAny)(id handlerBlock)`](#offany)  
+Inherited from: [Emitter.offAny](reference-emitter#offany)  
+Stop a handler block from listen to any events.   
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+|:---------:|:--------:| ----------- |
+| `handler` | id       | Reference on same handler block which has been used with `onAny`. |  
+
+#### EXAMPLE
+
+```objc
+self.eventHandlingBlock = ^(NSString *event, id emitter, NSDictionary *payload) {
+    NSLog(@"Something happened!");
+};
+
+self.client.offAny(self.eventHandlingBlock);
+// .....
+self.client.offAny(self.eventHandlingBlock);
 ```
 
 
@@ -373,8 +397,9 @@ CENChat *chat = self.client.Chat().create();
 self.client.connect(@"PubNub").authKey(@"secret").perform();
 
 // Reconnect sometime later.
-self.client. reconnect();
+self.client.reconnect();
 ```
+
 
 ### Events
 
