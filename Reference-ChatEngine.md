@@ -199,14 +199,14 @@ self.eventHandlingBlock = ^(id emitter, NSDictionary *payload) {
     NSLog(@"Something happened!");
 };
 
-self.client.on(@"event", self.eventHandlingBlock);
+self.client.on(@"$.created.chat", self.eventHandlingBlock);
 // .....
-self.client.off(@"event", self.eventHandlingBlock);
+self.client.off(@"$.created.chat", self.eventHandlingBlock);
 ```
 
 <br/><br/><a id="offany"/>
 
-[`@property (nonatomic, readonly, strong) CENChatEngine * (^offAny)(id handlerBlock)`](#offany)  
+[`@property (nonatomic, readonly, strong) CENChatEngine * (^offAny)(id handler)`](#offany)  
 Inherited from: [Emitter.offAny](reference-emitter#offany)  
 Stop a handler block from listen to any events.   
 
@@ -246,16 +246,16 @@ Listen for a specific event and fire a handler block when it's emitted. Supports
 
 ```objc
 // Get notified of 'event' emitted by passed emitter.
-self.client.on(@"event", ^(id emitter, NSDictionary *payload) {
+self.client.on(@"$.created.chat", ^(id emitter, NSDictionary *payload) {
     NSLog(@"'event' was fired", event);
 });
 
 /** 
- * Get notified of event.a and event.b emitted by passed emitter. 
+ * Get notified of created.chat and created.user emitted by passed emitter. 
  * Handler block include additional argument to which handled event 
  * name will be passed. 
  */
-self.client.on(@"event.*", ^(NSString *event, id emitter, NSDictionary *payload) {
+self.client.on(@"$.created.*", ^(NSString *event, id emitter, NSDictionary *payload) {
     NSLog(@"'%@' was fired", event);
 });
 ```
@@ -298,7 +298,7 @@ Listen for an event and only fire the handler block a single time.
 #### EXAMPLE
 
 ```objc
-self.client.once(@"message", ^(id emitter, NSDictionary *payload) {
+self.client.once(@"$.ready", ^(id emitter, NSDictionary *payload) {
     NSLog(@"This is only fired once!");
 });
 ```
@@ -415,7 +415,7 @@ Stop all handler blocks from listening to an event.
 #### EXAMPLE
 
 ```objc
-self.client.removeAll(@"message");
+self.client.removeAll(@"$.state");
 ```
 
 
