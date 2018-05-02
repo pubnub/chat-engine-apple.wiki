@@ -178,7 +178,7 @@ Stop a handler block from listening to an event.
 | Name      | Type     | Description |
 |:---------:|:--------:| ----------- |
 | `event`   | NSString | The event name. |
-| `handler` | id       | Reference on same handler block which has been used with `on()` or `onAny`. |  
+| `handler` | id       | Reference on same handler block which has been used with `on()`. |  
 
 #### EXAMPLE
 
@@ -190,6 +190,30 @@ self.eventHandlingBlock = ^(NSDictionary *payload) {
 chat.on(@"event", self.eventHandlingBlock);
 // .....
 chat.off(@"event", self.eventHandlingBlock);
+```
+
+<br/><br/><a id="offany"/>
+
+[`@property (nonatomic, readonly, strong) CENObject * (^offAny)(id handlerBlock)`](#offany)  
+Inherited from: [Emitter.offAny](reference-emitter#offany)  
+Stop a handler block from listen to any events.   
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+|:---------:|:--------:| ----------- |
+| `handler` | id       | Reference on same handler block which has been used with `onAny`. |  
+
+#### EXAMPLE
+
+```objc
+self.eventHandlingBlock = ^(NSString *event, NSDictionary *payload) {
+    NSLog(@"Something happened!");
+};
+
+chat.onAny(self.eventHandlingBlock);
+// .....
+chat.onAny(self.eventHandlingBlock);
 ```
 
 
@@ -240,7 +264,7 @@ Listen for any event on this object and fire a handler block when it's emitted.
 #### EXAMPLE
 
 ```objc
-self.client.onAny(^(NSString *event, NSDictionary *payload) {
+chat.onAny(^(NSString *event, NSDictionary *payload) {
     NSLog(@"All events trigger this.");
 });
 ```
@@ -262,7 +286,38 @@ Listen for an event and only fire the handler block a single time.
 #### EXAMPLE
 
 ```objc
-self.client.once(@"message", ^(NSDictionary *payload) {
+chat.once(@"message", ^(NSDictionary *payload) {
     NSLog(@"This is only fired once!");
 });
 ```
+
+<br/><br/><a id="removeall"/>
+
+[`@property (nonatomic, readonly, strong) CENChat * (^removeAll)(NSString *event)`](#removeall)  
+Inherited from: [Emitter.removeAll](reference-emitter#removeall)  
+Stop all handler blocks from listening to an event.  
+
+#### PARAMETERS
+
+| Name    | Type     | Description     |
+|:-------:|:--------:| --------------- |
+| `event` | NSString | The event name. |
+
+#### EXAMPLE
+
+```objc
+chat.removeAll(@"message");
+```
+ 
+
+<br/><br/><a id="plugin"/>
+
+`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^plugin)(id plugin)`  
+Tutorials: [Plugins](concepts-plugins)  
+Binds a plugin to this object.  
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+|:---------:|:--------:| ----------- |
+| `plugin ` | id       | The plugin class or identifier. |
