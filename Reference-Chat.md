@@ -396,6 +396,12 @@ chat.on(@"$.disconnected", ^{
 [`$.error.auth`](#event-error-auth)  
 Broadcast that the [Chat](#reference-chat) did fail _handshake_ process.
 
+#### PARAMETERS
+
+| Name    | Type    | Description     |
+|:-------:|:-------:| --------------- |
+| `error` | NSError | Error instance with error information. |
+
 #### EXAMPLE
 
 ```objc
@@ -412,6 +418,12 @@ chat.invite(otherUser).on(@"$.error.auth", ^(NSError *error) {
 
 [`$.error.chat`](#event-error-chat)  
 Broadcast that the [Chat](#reference-chat) did fail _handshake_ process.
+
+#### PARAMETERS
+
+| Name    | Type    | Description     |
+|:-------:|:-------:| --------------- |
+| `error` | NSError | Error instance with error information. |
 
 #### EXAMPLE
 
@@ -430,6 +442,12 @@ chat.leave().on(@"$.error.chat", ^(NSError *error) {
 [`$.error.presence`](#event-error-presence)  
 There was a problem fetching the presence of this chat.
 
+#### PARAMETERS
+
+| Name    | Type    | Description     |
+|:-------:|:-------:| --------------- |
+| `error` | NSError | Error instance with error information. |
+
 #### EXAMPLE
 
 ```objc
@@ -442,6 +460,12 @@ chat.fetchUserUpdates().on(@"$.error.presence", ^(NSError *error) {
 
 [`$.error.search`](#event-error-search)  
 There was a problem fetching the history of this chat.
+
+#### PARAMETERS
+
+| Name    | Type    | Description     |
+|:-------:|:-------:| --------------- |
+| `error` | NSError | Error instance with error information. |
 
 #### EXAMPLE
 
@@ -461,5 +485,43 @@ Fired when [Me](reference-me) leaves [Chat](reference-chat).
 ```objc
 chat.leave().on(@"$.left", ^{
     NSLog(@"Left chat.");
+});
+```
+
+<br/><br/><a id="event-offline-disconnect"/>
+
+[`$.offline.disconnect`](#event-offline-disconnect)  
+Fired specifically when [User](reference-user) looses network connection to the [Chat](reference-chat) involuntarily.
+
+#### PARAMETERS
+
+| Name    | Type    | Description     |
+|:-------:|:-------:| --------------- |
+| `user` | [CENUser](reference-user) | The [User](reference-user) that disconnected. |
+
+#### EXAMPLE
+
+```objc
+chat.on(@"$.offline.disconnect", ^(CENUser *user) {
+    NSLog(@"User disconnected from the network: %@", user.uuid);
+});
+```
+
+<br/><br/><a id="event-offline-leave"/>
+
+[`$.offline.leave`](#event-offline-leave)  
+Fired when a [User](reference-user) intentionally leaves a [Chat](reference-chat).
+
+#### PARAMETERS
+
+| Name    | Type    | Description     |
+|:-------:|:-------:| --------------- |
+| `user` | [CENUser](reference-user) | The [User](reference-user) that has left the room. |
+
+#### EXAMPLE
+
+```objc
+chat.on(@"$.offline.left", ^(CENUser *user) {
+    NSLog(@"User disconnected from the network: %@", user.uuid);
 });
 ```
