@@ -312,7 +312,7 @@ chat.removeAll(@"message");
 
 <br/><br/><a id="plugin"/>
 
-`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^plugin)(id plugin)`  
+[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^plugin)(id plugin)`](#plugin)  
 Tutorials: [Plugins](concepts-plugins)  
 Binds a plugin to this object.  
 
