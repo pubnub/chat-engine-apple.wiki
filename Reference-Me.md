@@ -64,7 +64,7 @@ NSLog(@"User's state: %@", this.client.me.state);
 
 ### Methods
 
-<br/><br/><a id="off"/>
+<a id="off"/>
 
 [`@property (nonatomic, readonly, strong) CENMe * (^off)(NSString *event, id handler)`](#off)  
 Inherited From: [Emitter.off](reference-emitter#off)  
