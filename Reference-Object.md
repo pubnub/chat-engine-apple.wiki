@@ -8,31 +8,43 @@ Base class for all [ChatEngine](reference-chatengine) objects which provide supp
 
 <a id="off"/>
 
-`off(NSString *event, id handler)`  
+[`@property (nonatomic, readonly, strong) CENObject * (^off)(NSString *event, id handlerBlock)`](#off)  
 Inherited from: [Emitter.off](reference-emitter#off)  
 Stop a handler block from listening to an event.  
 
+<br/><a id="offany"/>
+
+[`@property (nonatomic, readonly, strong) CENObject * (^offAny)(id handlerBlock)`](#offany)  
+Inherited from: [Emitter.off](reference-emitter#offany)  
+Stop a handler block from listen to any events.   
+
 <br/><a id="on"/>
 
-`on(NSString *event, id handler)`  
+[`@property (nonatomic, readonly, strong) CENObject * (^on)(NSString *event, id handlerBlock)`](#on)  
 Inherited from: [Emitter.on](reference-emitter#on)  
 Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
 
 <br/><a id="onany"/>
 
-`onAny(void(^)(NSString *event, NSDictionary *payload))`  
+[`@property (nonatomic, readonly, strong) CENObject * (^onAny)(id handlerBlock)`](#onany)  
 Inherited from: [Emitter.onAny](reference-emitter#onany)  
 Listen for any event on this object and fire a handler block when it's emitted.  
 
 <br/><a id="once"/>
 
-`once(NSString *event, id handler)`  
+[`@property (nonatomic, readonly, strong) CENObject * (^once)(NSString *event, id handlerBlock)`](#once)  
 Inherited from: [Emitter.once](reference-emitter#once)  
 Listen for an event and only fire the handler block a single time.  
+
+<br/><a id="removeall"/>
+
+[`@property (nonatomic, readonly, strong) CENObject * (^removeAll)(NSString *event)`](#removeall)  
+Inherited from: [Emitter.once](reference-emitter#removeall)  
+Stop all handler blocks from listening to an event.  
  
 <br/><a id="plugin"/>
 
-`plugin(id plugin)`  
+`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^plugin)(id plugin)`  
 Tutorials: [Plugins](concepts-plugins)  
 Binds a plugin to this object.  
 
