@@ -400,6 +400,24 @@ self.client.connect(@"PubNub").authKey(@"secret").perform();
 self.client.reconnect();
 ```
 
+<br/><br/><a id="removeall"/>
+
+[`@property (nonatomic, readonly, strong) CENChatEngine * (^removeAll)(NSString *event)`](#removeall)  
+Inherited from: [Emitter.removeAll](reference-emitter#removeall)  
+Stop all handler blocks from listening to an event.  
+
+#### PARAMETERS
+
+| Name    | Type     | Description     |
+|:-------:|:--------:| --------------- |
+| `event` | NSString | The event name. |
+
+#### EXAMPLE
+
+```objc
+self.client.removeAll(@"message");
+```
+
 
 ### Events
 
