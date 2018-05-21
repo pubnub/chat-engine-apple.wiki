@@ -24,8 +24,6 @@ When implemented by plugin, it provide information about [extension](reference-e
 
 #### PARAMETERS
 
-Next parameters can be passed to builder:  
-
 | Name    | Type         | Attributes | Description        |
 |:-------:|:------------:|:----------:| ------------------ |  
 | `object` | [CENObject](reference-object) | | ChatEngine object for which interface extension requested.  |   
@@ -36,8 +34,6 @@ Next parameters can be passed to builder:
 When implemented by plugin, it provide information about [middleware](reference-middleware) class which should be used for passed `object` instance at specific location (possible values described [here](reference-middleware-locations)).  
 
 #### PARAMETERS
-
-Next parameters can be passed to builder:  
 
 | Name       | Type         | Attributes | Description        |
 |:----------:|:------------:|:----------:| ------------------ |  
