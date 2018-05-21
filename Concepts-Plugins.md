@@ -37,7 +37,8 @@ someChatroom.plugin([CENTypingIndicatorPlugin class]).identifier(@"ti1").configu
 someChatroom.plugin([CENTypingIndicatorPlugin class]).identifier(@"ti2").configuration(@{ ... }).store();
 
 // Get reference on typing indicator plugin chat extension.
-[someChatroom extensionWithIdentifier:@"ti2" context:^(CENTypingIndicatorExtension *extension) {
+[someChatroom extensionWithIdentifier:@"ti2"
+                              context:^(CENTypingIndicatorExtension *extension) {
     // Work with extension.
 }];
 ```  
@@ -56,7 +57,8 @@ if (someChatroom.plugin(@"ti2").exists()) {
 Same check can be done for proto plugin and specification of object type:  
 ```objc
 if (self.client.proto(@"Chat", @"ti2").exists()) {
-    /** Proto plugin with 'ti2' identifier already registered for all 
+    /** 
+     * Proto plugin with 'ti2' identifier already registered for all 
      * Chat instances.
      */
 }
