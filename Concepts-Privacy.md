@@ -36,7 +36,9 @@ them.direct.emit(@"game-invite").data(@{ @"map": @"de_dust" }).perform();
 For a more persistent status update, see the section in this tutorial on "state" and [User.state](reference-user#state).  
 ```objc
 // Me
-me.feed.emit(@"update.away").data(@{ @"msg": @"I may be away from my computer right now" }).perform();
+me.feed.emit(@"update.away").data(@{ 
+    @"msg": @"I may be away from my computer right now" 
+}).perform();
 
 // Another user.
 them.feed.connect()
