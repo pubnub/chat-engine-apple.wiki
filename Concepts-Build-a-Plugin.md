@@ -6,7 +6,7 @@ A plugin is set of classes which allow to augment ChatEngine objects functionali
 
 ### Plugin Anatomy
 
-The plugin entry point is subclass of [CEPPlugin](reference-plugin). Each plugin class has set of methods which allow plugin system to retrieve information about extensions and middleware which should be bound to specific object.   
+The plugin entry point is subclass of [Plugin](reference-plugin). Each plugin class has set of methods which allow plugin system to retrieve information about extensions and middleware which should be bound to specific object.   
 
 ### Extensions
 
