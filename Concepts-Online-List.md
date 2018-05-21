@@ -1,16 +1,27 @@
-[ChatEngine.global](reference-chatengine#chat-global) is a global [Chat](reference-chat) room that all instances of [ChatEngine](reference-chatengine) connect to by default. It is a convenience property that provides some handy utility.  
+### Online List
 
-It makes it easy to send/emit a message to all connected clients:  
+A list of all the clients who have joined the chatroom is available from [Chat.users](reference-chat#users).  
 ```objc
-client.global.emit(@"message").data(@{ @"text": @"Sale going on now!" }).perform();
+NSLog(@"Users: %@", chat.users);
 ```  
 
-We also get a list of all online users connected to this instance of ChatEngine.
-```objc
-NSLog(@"Online users: %@", client.global.users.allKeys);
+It returns a list of [User](reference-user)s who have also joined this [Chat](reference-chat).  
+```objc 
+Users: {
+    "serhii": <CENMe::0x000000 uuid: 'serhii'>,
+    "nick": <CENUser::0x000000 uuid: 'nick'; state set: NO>,
+}
 ```  
 
-So how does it work?  
+This property is kept in sync as [User](reference-user)s join and leave the [Chat](reference-chat)s.  
 
-* All [Users](reference-user) connect to [ChatEngine.global](reference-chatengine#chat-global) by default (during [ChatEngine.connect](reference-chatengine#connect))
-* [Me.update](reference-me#update) and [User.state](reference-user#state) operates using [ChatEngine.global](reference-chatengine#chat-global). See: [Users and State](concepts-users-and-state)
+### Online Events
+
+The list of  
+* Any time a new [User](reference-user) joins, the [Chat](reference-chat) emits [$.online.join](reference-chat#event-online-join).
+* When known [User](reference-user) came back online, the [Chat](reference-chat) will emit [$.online.here](reference-chat#event-online-here).  
+```objc
+chat.on(@"$.online.*", ^(NSString *event, CENUser *user) {
+    NSLog(@"'%@' emitted for '%@'", event, user.uuid);
+})
+```  
