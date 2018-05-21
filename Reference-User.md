@@ -17,7 +17,7 @@ Direct is a private channel that anybody can publish to but only the user can su
 
 ```objc
 // Me
-this.client.me.direct.on(@"private-message", ^(NSDictionary *payload) {
+self.client.me.direct.on(@"private-message", ^(NSDictionary *payload) {
     CENUser *sender = payload[CENEventData.sender];
 
     NSLog(@"'%@' sent you a direct message", sender.uuid);
@@ -38,7 +38,7 @@ Feed is a Chat that only streams things a User does, like 'startTyping' or 'idle
 
 ```objc
 // Me
-this.client.me.feed.emit(@"update").data(@{ @"msg": @"I may be away from my computer right now" }).perform();
+self.client.me.feed.emit(@"update").data(@{ @"msg": @"I may be away from my computer right now" }).perform();
 
 // Another user.
 them.feed.on(@"update", ^(NSDictionary *payload) {
@@ -54,7 +54,7 @@ Gets the user state. See [Me.update](reference-me#update) for how to assign stat
 #### EXAMPLE
 
 ```objc
-NSLog(@"User's state: %@", this.client.me.state);
+NSLog(@"User's state: %@", self.client.me.state);
 ```
 
 
