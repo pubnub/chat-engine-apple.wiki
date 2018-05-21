@@ -2,12 +2,12 @@
 
 It makes it easy to send/emit a message to all connected clients:  
 ```objc
-client.global.emit(@"message").data(@{ @"text": @"Sale going on now!" }).perform();
+self.client.global.emit(@"message").data(@{ @"text": @"Sale going on now!" }).perform();
 ```  
 
 We also get a list of all online users connected to this instance of ChatEngine.
 ```objc
-NSLog(@"Online users: %@", client.global.users.allKeys);
+NSLog(@"Online users: %@", self.client.global.users.allKeys);
 ```  
 
 So how does it work?  
