@@ -149,7 +149,7 @@ All `optional` parameters can be omitted from API call (API use builder pattern 
 
 ```objc
 CENConfiguration *configuration = [CENConfiguration configurationWithPublishKey:@"demo-36" subscribeKey:@"demo-36"];
-self.client = CENChatEngine.Client(configuration);
+self.client = [CENChatEngine clientWithConfiguration:configuration];
 self.client.connect(@"PubNub").authKey(@"secret").perform();
 ```
 
@@ -362,7 +362,7 @@ Disconnects, changes authentication token, performs handshake with server and re
 
 ```objc
 CENConfiguration *configuration = [CENConfiguration configurationWithPublishKey:@"demo-36" subscribeKey:@"demo-36"];
-self.client = CENChatEngine.Client(configuration);
+self.client = [CENChatEngine clientWithConfiguration:configuration];
 self.client.connect(@"PubNub").authKey(@"secret").perform();
 
 self.client.once(@"$.connected", ^(CENChat *chat) {
