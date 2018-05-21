@@ -19,8 +19,8 @@ someChatroom.plugin([CENMarkdownPlugin class]).store();
 or registered as proto plugin for specific objects type using [ChatEngine](reference-chatengine) client:  
 ```objc
 /**
- * Add typing indicator plugin functionality to each chat instance which will be created 
- * during ChatEngine client lifecycle.
+ * Add typing indicator plugin functionality to each chat instance which will be 
+ * created during ChatEngine client lifecycle.
  */
 self.client.proto(@"Chat", [CENTypingIndicatorPlugin class]).store()
 ```  
@@ -56,7 +56,9 @@ if (someChatroom.plugin(@"ti2").exists()) {
 Same check can be done for proto plugin and specification of object type:  
 ```objc
 if (self.client.proto(@"Chat", @"ti2").exists()) {
-    // Proto plugin with 'ti2' identifier already registered for all Chat instances.
+    /** Proto plugin with 'ti2' identifier already registered for all 
+     * Chat instances.
+     */
 }
 ```
 
