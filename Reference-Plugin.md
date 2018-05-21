@@ -1,7 +1,7 @@
 Plugins is objects which allow to augment ChatEngine objects data flow and functionality.  
 This is main class which is used by plugin system to figure out what extensions and middleware should be used for various ChatEngine object.  
 
-Only developer category on this class provide functionality. This methods should be used by plugin developer to provide client with required information about how it should be used.  
+Only developer category on these class provide functionality. This methods should be used by plugin developer to provide client with required information about how it should be used.  
 
 ### Properties
 
