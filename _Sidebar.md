@@ -144,6 +144,7 @@
     * [once()](reference-user#once)
     * [plugin()](reference-user#plugin)
     * [removeAll()](reference-user#removeall)
+  * [CENConfiguration](reference-configuration)
   * [CENObject](reference-object)
   * [CENEventEmitter](reference-emitter)
   * [CENEvent](reference-event)
