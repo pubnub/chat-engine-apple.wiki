@@ -1,6 +1,6 @@
 * [Home](home)
 * [Getting Started](get-started)
-* Concepts
+* [Concepts](concepts-me)
   * [Me](concepts-me)
   * [Users and State](concepts-users-and-state)
   * [Chats](concepts-chats)
@@ -19,7 +19,14 @@
   * [Build a Plugin](concepts-build-a-plugin)
   * [PubNub Functions](concepts-pubnub-functions)
   * [PubNub Channel Topology](concepts-pubnub-channel-topology)
-* Reference
+* [Plugins](plugins-gravatar)
+  * [Gravatar](plugins-gravatar)
+  * [Markdown](plugins-markdown)
+  * [Online User Search](plugins-online-user-search)
+  * [Random Username](plugins-random-username)
+  * [Typing Indicator](plugins-typing-indicator)
+  * [Unread Messages](plugins-unread-messages)
+* [Reference](reference-chat)
   * [CENChat](reference-chat)
     * [asleep](reference-chat#asleep)
     * [channel](reference-chat#channel)
@@ -44,7 +51,7 @@
     * [removeAll()](reference-chat#removeall)
     * [search()](reference-chat#search)
     * [update()](reference-chat#update)
-    * Events
+    * [Events](reference-chat#event-connected)
       * [$.connected](reference-chat#event-connected)
       * [$.disconnected](reference-chat#event-disconnected)
       * [$.error.auth](reference-chat#event-error-auth)
@@ -76,7 +83,7 @@
     * [reauthorize()](reference-chatengine#reauthorize)
     * [reconnect()](reference-chatengine#reconnect)
     * [removeAll()](reference-chatengine#removeall)
-    * Events
+    * [Events](reference-chatengine#event-created-chat)
       * [$.created.chat](reference-chatengine#event-created-chat)
       * [$.created.me](reference-chatengine#event-created-me)
       * [$.created.user](reference-chatengine#event-created-user)
@@ -104,7 +111,7 @@
     * [plugin()](reference-me#plugin)
     * [removeAll()](reference-me#removeall)
     * [update()](reference-me#update)
-    * Events
+    * [Events](reference-me#event-invite)
       * [$.invite](reference-me#event-invite)
       * [$.error.getState](reference-me#event-error-getstate)
   * [CENSearch](reference-search)
@@ -126,7 +133,7 @@
     * [plugin()](reference-search#plugin)
     * [removeAll()](reference-search#removeall)
     * [search()](reference-search#search)
-    * Events
+    * [Events](reference-search#event-error-search)
       * [$.error.search](reference-search#event-error-search)
       * [$.search.finish](reference-search#event-search-finish)
       * [$.search.page.request](reference-search#event-search-page-request)
