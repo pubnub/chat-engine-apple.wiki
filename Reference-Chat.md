@@ -9,51 +9,51 @@ This is the root [Chat](reference-chat) class that represents a chat room.
 
 <a id="asleep"/>
 
-[`@property (nonatomic, readonly, assign) BOOL asleep`](#asleep)  
+[`@property BOOL asleep`](#asleep)  
 If user manually disconnects via [ChatEngine.disconnect](reference-chatengine#disconnect), the chat is put to `sleep`. If a connection is reestablished via [ChatEngine.reconnect](reference-chatengine#reconnect), sleep chats reconnected automatically.
 
 <br/><a id="channel"/>
 
-[`@property (nonatomic, readonly, copy) NSString *channel`](#channel)  
+[`@property NSString *channel`](#channel)  
 See: [PubNub Channels](https://support.pubnub.com/support/solutions/articles/14000045182-what-is-a-channel-)  
 A string identifier for the Chat room. Any chat with an identical channel will be able to communicate with one another.  
 
 <br/><a id="connected"/>
 
-[`@property (nonatomic, readonly, assign) BOOL connected`](#connected)  
+[`@property BOOL connected`](#connected)  
 Boolean value that indicates of the Chat is connected to the network.  
 
 <br/><a id="hasconnected"/>
 
-[`@property (nonatomic, readonly, assign) BOOL hasConnected`](#hasconnected)  
+[`@property BOOL hasConnected`](#hasconnected)  
 Keep a record if we've every successfully connected to this chat before.  
 
 <br/><a id="isprivate"/>
 
-[`@property (nonatomic, readonly, assign, getter=isPrivate) BOOL private`](#isprivate)  
+[`@property (getter=isPrivate) BOOL private`](#isprivate)  
 Excludes all users from reading or writing to the chat unless they have been explicitly invited via [Chat.invite](#invite).  
 
 <br/><a id="meta"/>
 
-[`@property (nonatomic, readonly, copy) NSDictionary *meta`](#meta)  
+[`@property NSDictionary *meta`](#meta)  
 Chat metadata persisted on the server. Useful for storing things like the name and description. Call [Chat.update](#update) to update remote information.  
 To enabled meta information synchronization, make sure to enable it with [Configuration.enableMeta](reference-configuration#enablemeta).  
 
 <br/><a id="name"/>
 
-[`@property (nonatomic, readonly, copy) NSString *name`](#name)  
+[`@property NSString *name`](#name)  
 Name of channel which has been passed during instance initialization.  
 
 <br/><a id="users"/>
 
-[`@property (nonatomic, readonly, strong) NSDictionary<NSString *, CENUser *> *users`](#users)  
+[`@property NSDictionary<NSString *, CENUser *> *users`](#users)  
 A list of users in this [Chat](reference-chat). Automatically keep in sync as users join and leave the chat. Use [$.join](event-join) and related events to get notified when this changes.  
 
 ### Methods
 
 <a id="connect"/>
 
-[`@property (nonatomic, readonly, strong) CENChat * (^connect)(void)`](#connect)  
+[`@property CENChat * (^connect)(void)`](#connect)  
 Establish authentication with the server, then subscribe with PubNub.  
 
 #### FIRES:
@@ -73,7 +73,7 @@ chat.connect()
 
 <br/><br/><a id="emit"/>
 
-[`@property (nonatomic, readonly, strong) CENChatEmitBuilderInterface * (^emit)(NSString *event)`](#emit)  
+[`@property CENChatEmitBuilderInterface * (^emit)(NSString *event)`](#emit)  
 Send events to other clients in this [Chat](reference-chat). Events are triggered over the network and all events are made on behalf of [Me](reference-me).  
 
 #### PARAMETERS
@@ -100,7 +100,7 @@ chat.on(@"custom-event", ^(NSDictionary *payload) {
 
 <br/><br/><a id="fetchuserupdates"/>
 
-[`@property (nonatomic, readonly, strong) CENChat * (^fetchUserUpdates)(void)`](#fetchuserupdates)  
+[`@property CENChat * (^fetchUserUpdates)(void)`](#fetchuserupdates)  
 Ask PubNub for information about Users in this [Chat](reference-chat).  
 
 
@@ -115,7 +115,7 @@ chat.fetchUserUpdates().on(@"online.*", ^(NSString *event, CENUser *user) {
 
 <br/><br/><a id="invite"/>
 
-[`@property (nonatomic, readonly, strong) CENChat * (^invite)(CENUser *user)`](#invite)  
+[`@property CENChat * (^invite)(CENUser *user)`](#invite)  
 Invite a user to this Chat. Authorizes the invited user in the Chat and send then an invite via [User.direct](reference-user#direct).  
 
 #### PARAMETERS
@@ -141,7 +141,7 @@ me.direct.on(@"$.invite", ^(NSDictionary *payload) {
 
 <br/><br/><a id="leave"/>
 
-[`@property (nonatomic, readonly, strong) CENChat * (^leave)(void)`](#leave)  
+[`@property CENChat * (^leave)(void)`](#leave)  
 Leave from the [Chat](reference-chat) on behalf of [Me](reference-me). Disconnects from the [Chat](reference-chat) and will stop receiving events.  
 
 #### FIRES:
@@ -157,7 +157,7 @@ chat.leave();
 
 <br/><br/><a id="objectify"/>
 
-[`@property (nonatomic, readonly, strong) NSDictionary * (^objectify)(void)`](#objectify)  
+[`@property NSDictionary * (^objectify)(void)`](#objectify)  
 Turns [Chat](reference-chat) into NSDictionary representation.  
 
 #### EXAMPLE
@@ -170,7 +170,7 @@ NSLog(@"Chat dictionary representation: %@", chat.objectify());
 
 <br/><br/><a id="off"/>
 
-[`@property (nonatomic, readonly, strong) CENChat * (^off)(NSString *event, id handler)`](#off)  
+[`@property CENChat * (^off)(NSString *event, id handler)`](#off)  
 Inherited From: [Emitter.off](reference-emitter#off)  
 Stop a handler block from listening to an event.  
 
@@ -195,7 +195,7 @@ chat.off(@"event", self.eventHandlingBlock);
 
 <br/><br/><a id="offany"/>
 
-[`@property (nonatomic, readonly, strong) CENChat * (^offAny)(id handlerBlock)`](#offany)  
+[`@property CENChat * (^offAny)(id handlerBlock)`](#offany)  
 Inherited from: [Emitter.offAny](reference-emitter#offany)  
 Stop a handler block from listen to any events.   
 
@@ -220,7 +220,7 @@ chat.offAny(self.eventHandlingBlock);
 
 <br/><br/><a id="on"/>
 
-[`@property (nonatomic, readonly, strong) CENChat * (^on)(NSString *event, id handler)`](#on)  
+[`@property CENChat * (^on)(NSString *event, id handler)`](#on)  
 Inherited From: [Emitter.on](reference-emitter#on)  
 Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
 
@@ -252,7 +252,7 @@ chat.on(@"event.*", ^(NSString *event, NSDictionary *payload) {
 
 <br/><br/><a id="onany"/>
 
-[`@property (nonatomic, readonly, strong) CENChat * (^onAny)(NSString *event, NSDictionary *payload)`](#onany)  
+[`@property CENChat * (^onAny)(NSString *event, NSDictionary *payload)`](#onany)  
 Inherited From: [Emitter.onAny](reference-emitter#onany)  
 Listen for any event on this object and fire a handler block when it's emitted.  
 
@@ -273,7 +273,7 @@ chat.onAny(^(NSString *event, NSDictionary *payload) {
 
 <br/><br/><a id="once"/>
 
-[`@property (nonatomic, readonly, strong) CENChat * (^once)(NSString *event, id handler)`](#once)  
+[`@property CENChat * (^once)(NSString *event, id handler)`](#once)  
 Inherited From: [Emitter.once](reference-emitter#once)  
 Listen for an event and only fire the handler block a single time.  
 
@@ -295,7 +295,7 @@ chat.once(@"message", ^(NSDictionary *payload) {
 
 <br/><br/><a id="plugin"/>
 
-[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^plugin)(id plugin)`](#plugin)  
+[`@property CENPluginsBuilderInterface * (^plugin)(id plugin)`](#plugin)  
 Tutorials: [Plugins](concepts-plugins)  
 Binds a plugin to this object.  
 
@@ -307,7 +307,7 @@ Binds a plugin to this object.
 
 <br/><br/><a id="removeall"/>
 
-[`@property (nonatomic, readonly, strong) CENChat * (^removeAll)(NSString *event)`](#removeall)  
+[`@property CENChat * (^removeAll)(NSString *event)`](#removeall)  
 Inherited from: [Emitter.removeAll](reference-emitter#removeall)  
 Stop all handler blocks from listening to an event.  
 
@@ -326,7 +326,7 @@ chat.removeAll(@"message");
 
 <br/><br/><a id="search"/>
 
-[`@property (nonatomic, readonly, strong) CENChatSearchBuilderInterface * (^search)(void)`](#search)  
+[`@property CENChatSearchBuilderInterface * (^search)(void)`](#search)  
 See: [Search](reference-search)  
 Search through previously emitted events. Parameters act as `AND` operators. Returns an instance of the emitted based Search. Which will emit all old events unless `event` is supplied.
 
@@ -349,7 +349,7 @@ All `optional` parameters can be omitted from API call (API use builder pattern 
 
 <br/><br/><a id="update"/>
 
-[`@property (nonatomic, readonly, strong) CENChat * (^update)(NSDictionary * __nullable meta)`](#update)  
+[`@property CENChat * (^update)(NSDictionary * __nullable meta)`](#update)  
 Update the [Chat](reference-chat) metadata on the server.
 
 #### PARAMETERS
