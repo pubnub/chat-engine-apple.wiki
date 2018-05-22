@@ -4,7 +4,7 @@ The [ChatEngine](reference-chatengine) object is `CENEventEmitter` subclass. Con
 
 <a id="off"/>
 
-[`@property (nonatomic, readonly, strong) CENEventEmitter * (^off)(NSString *event, id handler)`](#off)  
+[`@property CENEventEmitter * (^off)(NSString *event, id handler)`](#off)  
 Stop a handler block from listening to an event.  
 
 #### PARAMETERS
@@ -29,7 +29,7 @@ object.off(@"event", self.eventHandlingBlock);
 
 <br/><br/><a id="offany"/>
 
-[`@property (nonatomic, readonly, strong) CENEventEmitter * (^offAny)(id handlerBlock)`](#offany)  
+[`@property CENEventEmitter * (^offAny)(id handlerBlock)`](#offany)  
 Stop a handler block from listen to any events.   
 
 #### EXAMPLE
@@ -47,7 +47,7 @@ object.offAny(self.eventHandlingBlock);
 
 <br/><br/><a id="on"/>
 
-[`@property (nonatomic, readonly, strong) CENEventEmitter * (^on)(NSString *event, id handler)`](#on)  
+[`@property CENEventEmitter * (^on)(NSString *event, id handler)`](#on)  
 Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
 
 #### PARAMETERS
@@ -78,7 +78,7 @@ object.on(@"event.*", ^(NSString *event, NSDictionary *payload) {
 
 <br/><br/><a id="onany"/>
 
-[`@property (nonatomic, readonly, strong) CENEventEmitter * (^onAny)(id handler)`](#onany)  
+[`@property CENEventEmitter * (^onAny)(id handler)`](#onany)  
 Listen for any event on this object and fire a handler block when it's emitted.  
 
 #### PARAMETERS
@@ -98,7 +98,7 @@ object.onAny(^(NSString *event, NSDictionary *payload) {
 
 <br/><br/><a id="once"/>
 
-[`@property (nonatomic, readonly, strong) CENEventEmitter * (^once)(NSString *event, id handler)`](#once)  
+[`@property CENEventEmitter * (^once)(NSString *event, id handler)`](#once)  
 Listen for an event and only fire the handler block a single time.  
 
 #### PARAMETERS
@@ -118,7 +118,7 @@ object.once(@"message", ^(NSDictionary *payload) {
 
 <br/><a id="removeall"/>
 
-[`@property (nonatomic, readonly, strong) CENObject * (^removeAll)(NSString *event)`](#removeall)  
+[`@property CENObject * (^removeAll)(NSString *event)`](#removeall)  
 Stop all handler blocks from listening to an event.  
 
 #### EXAMPLE
