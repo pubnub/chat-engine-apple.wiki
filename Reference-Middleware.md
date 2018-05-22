@@ -57,7 +57,21 @@ Unique identifier of plugin which instantiated this middleware.
 
 ### Methods
 
-<a id="oncreate"/>
+<a id="runforevent/>
+[`- (void)runForEvent:(NSString *)event withData:(NSMutableDictionary *)data completion:(void(^)(BOOL rejected))block`](#runforevent)  
+Middleware trigger method. This method called each time when plugins system identify this middleware as the one which should handle event. 
+Middleware should use this opportunity to modify provided `data` payload as it required (by plugin logic).  
+
+**WARNING:** Middleware shouldn't remove any keys added which is already part of provided payload.  
+
+#### PARAMETERS
+
+| Name       | Type         | Description        |
+|:----------:|:------------:| ------------------ |  
+| `event` | NSString | One of events to which middleware has been registered by providing corresponding information with class [property](#events). |   
+|  `data`  | NSMutableDictionary | Reference on object which has been processed.  |   
+
+<br/><a id="oncreate"/>
 
 [`- (void)onCreate`](#oncreate)  
 Extension initialization completion handler. This method will be called by ChatEngine plugins system when right after extension has been registered with [object](#object).  
