@@ -10,56 +10,56 @@ Powered by [PubNub History](https://www.pubnub.com/docs/ios-objective-c/storage-
 
 <a id="chat"/>
 
-[`@property (nonatomic, readonly, strong) CENChat *chat`](#chat)  
+[`@property CENChat *chat`](#chat)  
 See: [Chat](reference-chat)  
 The [Chat](reference-chat) used for searching.
 
 <br/><a id="count"/>
 
-[`@property (nonatomic, readonly, assign) NSInteger count`](#count)  
+[`@property NSInteger count`](#count)  
 Maximum number of events returned with single search request.  
 
 <br/><a id="end"/>
 
-[`@property (nonatomic, readonly, nullable, strong) NSNumber *end`](#end)  
+[`@property NSNumber *end`](#end)  
 The timetoken to end searching between.  
 
 <br/><a id="event"/>
 
-[`@property (nonatomic, readonly, nullable, copy) NSString *event`](#event)  
+[`@property NSString *event`](#event)  
 The [Event](reference-event) to search for.  
 
 <br/><a id="hasmore"/>
 
-[`@property (nonatomic, readonly, assign) BOOL hasMore`](#hasmore)  
+[`@property BOOL hasMore`](#hasmore)  
 Flag which represent whether there is potentially more data available in [Chat](reference-chat) history. This flag can be used for conditional call of [Search.next](reference-search#next).
 
 <br/><a id="limit"/>
 
-[`@property (nonatomic, readonly, assign) NSInteger limit`](#limit)  
+[`@property NSInteger limit`](#limit)  
 The maximum number of results to return that match search criteria. Search will continue operating until it returns this number of results or it reached the end of history.  
 Limit will be ignored in case if both `start` and `end` timetokens has been passed to search configuration.  
 
 <br/><a id="pages"/>
 
-[`@property (nonatomic, readonly, assign) NSInteger pages`](#pages)  
+[`@property NSInteger pages`](#pages)  
 Maximum number of search request which can be performed to reach specified search end criteria: `limit`.  
 
 <br/><a id="sender"/>
 
-[`@property (nonatomic, readonly, nullable, strong) CENUser *sender`](#sender)  
+[`@property CENUser *sender`](#sender)  
 The [User](reference-user) who sent the message.  
 
 <br/><a id="start"/>
 
-[`@property (nonatomic, readonly, nullable, strong) NSNumber *start`](#start)  
+[`@property NSNumber *start`](#start)  
 The timetoken to begin searching between.  
 
 ### Methods
 
 <a id="next"/>
 
-[`@property (nonatomic, readonly, strong) CENSearch * (^next)(void)`](#next)  
+[`@property CENSearch * (^next)(void)`](#next)  
 Search for older events (if possible).  
 
 
@@ -79,7 +79,7 @@ search.search();
 
 <br/><br/><a id="off"/>
 
-[`@property (nonatomic, readonly, strong) CENSearch * (^off)(NSString *event, id handler)`](#off)  
+[`@property CENSearch * (^off)(NSString *event, id handler)`](#off)  
 Inherited From: [Emitter.off](reference-emitter#off)  
 Stop a handler block from listening to an event.  
 
@@ -104,7 +104,7 @@ search.off(@"event", self.eventHandlingBlock);
 
 <br/><br/><a id="offany"/>
 
-[`@property (nonatomic, readonly, strong) CENSearch * (^offAny)(id handlerBlock)`](#offany)  
+[`@property CENSearch * (^offAny)(id handlerBlock)`](#offany)  
 Inherited from: [Emitter.offAny](reference-emitter#offany)  
 Stop a handler block from listen to any events.   
 
@@ -129,7 +129,7 @@ search.offAny(self.eventHandlingBlock);
 
 <br/><br/><a id="on"/>
 
-[`@property (nonatomic, readonly, strong) CENSearch * (^on)(NSString *event, id handler)`](#on)  
+[`@property CENSearch * (^on)(NSString *event, id handler)`](#on)  
 Inherited From: [Emitter.on](reference-emitter#on)  
 Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
 
@@ -161,7 +161,7 @@ search.on(@"$.search.*", ^(NSString *event, NSDictionary *payload) {
 
 <br/><br/><a id="onany"/>
 
-[`@property (nonatomic, readonly, strong) CENSearch * (^onAny)(NSString *event, NSDictionary *payload)`](#onany)  
+[`@property CENSearch * (^onAny)(NSString *event, NSDictionary *payload)`](#onany)  
 Inherited From: [Emitter.onAny](reference-emitter#onany)  
 Listen for any event on this object and fire a handler block when it's emitted.  
 
@@ -182,7 +182,7 @@ search.onAny(^(NSString *event, NSDictionary *payload) {
 
 <br/><br/><a id="once"/>
 
-[`@property (nonatomic, readonly, strong) CENSearch * (^once)(NSString *event, id handler)`](#once)  
+[`@property CENSearch * (^once)(NSString *event, id handler)`](#once)  
 Inherited From: [Emitter.once](reference-emitter#once)  
 Listen for an event and only fire the handler block a single time.  
 
@@ -204,7 +204,7 @@ search.once(@"message", ^(NSDictionary *payload) {
 
 <br/><br/><a id="plugin"/>
 
-[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^plugin)(id plugin)`](#plugin)  
+[`@property CENPluginsBuilderInterface * (^plugin)(id plugin)`](#plugin)  
 Tutorials: [Plugins](concepts-plugins)  
 Binds a plugin to this object.  
 
@@ -216,7 +216,7 @@ Binds a plugin to this object.
 
 <br/><br/><a id="removeall"/>
 
-[`@property (nonatomic, readonly, strong) CENSearch * (^removeAll)(NSString *event)`](#removeall)  
+[`@property CENSearch * (^removeAll)(NSString *event)`](#removeall)  
 Inherited from: [Emitter.removeAll](reference-emitter#removeall)  
 Stop all handler blocks from listening to an event.  
 
@@ -234,7 +234,7 @@ search.removeAll(@"message");
 
 <br/><br/><a id="search"/>
 
-[`@property (nonatomic, readonly, strong) CENSearch * (^search)(void)`](#search)  
+[`@property CENSearch * (^search)(void)`](#search)  
 Search for events which conform to configured search criteria.    
 
 #### EXAMPLE
