@@ -2,7 +2,7 @@
 
 It's super easy to use plugins. Just import plugin as any other framework into your classes which use [ChatEngine](reference-chatengine).
 
-ChatEngine provided plugins can be added through CocoaPods by adding corresponding _pod_ line into **Podfile**. In this example we will use [Unread messages count](plugins-unread-messages-count) plugin as reference. First, add it into **Podfile**:  
+ChatEngine provided plugins can be added through CocoaPods by adding corresponding _pod_ line into **Podfile**. In this example we will use [Unread messages](plugins-unread-messages) plugin as reference. First, add it into **Podfile**:  
 ```ruby
 pod "CENChatEngine/Plugin/UnreadMessages"
 ```
