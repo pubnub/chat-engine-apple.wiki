@@ -6,28 +6,45 @@ Only developer category on this class provide functionality. These methods shoul
 
 <a id="configuration"/>
 
-[`@property (nonatomic, nullable, readonly, weak) NSDictionary *configuration`](#configuration)  
+[`@property NSDictionary *configuration`](#configuration)  
 Dictionary which is passed during plugin registration and may contain extension configuration information.   
 
 <a id="object"/>
 
-[`@property (nonatomic, nullable, readonly, weak) CENObject *object`](#object)  
+[`@property CENObject *object`](#object)  
 Object for which extended interface has been provided.  
 
 <br/><a id="identifier"/>
 
-[`@property (class, nonatomic, readonly, copy) NSString *identifier`](#identifier)  
+[`@property NSString *identifier`](#identifier)  
 Unique identifier of plugin which instantiated this extension.  
 
 ### Methods
 
-<a id="extensionclassfor"/>
+<br/><a id="oncreate"/>
 
-[`- (nullable Class)extensionClassFor:(CENObject *)object`](#extensionclassfor)  
-When implemented by plugin, it provide information about [extension](reference-extension) class which should be used for passed `object` instance.  
+[`- (void)onCreate`](#oncreate)  
+Extension initialization completion handler. This method will be called by ChatEngine plugins system when right after extension has been registered with [object](#object).  
 
-#### PARAMETERS
+This method called from within extension context block and it is safe to get access to [object](#object) for which it has been registered and [configuration](reference-plugin#configuration) with which plugin has been registered.  
 
-| Name    | Type         | Attributes | Description        |
-|:-------:|:------------:|:----------:| ------------------ |  
-| `object` | [CENObject](reference-object) | | ChatEngine object for which interface extension requested.  |   
+#### EXAMPLE
+
+Bellow is code from [unread messages](plugins-unread-messages) plugin initialization completion block:  
+```objc
+- (void)onCreate {
+    
+    NSString *identifier = self.identifier;
+    __weak __typeof__(self) weakSelf = self;
+    
+    self.eventHandlerBlock = ^(NSDictionary *event) {
+        CENChat *chat = event[CENEventData.chat];
+        
+        [chat extensionWithIdentifier:identifier
+                              context:^(CENUnreadMessagesExtension *extension) {
+
+            [weakSelf handleEvent:event];
+        }];
+    };
+}
+```
