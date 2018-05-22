@@ -162,7 +162,6 @@ user.onAny(^(NSString *event, NSDictionary *payload) {
 });
 ```
 
-
 <br/><br/><a id="once"/>
 
 [`@property CENUser * (^once)(NSString *event, id handler)`](#once)  
@@ -200,7 +199,7 @@ Binds a plugin to this object.
  
 <br/><br/><a id="extension"/>
 
-[`@property CENObject * (^extension)(id plugin, void(^block)(id extension))`](#extension)  
+[`@property CENUser * (^extension)(id plugin, void(^block)(id extension))`](#extension)  
 Tutorials: [Plugins](concepts-plugins#plugin-extension)  
 Binds a plugin to this object.  
 
