@@ -1,13 +1,33 @@
 Check out [markdown](plugins-markdown) and [typing indicator](plugins-typing-indicator) plugins for some examples of plugins.  
 
-#### WHAT IS A PLUGIN?  
+### What is Plugin?  
 
 A plugin is set of classes which allow to augment ChatEngine objects functionality and data flow within.  
 
 ### Plugin Anatomy
 
 Plugin package consist from two or three components (depending from plugin requirements): [plugin](reference-plugin), [extension](reference-extension) and [middleware](reference-middleware).  
-The plugin entry point is subclass of [Plugin](reference-plugin). Each plugin class has set of methods which allow plugin system to retrieve information about extensions and middleware which should be bound to specific object.   
+The plugin system use subclass of [Plugin](reference-plugin) as entry point. This class using developer-available interface provide information which is required by plugin system to identify where and how plugin's package components should be used.  
+
+
+### Plugin
+
+After you create class which will be entry point, import corresponding header and use it as super class:  
+```objc
+#import <CENChatEngine/CEPPlugin.h>
+
+@interface MyPlugin : CEPPlugin
+
+@end
+```
+
+In your _MyPlugin_ implementation file import developer's category for plugin:  
+
+```objc
+#import <CENChatEngine/CEPPlugin+Developer.h>
+```
+
+Available methods from developer interface described [here](reference-plugin).
 
 ### Extensions
 
