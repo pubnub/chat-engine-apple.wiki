@@ -306,6 +306,19 @@ Binds a plugin to this object.
 | Name      | Type     | Description |
 |:---------:|:--------:| ----------- |
 | `plugin ` | id       | The plugin class or identifier. |
+ 
+<br/><br/><a id="extension"/>
+
+[`@property CENChat * (^extension)(id plugin, void(^block)(id extension))`](#extension)  
+Tutorials: [Plugins](concepts-plugins#plugin-extension)  
+Binds a plugin to this object.  
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+|:---------:|:--------:| ----------- |
+| `plugin` | id       | The plugin class or identifier. |
+| `block` | ^(id extension) | Reference on extension execution context block. Block pass one argument - reference on extension instance which can be used. |
 
 <br/><br/><a id="removeall"/>
 
