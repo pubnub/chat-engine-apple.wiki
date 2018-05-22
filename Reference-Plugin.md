@@ -58,7 +58,8 @@ When implemented by plugin, it provide information about [middleware](reference-
 #### EXAMPLE
 
 ```objc
-- (Class)middlewareClassForLocation:(NSString *)location object:(CENObject *)object {
+- (Class)middlewareClassForLocation:(NSString *)location 
+                             object:(CENObject *)object {
     
     if ([location isEqualToString:CEPMiddlewareLocations.on] && 
         [object isKindOfClass:[CENChat class]]) {
