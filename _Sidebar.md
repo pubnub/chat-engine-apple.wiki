@@ -155,3 +155,7 @@
   * [CENObject](reference-object)
   * [CENEventEmitter](reference-emitter)
   * [CENEvent](reference-event)
+  * [Plugins](reference-plugin)
+    * [CEPPlugin](reference-plugin)
+    * [CEPExtension](reference-extension)
+    * [CEPMiddleware](reference-middleware)
