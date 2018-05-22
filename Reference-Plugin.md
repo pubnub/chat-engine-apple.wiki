@@ -7,12 +7,12 @@ Only developer category on these class provide functionality. This methods shoul
 
 <a id="configuration"/>
 
-[`@property (nonatomic, nullable, copy) NSDictionary *configuration`](#configuration)  
+[`@property NSDictionary *configuration`](#configuration)  
 Dictionary which is passed during plugin registration and will be passed by ChatEngine during extension and/or middleware instantiation.  
 
 <br/><a id="identifier"/>
 
-[`@property (class, nonatomic, readonly, copy) NSString *identifier`](#identifier)  
+[`@property NSString *identifier`](#identifier)  
 Default plugin identifier.  
 
 ### Methods
