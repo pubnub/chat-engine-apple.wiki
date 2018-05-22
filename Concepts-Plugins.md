@@ -29,6 +29,7 @@ Plugins can be registered by their default identifier (which is set by developer
 Custom identifiers may became helpful, when same plugin should be used on object with different configurations. Also different identifiers can be useful for plugin developers when their plugin depends on another's plugin extensions (custom identifier here will help to avoid collusion with plugins which may be used by another plugins or user on their own).   
 
 ##### PROTO
+
 <a href="register-proto"/>  
 
 Proto plugins registered for specific object type ([Chat](reference-chat), [User](reference-user), [Me](reference-me) or [Search](reference-search)) and allow [ChatEngine](reference-chatengine) client plugins system to bind specified plugin to each new instance of specified object type.  
@@ -56,6 +57,7 @@ self.client.proto(@"Chat", [CENUnreadMessagesPlugin class]).store();
 ```
 
 ##### OBJECT
+
 <a href="register-object-plugin"/>
 
 Register plugin to work with specific object. Following object has interface which allow to register plugins: [Chat](reference-chat), [User](reference-user), [Me](reference-me) and [Search](reference-search).  
