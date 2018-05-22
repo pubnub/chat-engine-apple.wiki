@@ -1,3 +1,5 @@
+# CENUser
+
 This is our User class which represents a connected client. User's are automatically created and managed by [Chats](reference-chat), but you can also instantiate them yourself.
 
 ### Subclass  
