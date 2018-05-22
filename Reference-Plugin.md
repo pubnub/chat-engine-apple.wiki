@@ -24,9 +24,9 @@ When implemented by plugin, it provide information about [extension](reference-e
 
 #### PARAMETERS
 
-| Name    | Type         | Attributes | Description        |
-|:-------:|:------------:|:----------:| ------------------ |  
-| `object` | [CENObject](reference-object) | | ChatEngine object for which interface extension requested.  |   
+| Name    | Type         | Description        |
+|:-------:|:------------:| ------------------ |  
+| `object` | [CENObject](reference-object) | ChatEngine object for which interface extension requested.  |   
 
 #### EXAMPLE
 
@@ -50,10 +50,10 @@ When implemented by plugin, it provide information about [middleware](reference-
 
 #### PARAMETERS
 
-| Name       | Type         | Attributes | Description        |
-|:----------:|:------------:|:----------:| ------------------ |  
-| `location` | NSString | | One of middleware mount [locations](reference-middleware-locations).  |   
-|  `object`  | [CENObject](reference-object) | | ChatEngine object for which interface extension requested.  |    
+| Name       | Type         | Description        |
+|:----------:|:------------:| ------------------ |  
+| `location` | NSString | One of middleware mount [locations](reference-middleware-locations).  |   
+|  `object`  | [CENObject](reference-object) | ChatEngine object for which interface extension requested.  |    
 
 #### EXAMPLE
 
