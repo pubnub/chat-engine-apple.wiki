@@ -58,6 +58,7 @@ Unique identifier of plugin which instantiated this middleware.
 ### Methods
 
 <a id="runforevent/>
+
 [`- (void)runForEvent:(NSString *)event withData:(NSMutableDictionary *)data completion:(void(^)(BOOL rejected))block`](#runforevent)  
 Middleware trigger method. This method called each time when plugins system identify this middleware as the one which should handle event. 
 Middleware should use this opportunity to modify provided `data` payload as it required (by plugin logic). Data in `data` object described by [event data keys](reference-event-data).
