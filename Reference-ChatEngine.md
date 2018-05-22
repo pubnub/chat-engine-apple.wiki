@@ -24,7 +24,7 @@ self.client = [CENChatEngine clientWithConfiguration:configuration];
 
 <a id="chat"/>
 
-[`@property (nonatomic, readonly, strong) CENChatBuilderInterface * (^Chat)(void)`](#chat)  
+[`@property CENChatBuilderInterface * (^Chat)(void)`](#chat)  
 Property provide access to builder which allow create or fetch [chat](reference-chat). `create()` API will instantiate new [Chat](reference-chat) instance, or returns an existing instance if chat has already been created.  
 
 #### PARAMETERS
@@ -57,19 +57,19 @@ CENChat *chat = self.client.Chat().name(@"lobby").get();
 
 <br/><br/><a id="chats"/>
 
-[`@property (nonatomic, readonly, strong) NSDictionary<NSString *, CENChat *> *chats`](#chats)  
+[`@property NSDictionary<NSString *, CENChat *> *chats`](#chats)  
 A map of all known [Chats](reference-chat) in this instance of ChatEngine.
 
 
 <br/><br/><a id="chat-global"/>
 
-[`@property (nonatomic, readonly, strong) CENChat *global`](#chat-global)  
+[`@property CENChat *global`](#chat-global)  
 A global [Chat](reference-chat) that all [Users](reference-user) join when they connect to ChatEngine. Useful for announcement, alerts, and global events.
 
 
 <br/><br/><a id="user"/>
 
-[`@property (nonatomic, readonly, strong) CENUserBuilderInterface * (^User)(NSString *uuid)`](#user)  
+[`@property CENUserBuilderInterface * (^User)(NSString *uuid)`](#user)  
 Property provide access to builder which allow create or fetch [user](reference-user). `create()` API will instantiate new [User](reference-user) instance, or returns an existing instance if user has already been created.  
 
 #### PARAMETERS
@@ -100,25 +100,25 @@ CENUser *user = self.client.User(@"PubNub").get();
 
 <br/><br/><a id="users"/>
 
-[`@property (nonatomic, readonly, strong) NSDictionary<NSString *, CENUser *> *users`](#users)  
+[`@property NSDictionary<NSString *, CENUser *> *users`](#users)  
 A map of all known [Users](reference-user) in this instance of ChatEngine.
 
 
 <br/><br/><a id="me"/>
 
-[`@property (nonatomic, nullable, readonly, strong) CENMe *me`](#me)  
+[`@property CENMe *me`](#me)  
 This instance of ChatEngine represented as a special [User](reference-user) known as [Me](reference-me).
 
 
 <br/><br/><a id="pubnub"/>
 
-[`@property (nonatomic, nullable, readonly, strong) PubNub *pubnub`](#me)  
+[`@property PubNub *pubnub`](#me)  
 An instance of PubNub, the networking infrastructure that powers the realtime communication between [Users](reference-user) in Chats.
 
 
 <br/><br/><a id="isready"/>
 
-[`@property (nonatomic, readonly, getter = isReady, assign) BOOL ready`](#isready)  
+[`@property (getter = isReady) BOOL ready`](#isready)  
 Indicates if ChatEngine has fired the `$.ready` event.
 
 
@@ -126,7 +126,7 @@ Indicates if ChatEngine has fired the `$.ready` event.
 
 <a id="connect"/>
 
-[`@property (nonatomic, readonly, strong) CENUserConnectBuilderInterface * (^connect)(NSString *uuid)`](#connect)  
+[`@property CENUserConnectBuilderInterface * (^connect)(NSString *uuid)`](#connect)  
 Connect to realtime service and create instance of [Me](reference-me).  
 
 #### PARAMETERS
@@ -156,7 +156,7 @@ self.client.connect(@"PubNub").authKey(@"secret").perform();
 
 <br/><br/><a id="disconnect"/>
 
-[`@property (nonatomic, readonly, strong) CENChatEngine * (^disconnect)(void)`](#disconnect)  
+[`@property CENChatEngine * (^disconnect)(void)`](#disconnect)  
 Disconnect from all [Chats](reference-chat) and mark them as asleep.  
 
 #### FIRES:
@@ -181,7 +181,7 @@ chat.on(@"$.disconnected", ^{
 
 <br/><br/><a id="off"/>
 
-[`@property (nonatomic, readonly, strong) CENChatEngine * (^off)(NSString *event, id handler)`](#off)  
+[`@property CENChatEngine * (^off)(NSString *event, id handler)`](#off)  
 Inherited From: [Emitter.off](reference-emitter#off)  
 Stop a handler block from listening to an event.  
 
@@ -206,7 +206,7 @@ self.client.off(@"$.created.chat", self.eventHandlingBlock);
 
 <br/><br/><a id="offany"/>
 
-[`@property (nonatomic, readonly, strong) CENChatEngine * (^offAny)(id handler)`](#offany)  
+[`@property CENChatEngine * (^offAny)(id handler)`](#offany)  
 Inherited from: [Emitter.offAny](reference-emitter#offany)  
 Stop a handler block from listen to any events.   
 
@@ -231,7 +231,7 @@ self.client.offAny(self.eventHandlingBlock);
 
 <br/><br/><a id="on"/>
 
-[`@property (nonatomic, readonly, strong) CENChatEngine * (^on)(NSString *event, id handler)`](#on)  
+[`@property CENChatEngine * (^on)(NSString *event, id handler)`](#on)  
 Inherited From: [Emitter.on](reference-emitter#on)  
 Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
 
@@ -263,7 +263,7 @@ self.client.on(@"$.created.*", ^(NSString *event, id emitter, NSDictionary *payl
 
 <br/><br/><a id="onany"/>
 
-[`@property (nonatomic, readonly, strong) CENChatEngine * (^onAny)(NSString *event, id emitter, NSDictionary *payload)`](#onany)  
+[`@property CENChatEngine * (^onAny)(NSString *event, id emitter, NSDictionary *payload)`](#onany)  
 Inherited From: [Emitter.onAny](reference-emitter#onany)  
 Listen for any event on this object and fire a handler block when it's emitted.  
 
@@ -284,7 +284,7 @@ self.client.onAny(^(NSString *event, id emitter, NSDictionary *payload) {
 
 <br/><br/><a id="once"/>
 
-[`@property (nonatomic, readonly, strong) CENChatEngine * (^once)(NSString *event, id handler)`](#once)  
+[`@property CENChatEngine * (^once)(NSString *event, id handler)`](#once)  
 Inherited From: [Emitter.once](reference-emitter#once)  
 Listen for an event and only fire the handler block a single time.  
 
@@ -306,7 +306,7 @@ self.client.once(@"$.ready", ^(id emitter, NSDictionary *payload) {
 
 <br/><br/><a id="proto"/>
 
-[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^proto)(NSString *object, id plugin)`](#proto)  
+[`@property CENPluginsBuilderInterface * (^proto)(NSString *object, id plugin)`](#proto)  
 Inherited From: [Emitter.once](reference-emitter#once)  
 Listen for an event and only fire the handler block a single time.  
 
@@ -349,7 +349,7 @@ self.client.proto(@"Chat", @"my-typing-indicator").remove();
 
 <br/><br/><a id="reauthorize"/>
 
-[`@property (nonatomic, readonly, strong) CENChatEngine * (^reauthorize)(NSString *authKey)`](#reauthorize)  
+[`@property CENChatEngine * (^reauthorize)(NSString *authKey)`](#reauthorize)  
 Disconnects, changes authentication token, performs handshake with server and reconnects with new auth key. Used for extending logged in session for active users.
 
 #### PARAMETERS
@@ -380,7 +380,7 @@ self.client.once(@"$.connected", ^(CENChat *chat) {
 
 <br/><br/><a id="reconnect"/>
 
-[`@property (nonatomic, readonly, strong) CENChatEngine * (^reconnect)(void)`](#reconnect)  
+[`@property CENChatEngine * (^reconnect)(void)`](#reconnect)  
 Performs authentication with server and restores connection to all sleeping chats.
 
 #### FIRES:
@@ -402,7 +402,7 @@ self.client.reconnect();
 
 <br/><br/><a id="removeall"/>
 
-[`@property (nonatomic, readonly, strong) CENChatEngine * (^removeAll)(NSString *event)`](#removeall)  
+[`@property CENChatEngine * (^removeAll)(NSString *event)`](#removeall)  
 Inherited from: [Emitter.removeAll](reference-emitter#removeall)  
 Stop all handler blocks from listening to an event.  
 
