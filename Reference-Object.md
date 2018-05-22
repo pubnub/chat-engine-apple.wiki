@@ -52,4 +52,17 @@ Binds a plugin to this object.
 
 | Name      | Type     | Description |
 |:---------:|:--------:| ----------- |
-| `plugin ` | id       | The plugin class or identifier. |
+| `plugin` | id       | The plugin class or identifier. |
+ 
+<br/><a id="extension"/>
+
+[`@property (nonatomic, readonly, strong) CENObject * (^extension)(id plugin, void(^block)(id __nullable extension))`](#extension)  
+Tutorials: [Plugins](concepts-plugins#plugin-identifier)  
+Binds a plugin to this object.  
+
+#### PARAMETERS
+
+| Name      | Type     | Description |
+|:---------:|:--------:| ----------- |
+| `plugin` | id       | The plugin class or identifier. |
+| `block` | ^(id __nullable extension) | Reference on extension execution context block. Block pass one argument - reference on extension instance which can be used. |
