@@ -21,7 +21,7 @@ Unique identifier of plugin which instantiated this extension.
 
 ### Methods
 
-<br/><a id="oncreate"/>
+<a id="oncreate"/>
 
 [`- (void)onCreate`](#oncreate)  
 Extension initialization completion handler. This method will be called by ChatEngine plugins system when right after extension has been registered with [object](#object).  
