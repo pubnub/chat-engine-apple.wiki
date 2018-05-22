@@ -9,7 +9,7 @@ This is our User class which represents a connected client. User's are automatic
 
 <a id="direct"/>
 
-[`@property (nonatomic, readonly, strong) CENChat *direct`](#direct)  
+[`@property CENChat *direct`](#direct)  
 See: [Chat](reference-chat)  
 Direct is a private channel that anybody can publish to but only the user can subscribe to. Great for pushing notifications or inviting to other chats. Users will not be able to communicate with one another inside of this chat. Check out the [Chat.invite](reference-chat#invite) method for private chats utilizing [User.direct](reference-user#direct).   
 
@@ -30,7 +30,7 @@ them.direct.emit(@"private-message").data(@{ @"secret": @42 }).perform();
 
 <br/><br/><a id="feed"/>
 
-[`@property (nonatomic, readonly, strong) CENChat *feed`](#feed)  
+[`@property CENChat *feed`](#feed)  
 See: [Chat](reference-chat)  
 Feed is a Chat that only streams things a User does, like 'startTyping' or 'idle' events for example. Anybody can subscribe to a User's feed, but only the User can publish to it. Users will not be able to converse in this channel.
 
@@ -48,7 +48,7 @@ them.feed.on(@"update", ^(NSDictionary *payload) {
 
 <br/><br/><a id="state"/>
 
-[`@property (nonatomic, readonly, copy) NSDictionary *state`](#state)  
+[`@property NSDictionary *state`](#state)  
 Gets the user state. See [Me.update](reference-me#update) for how to assign state values.
 
 #### EXAMPLE
@@ -62,7 +62,7 @@ NSLog(@"User's state: %@", self.client.me.state);
 
 <a id="off"/>
 
-[`@property (nonatomic, readonly, strong) CENUser * (^off)(NSString *event, id handler)`](#off)  
+[`@property CENUser * (^off)(NSString *event, id handler)`](#off)  
 Inherited From: [Emitter.off](reference-emitter#off)  
 Stop a handler block from listening to an event.  
 
@@ -87,7 +87,7 @@ user.off(@"event", self.eventHandlingBlock);
 
 <br/><br/><a id="offany"/>
 
-[`@property (nonatomic, readonly, strong) CENUser * (^offAny)(id handler)`](#offany)  
+[`@property CENUser * (^offAny)(id handler)`](#offany)  
 Inherited from: [Emitter.offAny](reference-emitter#offany)  
 Stop a handler block from listen to any events.   
 
@@ -112,7 +112,7 @@ user.offAny(self.eventHandlingBlock);
 
 <br/><br/><a id="on"/>
 
-[`@property (nonatomic, readonly, strong) CENUser * (^on)(NSString *event, id handler)`](#on)  
+[`@property CENUser * (^on)(NSString *event, id handler)`](#on)  
 Inherited From: [Emitter.on](reference-emitter#on)  
 Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
 
@@ -144,7 +144,7 @@ user.on(@"event.*", ^(NSString *event, NSDictionary *payload) {
 
 <br/><br/><a id="onany"/>
 
-[`@property (nonatomic, readonly, strong) CENUser * (^onAny)(NSString *event, NSDictionary *payload)`](#onany)  
+[`@property CENUser * (^onAny)(NSString *event, NSDictionary *payload)`](#onany)  
 Inherited From: [Emitter.onAny](reference-emitter#onany)  
 Listen for any event on this object and fire a handler block when it's emitted.  
 
@@ -165,7 +165,7 @@ user.onAny(^(NSString *event, NSDictionary *payload) {
 
 <br/><br/><a id="once"/>
 
-[`@property (nonatomic, readonly, strong) CENUser * (^once)(NSString *event, id handler)`](#once)  
+[`@property CENUser * (^once)(NSString *event, id handler)`](#once)  
 Inherited From: [Emitter.once](reference-emitter#once)  
 Listen for an event and only fire the handler block a single time.  
 
@@ -187,7 +187,7 @@ user.once(@"event", ^(NSDictionary *payload) {
 
 <br/><br/><a id="plugin"/>
 
-[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^plugin)(id plugin)`](#plugin)  
+[`@property CENPluginsBuilderInterface * (^plugin)(id plugin)`](#plugin)  
 Inherited From: [Object.plugin](reference-object#plugin)  
 Tutorials: [Plugins](concepts-plugins)  
 Binds a plugin to this object.  
@@ -200,7 +200,7 @@ Binds a plugin to this object.
 
 <br/><br/><a id="removeall"/>
 
-[`@property (nonatomic, readonly, strong) CENUser * (^removeAll)(NSString *event)`](#removeall)  
+[`@property CENUser * (^removeAll)(NSString *event)`](#removeall)  
 Inherited from: [Emitter.removeAll](reference-emitter#removeall)  
 Stop all handler blocks from listening to an event.  
 
