@@ -1,3 +1,5 @@
+# CEPPlugin
+
 Plugins is objects which allow to augment ChatEngine objects data flow and functionality.  
 This is main class which is used by plugin system to figure out what extensions and middleware should be used for various ChatEngine object.  
 
