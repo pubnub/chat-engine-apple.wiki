@@ -29,13 +29,40 @@ In your _MyPlugin_ implementation file import developer's category for plugin:
 
 Available methods from developer interface described [here](reference-plugin).
 
-### Extensions
+### Extension
 
-Objective-C allow to extend class interfaces only at run-time - so it is impossible to extend it before app run with plugins. As way to solve it, added helper method to objects which can be used with plugins:  
+After you create class which will one of extension included into plugin, import corresponding header and use it as super class:  
 ```objc
-chat.extension(@"myPlugin", ^(id extension) {
-    // 'id' can be replaced with actual plugin's extension class name.
-});
-```  
+#import <CENChatEngine/CEPExtension.h>
 
-Extension and it's data bound to `chat` will be available only within this block. If access to extension required later, reference on used object (`chat` in this case) should be passed to async operation completion block. When async operation will require access to object data and extension []
+@interface MyPluginExtension : CEPExtension
+
+@end
+```
+
+In your _MyPluginExtension_ implementation file import developer's category for extension:  
+
+```objc
+#import <CENChatEngine/CEPExtension+Developer.h>
+```
+
+Available methods from developer interface described [here](reference-extension).
+
+### Middleware
+
+After you create class which will one of middleware included into plugin, import corresponding header and use it as super class:  
+```objc
+#import <CENChatEngine/CEPMiddleware.h>
+
+@interface MyPluginMiddleware : CEPMiddleware
+
+@end
+```
+
+In your _MyPluginMiddleware_ implementation file import developer's category for extension:  
+
+```objc
+#import <CENChatEngine/CEPMiddleware+Developer.h>
+```
+
+Available methods from developer interface described [here](reference-middleware).
