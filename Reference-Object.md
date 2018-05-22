@@ -56,7 +56,7 @@ Binds a plugin to this object.
  
 <br/><a id="extension"/>
 
-[`@property CENObject * (^extension)(id plugin, void(^block)(id __nullable extension))`](#extension)  
+[`@property CENObject * (^extension)(id plugin, void(^block)(id extension))`](#extension)  
 Tutorials: [Plugins](concepts-plugins#plugin-extension)  
 Binds a plugin to this object.  
 
