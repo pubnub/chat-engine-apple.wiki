@@ -60,7 +60,7 @@ Unique identifier of plugin which instantiated this middleware.
 <a id="runforevent/>
 [`- (void)runForEvent:(NSString *)event withData:(NSMutableDictionary *)data completion:(void(^)(BOOL rejected))block`](#runforevent)  
 Middleware trigger method. This method called each time when plugins system identify this middleware as the one which should handle event. 
-Middleware should use this opportunity to modify provided `data` payload as it required (by plugin logic).  
+Middleware should use this opportunity to modify provided `data` payload as it required (by plugin logic). Data in `data` object described by [event data keys](reference-event-data).
 
 **WARNING:** Middleware shouldn't remove any keys added which is already part of provided payload.  
 
@@ -70,31 +70,20 @@ Middleware should use this opportunity to modify provided `data` payload as it r
 |:----------:|:------------:| ------------------ |  
 | `event` | NSString | One of events to which middleware has been registered by providing corresponding information with class [property](#events). |   
 |  `data`  | NSMutableDictionary | Reference on object which has been processed.  |   
+|  `block`  | ^(BOOL rejected) | Reference on block which should be called by middleware at the end of data processing. Additionally possible to pass whether middleware doesn't want to handle payload and pass `YES` into called block.  |   
 
 <br/><a id="oncreate"/>
 
 [`- (void)onCreate`](#oncreate)  
-Extension initialization completion handler. This method will be called by ChatEngine plugins system when right after extension has been registered with [object](#object).  
-
-This method called from within extension context block and it is safe to get access to [object](#object) for which it has been registered and [configuration](reference-plugin#configuration) with which plugin has been registered.  
+Middleware initialization completion handler. This method will be called by ChatEngine plugins system when right after middleware has been registered.    
 
 #### EXAMPLE
 
-Bellow is code from [unread messages](plugins-unread-messages) plugin initialization completion block:  
+Bellow is code from [markdown](plugins-markdown) plugin initialization completion block:  
 ```objc
 - (void)onCreate {
     
-    NSString *identifier = self.identifier;
-    __weak __typeof__(self) weakSelf = self;
-    
-    self.eventHandlerBlock = ^(NSDictionary *event) {
-        CENChat *chat = event[CENEventData.chat];
-        
-        [chat extensionWithIdentifier:identifier
-                              context:^(CENUnreadMessagesExtension *extension) {
-
-            [weakSelf handleEvent:event];
-        }];
-    };
+    NSDictionary *configuration = self.configuration[CENMarkdownConfiguration.parserConfiguration] ?: @{};
+    self.parser = [CENMarkdownParser parserWithConfiguration:configuration];
 }
 ```
