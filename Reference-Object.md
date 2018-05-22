@@ -57,7 +57,7 @@ Binds a plugin to this object.
 <br/><a id="extension"/>
 
 [`@property (nonatomic, readonly, strong) CENObject * (^extension)(id plugin, void(^block)(id __nullable extension))`](#extension)  
-Tutorials: [Plugins](concepts-plugins#plugin-identifier)  
+Tutorials: [Plugins](concepts-plugins#plugin-extension)  
 Binds a plugin to this object.  
 
 #### PARAMETERS
