@@ -1,3 +1,5 @@
+# CENSearch
+
 Returned by [Chat.search](reference-chat#search). This is our Search class which allows one to search the backlog of events.  
 Powered by [PubNub History](https://www.pubnub.com/docs/ios-objective-c/storage-and-history).  
 
@@ -216,7 +218,7 @@ Binds a plugin to this object.
  
 <br/><br/><a id="extension"/>
 
-[`@property CENObject * (^extension)(id plugin, void(^block)(id extension))`](#extension)  
+[`@property CENSearch * (^extension)(id plugin, void(^block)(id extension))`](#extension)  
 Tutorials: [Plugins](concepts-plugins#plugin-extension)  
 Binds a plugin to this object.  
 
