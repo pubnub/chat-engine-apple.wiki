@@ -36,8 +36,8 @@ Proto plugins registered for specific object type ([Chat](reference-chat), [User
 
 <a id="register-proto"/>  
 
-[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^proto)(NSString *object, Class plugin)`](#register-proto)
-Property provide access to builder which allow create or fetch [chat](reference-chat). `create()` API will instantiate new [Chat](reference-chat) instance, or returns an existing instance if chat has already been created.  
+[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^proto)(NSString *object, Class plugin)`](#register-proto)  
+Property provide access to builder which allow register proto plugin. `store()` API will bind specified plugin to all objects of specified type.  
 
 ###### PARAMETERS
 
@@ -67,8 +67,8 @@ Register plugin to work with specific object. Following object has interface whi
 
 <a id="register-object-plugin"/>
 
-[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^proto)(NSString *object, Class plugin)`](#register-object-plugin)
-Property provide access to builder which allow create or fetch [chat](reference-chat). `create()` API will instantiate new [Chat](reference-chat) instance, or returns an existing instance if chat has already been created.  
+[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^plugin)(Class plugin)`](#register-object-plugin)  
+Property provide access to builder which allow register plugin for object. `store()` API will instantiate and bind plugin to caller object.  
 
 ###### PARAMETERS
 
@@ -76,7 +76,6 @@ Next parameters can be passed to builder:
 
 | Name            | Type         | Attributes | Default                            | Description |
 |:---------------:|:------------:|:----------:|:----------------------------------:| ----------- |
-| `object`        | NSString     | | | Name of one of available [ChatEngine](reference-chatengine) objects: [Chat](reference-chat), [User](reference-user), [Me](reference-me) or [Search](reference-search) |  
 | `plugin`        | Class        | | | Reference on class of plugin which should be registered. Plugin class should be subclass of [plugin](reference-plugin). |  
 | `identifier`    | NSString     | optional | | Custom identifier under which initialized plugin will be stored and can be retrieved. |  
 | `configuration` | NSDictionary | optional | | Reference on dictionary with plugin configuration (if required by plugin). |  
@@ -86,7 +85,8 @@ All `optional` parameters can be omitted from API call (API use builder pattern 
 ###### EXAMPLE
 
 ```objc
-self.client.proto(@"Chat", [CENUnreadMessagesPlugin class]).store();
+CENChat *chat = self.client.Chat().name(@"simple-chat").create();
+chat.plugin([CENUnreadMessagesPlugin class]).store();
 ```
 
 #### REGISTRATION
