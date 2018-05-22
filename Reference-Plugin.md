@@ -68,7 +68,6 @@ When implemented by plugin, it provide information about [middleware](reference-
 }
 ```
 
-
 <br/><a id="oncreate"/>
 
 [`- (void)onCreate`](#oncreate)  
