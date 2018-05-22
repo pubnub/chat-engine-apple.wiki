@@ -37,10 +37,9 @@ someChatroom.plugin([CENTypingIndicatorPlugin class]).identifier(@"ti1").configu
 someChatroom.plugin([CENTypingIndicatorPlugin class]).identifier(@"ti2").configuration(@{ ... }).store();
 
 // Get reference on typing indicator plugin chat extension.
-[someChatroom extensionWithIdentifier:@"ti2"
-                              context:^(CENTypingIndicatorExtension *extension) {
+someChatroom.extension(@"ti2", ^(CENTypingIndicatorExtension *extension) {
     // Work with extension.
-}];
+});
 ```  
 
 Plugin developers may add helper methods, which allow easier manipulate with extension and middleware using static functions.
