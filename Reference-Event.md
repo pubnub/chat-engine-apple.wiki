@@ -10,18 +10,18 @@ Event represents an event that may be emitted or subscribed to.
 
 <a id="channel"/>
 
-[`@property (nonatomic, readonly, copy) NSString *channel`](#channel)  
+[`@property NSString *channel`](#channel)  
 See: [PubNub Channels](https://support.pubnub.com/support/solutions/articles/14000045182-what-is-a-channel-)  
 The [Chat.channel](reference-chat#channel) that this events is registered to.
 
 <a id="chat"/>
 
-[`@property (nonatomic, readonly, strong) CENChat *chat`](#chat)  
+[`@property CENChat *chat`](#chat)  
 Events are always a property of a [Chat](reference-chat). Responsible for listening to specific events and firing events when they occur.
 
 <br/><a id="event"/>
 
-[`@property (nonatomic, readonly, copy) NSString *event`](#event)  
+[`@property NSString *event`](#event)  
 The string representation of the event. This is supplied as the first parameter to [Chat.on](reference-chat#on).
 
 
@@ -29,7 +29,7 @@ The string representation of the event. This is supplied as the first parameter 
 
 <a id="off"/>
 
-[`@property (nonatomic, readonly, strong) CENUser * (^off)(NSString *event, id handler)`](#off)  
+[`@property CENUser * (^off)(NSString *event, id handler)`](#off)  
 Inherited From: [Emitter.off](reference-emitter#off)  
 Stop a handler block from listening to an event.  
 
@@ -54,7 +54,7 @@ event.off(@"event", self.eventHandlingBlock);
 
 <br/><br/><a id="offany"/>
 
-[`@property (nonatomic, readonly, strong) CENUser * (^offAny)(id handler)`](#offany)  
+[`@property CENUser * (^offAny)(id handler)`](#offany)  
 Inherited from: [Emitter.offAny](reference-emitter#offany)  
 Stop a handler block from listen to any events.   
 
@@ -79,7 +79,7 @@ event.offAny(self.eventHandlingBlock);
 
 <br/><br/><a id="on"/>
 
-[`@property (nonatomic, readonly, strong) CENUser * (^on)(NSString *event, id handler)`](#on)  
+[`@property CENUser * (^on)(NSString *event, id handler)`](#on)  
 Inherited From: [Emitter.on](reference-emitter#on)  
 Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
 
@@ -111,7 +111,7 @@ event.on(@"event.*", ^(NSString *event, NSDictionary *payload) {
 
 <br/><br/><a id="onany"/>
 
-[`@property (nonatomic, readonly, strong) CENUser * (^onAny)(NSString *event, NSDictionary *payload)`](#onany)  
+[`@property CENUser * (^onAny)(NSString *event, NSDictionary *payload)`](#onany)  
 Inherited From: [Emitter.onAny](reference-emitter#onany)  
 Listen for any event on this object and fire a handler block when it's emitted.  
 
@@ -132,7 +132,7 @@ event.onAny(^(NSString *event, NSDictionary *payload) {
 
 <br/><br/><a id="once"/>
 
-[`@property (nonatomic, readonly, strong) CENUser * (^once)(NSString *event, id handler)`](#once)  
+[`@property CENUser * (^once)(NSString *event, id handler)`](#once)  
 Inherited From: [Emitter.once](reference-emitter#once)  
 Listen for an event and only fire the handler block a single time.  
 
@@ -154,7 +154,7 @@ event.once(@"event", ^(NSDictionary *payload) {
 
 <br/><br/><a id="plugin"/>
 
-[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^plugin)(id plugin)`](#plugin)  
+[`@property CENPluginsBuilderInterface * (^plugin)(id plugin)`](#plugin)  
 Inherited From: [Object.plugin](reference-object#plugin)  
 Tutorials: [Plugins](concepts-plugins)  
 Binds a plugin to this object.  
@@ -167,7 +167,7 @@ Binds a plugin to this object.
 
 <br/><br/><a id="removeall"/>
 
-[`@property (nonatomic, readonly, strong) CENUser * (^removeAll)(NSString *event)`](#removeall)  
+[`@property CENUser * (^removeAll)(NSString *event)`](#removeall)  
 Inherited from: [Emitter.removeAll](reference-emitter#removeall)  
 Stop all handler blocks from listening to an event.  
 
