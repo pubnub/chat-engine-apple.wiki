@@ -18,7 +18,7 @@ Now we can import plugin into class which is responsible for work with [ChatEngi
 #import <CENChatEngine/CENUnreadMessagesPlugin.h>
 ```
 
-### Registration
+### Register Plugins
 
 Plugin should be registered with required [ChatEngine](reference-chatengine) client so it can be used.  
 There is two ways to register plugin: [proto](#register-proto-section) and [object plugin](#register-object-plugin-section).  
@@ -47,7 +47,7 @@ Next parameters can be passed to builder:
 |:---------------:|:------------:|:----------:|:----------------------------------:| ----------- |
 | `object`        | NSString     | | | Name of one of available [ChatEngine](reference-chatengine) objects: [Chat](reference-chat), [User](reference-user), [Me](reference-me) or [Search](reference-search) |  
 | `plugin`        | Class        | | | Reference on class of plugin which should be registered. Plugin class should be subclass of [plugin](reference-plugin). |  
-| `identifier`    | NSString     | optional | | Custom identifier under which initialized plugin will be stored and can be retrieved. |  
+| `identifier`    | NSString     | optional | `Identifier provided by plugin developer` | Custom identifier under which initialized plugin will be stored and can be retrieved. |  
 | `configuration` | NSDictionary | optional | | Reference on dictionary with plugin configuration (if required by plugin). |  
 
 All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).   
@@ -77,7 +77,7 @@ Next parameters can be passed to builder:
 | Name            | Type         | Attributes | Default                            | Description |
 |:---------------:|:------------:|:----------:|:----------------------------------:| ----------- |
 | `plugin`        | Class        | | | Reference on class of plugin which should be registered. Plugin class should be subclass of [plugin](reference-plugin). |  
-| `identifier`    | NSString     | optional | | Custom identifier under which initialized plugin will be stored and can be retrieved. |  
+| `identifier`    | NSString     | optional | `Identifier provided by plugin developer` | Custom identifier under which initialized plugin will be stored and can be retrieved. |  
 | `configuration` | NSDictionary | optional | | Reference on dictionary with plugin configuration (if required by plugin). |  
 
 All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).   
@@ -89,71 +89,140 @@ CENChat *chat = self.client.Chat().name(@"simple-chat").create();
 chat.plugin([CENUnreadMessagesPlugin class]).store();
 ```
 
-#### REGISTRATION
-Plugin should be registered with specific object:
-```objc
-// Create a new chatroom.
-CENChat *someChatroom = self.client.Chat().name(@"new-channel").create();
+### Unregister Plugins
 
-// Attach the plugin to the new chatroom.
-someChatroom.plugin([CENMarkdownPlugin class]).store();
+To stop plugin operation (middleware for example) it can be removed from specific object or all objects to which it has been added as proto plugin.  
+There is two ways to unregister plugin: [proto](#unregister-proto-section) and [object plugin](#unregister-object-plugin-section).  
+
+<a id="unregister-proto-section"/>  
+
+##### PROTO
+
+This API allow to unregister already instantiated plugin instances for object of specified type ([Chat](reference-chat), [User](reference-user), [Me](reference-me) or [Search](reference-search)).  
+
+<a id="unregister-proto"/>  
+
+[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^proto)(NSString *object, id plugin)`](#unregister-proto)  
+Property provide access to builder which allow unregister proto plugin. `remove()` API will unlink specified plugin from all objects of specified type (including the one, which already has been created and bound with plugin).  
+
+###### PARAMETERS
+
+Next parameters can be passed to builder:  
+
+| Name            | Type         | Attributes | Default                            | Description |
+|:---------------:|:------------:|:----------:|:----------------------------------:| ----------- |
+| `object`        | NSString     | | | Name of one of available [ChatEngine](reference-chatengine) objects: [Chat](reference-chat), [User](reference-user), [Me](reference-me) or [Search](reference-search) |  
+| `plugin`        | id        | | | Reference on class or identifier (which has been used during registration) of plugin which should be removed. |   
+
+###### EXAMPLE
+
+```objc
+self.client.proto(@"Chat", @"CustomPluginIdentifier").remove();
 ```
 
-or registered as proto plugin for specific objects type using [ChatEngine](reference-chatengine) client:  
+<a id="unregister-object-plugin-section"/>
+
+##### OBJECT
+
+Unregister plugin from specific object. Following object has interface which allow to unregister plugins: [Chat](reference-chat), [User](reference-user), [Me](reference-me) and [Search](reference-search).  
+
+<a id="unregister-object-plugin"/>
+
+[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^plugin)(id plugin)`](#unregister-object-plugin)  
+Property provide access to builder which allow register plugin for object. `remove()` API will instantiate and bind plugin to caller object.  
+
+###### PARAMETERS
+
+Next parameters can be passed to builder:  
+
+| Name            | Type         | Attributes | Default                            | Description |
+|:---------------:|:------------:|:----------:|:----------------------------------:| ----------- |
+| `plugin`        | id        | | | Reference on class or identifier (which has been used during registration) of plugin which should be removed. |   
+
+###### EXAMPLE
+
 ```objc
-/**
- * Add typing indicator plugin functionality to each chat instance which will be 
- * created during ChatEngine client lifecycle.
- */
-self.client.proto(@"Chat", [CENTypingIndicatorPlugin class]).store()
-```  
+chat.plugin([CENUnreadMessagesPlugin class]).remove();
+```
 
-Proto plugins can be registered for: [Chat](reference-chat), [User](reference-user), [Me](reference-me) and [Search](reference-search).  
+### Check Plugin Registration
 
-#### PLUGIN IDENTIFIER
+It is possible to check whether plugin has been registered for specific object or for all as proto plugin using it's class or identifier.  
+Plugins registered with same identifiers will replace each other and if it is required, it is possible to check whether there is one registered already or not.  
 
-By default, plugins use identifier, which has been defined by their developer. This is good way to handle it in most cases.
-Sometimes it is required to have few plugins of same type and different configurations should be used. To make it possible, plugins can be registered with different identifiers:  
+There is two places where plugin registration can be checked: [proto](#check-proto-section) and [object plugin](#check-object-plugin-section).  
+
+<a id="check-proto-section"/>  
+
+##### PROTO
+
+This API allow to check whether specified proto plugin already registered for object of specified type ([Chat](reference-chat), [User](reference-user), [Me](reference-me) or [Search](reference-search)) or not.  
+
+<a id="check-proto"/>  
+
+[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^proto)(NSString *object, id plugin)`](#check-proto)  
+Property provide access to builder which allow check proto plugin registration. `exists()` API will check whether there is information about plugin for specified object type which can be used for instantiation for new objects or not.  
+
+###### PARAMETERS
+
+Next parameters can be passed to builder:  
+
+| Name            | Type         | Attributes | Default                            | Description |
+|:---------------:|:------------:|:----------:|:----------------------------------:| ----------- |
+| `object`        | NSString     | | | Name of one of available [ChatEngine](reference-chatengine) objects: [Chat](reference-chat), [User](reference-user), [Me](reference-me) or [Search](reference-search) |  
+| `plugin`        | id        | | | Reference on class or identifier (which has been used during registration) of plugin which should be removed. |   
+
+###### EXAMPLE
+
 ```objc
-CENChat *someChatroom = self.client.Chat().name(@"new-channel").create();
-someChatroom.plugin([CENTypingIndicatorPlugin class]).identifier(@"ti1").configuration(@{ ... }).store();
-someChatroom.plugin([CENTypingIndicatorPlugin class]).identifier(@"ti2").configuration(@{ ... }).store();
+if (!self.client.proto(@"Chat", @"CustomPluginIdentifier").exists()) {
+    self.client.proto(@"Chat", @"CustomPluginIdentifier").store();
+}
+```
 
-// Get reference on typing indicator plugin chat extension.
-someChatroom.extension(@"ti2", ^(CENTypingIndicatorExtension *extension) {
-    // Work with extension.
+<a id="check-object-plugin-section"/>
+
+##### OBJECT
+
+This API allow to check whether specified plugin already registered for specific object. Following object has interface which allow to unregister plugins: [Chat](reference-chat), [User](reference-user), [Me](reference-me) and [Search](reference-search).  
+
+<a id="check-object-plugin"/>
+
+[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^plugin)(id plugin)`](#check-object-plugin)  
+Property provide access to builder which allow check plugin registration. `exists()` API will check whether there is information about plugin for receiving object.
+
+###### PARAMETERS
+
+Next parameters can be passed to builder:  
+
+| Name     | Type | Attributes | Default                            | Description |
+|:--------:|:----:|:----------:|:----------------------------------:| ----------- |
+| `plugin` | id   | | | Reference on class or identifier (which has been used during registration) of plugin which should be removed. |   
+
+###### EXAMPLE
+
+```objc
+if (!chat.plugin([CENUnreadMessagesPlugin class]).exists()) {
+    chat.plugin([CENUnreadMessagesPlugin class]).store();
+}
+```
+
+### Plugin Extension
+
+Objective-C allow to extend class interfaces only at run-time - so it is impossible to extend it before app run with plugins. As way to solve it, added helper method to objects which can be used with plugins:  
+```objc
+chat.extension(@"myPlugin", ^(id extension) {
+    // 'id' can be replaced with actual plugin's extension class name.
 });
 ```  
 
-Plugin developers may add helper methods, which allow easier manipulate with extension and middleware using static functions.
-
-#### CHECK EXISTS
-
-It is possible to check whether plugin already registered for object using it's class or identifier which has been used during registration:  
+It is possible to work with plugin-provided extension only within specified block. _id_ can be replaced with class which represent requested extension - in our case it can be **CENUnreadMessagesExtension**:  
 ```objc
-if (someChatroom.plugin(@"ti2").exists()) {
-    // Plugin with 'ti2' identifier already registered.
-}
-```
-
-Same check can be done for proto plugin and specification of object type:  
-```objc
-if (self.client.proto(@"Chat", @"ti2").exists()) {
-    /** 
-     * Proto plugin with 'ti2' identifier already registered for all 
-     * Chat instances.
-     */
-}
-```
-
-#### PLUGIN REMOVAL
-
-It is possible to remove plugin using it's class or identifier which has been used during registration:  
-```objc
-someChatroom.plugin([CENTypingIndicatorPlugin class]).remove()
+chat.extension(@"myPlugin", ^(CENUnreadMessagesExtension *extension) {
+    // 'id' can be replaced with actual plugin's extension class name.
+});
 ```  
 
-Proto plugins removed in a same way with specification of object type:  
-```objc
-self.client.proto(@"Chat", [CENTypingIndicatorPlugin class]).remove();
-```
+And now we have access to interface which is bound by developer to receiving object (in our case _chat_).  
+
+Plugin developers may provide shortcut for extension operations. For example, instead of requesting extension context and calling `[extension active]` it is possible to use plugin helpers like this: `[CENUnreadMessagesPlugin  setChat:chat active:YES]`
