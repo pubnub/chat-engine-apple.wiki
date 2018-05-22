@@ -1,3 +1,5 @@
+# CEPMiddlewareLocation
+
 Possible middleware binding locations described in `CEPMiddlewareLocation` typedef.  
 
 <a href="location-emit"/>
