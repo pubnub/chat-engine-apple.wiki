@@ -71,7 +71,7 @@ When implemented by plugin, it provide information about [middleware](reference-
 <br/><a id="oncreate"/>
 
 [`- (void)onCreate`](#oncreate)  
-Plugin initialization handler. This method will be called by ChatEngine plugins system right before plugin will be bound to object.  
+Plugin initialization completion handler. This method will be called by ChatEngine plugins system right before plugin will be bound to object.  
 
 From within this method it is possible to get access to [configuration](reference-plugin#configuration) which has been passed during registration. Also, this handler is last place where configuration can be modified (for example default values is set) before it will be passed to [extensions](reference-extension) and [middleware](reference-middleware).   
 
