@@ -21,20 +21,22 @@ Now we can import plugin into class which is responsible for work with [ChatEngi
 ### Registration
 
 Plugin should be registered with required [ChatEngine](reference-chatengine) client so it can be used.  
-There is two ways to register plugin: [proto](#register-proto) and [object plugin](#register-object-plugin).  
+There is two ways to register plugin: [proto](#register-proto-section) and [object plugin](#register-object-plugin-section).  
 
 All plugin middleware will be called in same order as their plugins have been registered with [ChatEngine](reference-chatengine).  
 
 Plugins can be registered by their default identifier (which is set by developer) or using custom user-provided values.  
 Custom identifiers may became helpful, when same plugin should be used on object with different configurations. Also different identifiers can be useful for plugin developers when their plugin depends on another's plugin extensions (custom identifier here will help to avoid collusion with plugins which may be used by another plugins or user on their own).   
 
-##### PROTO
+<a id="register-proto-section"/>  
 
-<a href="register-proto"/>  
+##### PROTO
 
 Proto plugins registered for specific object type ([Chat](reference-chat), [User](reference-user), [Me](reference-me) or [Search](reference-search)) and allow [ChatEngine](reference-chatengine) client plugins system to bind specified plugin to each new instance of specified object type.  
 
-[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^proto)(NSString *object, Class plugin)`]
+<a id="register-proto"/>  
+
+[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^proto)(NSString *object, Class plugin)`](#register-proto)
 Property provide access to builder which allow create or fetch [chat](reference-chat). `create()` API will instantiate new [Chat](reference-chat) instance, or returns an existing instance if chat has already been created.  
 
 ###### PARAMETERS
@@ -56,13 +58,16 @@ All `optional` parameters can be omitted from API call (API use builder pattern 
 self.client.proto(@"Chat", [CENUnreadMessagesPlugin class]).store();
 ```
 
+<a id="register-object-plugin-section"/>
+
 ##### OBJECT
 
-<a href="register-object-plugin"/>
 
 Register plugin to work with specific object. Following object has interface which allow to register plugins: [Chat](reference-chat), [User](reference-user), [Me](reference-me) and [Search](reference-search).  
 
-[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^proto)(NSString *object, Class plugin)`]
+<a id="register-object-plugin"/>
+
+[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^proto)(NSString *object, Class plugin)`](#register-object-plugin)
 Property provide access to builder which allow create or fetch [chat](reference-chat). `create()` API will instantiate new [Chat](reference-chat) instance, or returns an existing instance if chat has already been created.  
 
 ###### PARAMETERS
