@@ -60,7 +60,9 @@ When implemented by plugin, it provide information about [middleware](reference-
 ```objc
 - (Class)middlewareClassForLocation:(NSString *)location object:(CENObject *)object {
     
-    if ([location isEqualToString:CEPMiddlewareLocations.on] && [object isKindOfClass:[CENChat class]]) {
+    if ([location isEqualToString:CEPMiddlewareLocations.on] && 
+        [object isKindOfClass:[CENChat class]]) {
+
         return [PluginChatDataParserMiddleware class];
     }
 
