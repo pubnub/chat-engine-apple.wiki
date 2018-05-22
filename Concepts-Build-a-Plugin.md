@@ -11,7 +11,7 @@ The plugin system use subclass of [Plugin](reference-plugin) as entry point. Thi
 
 <a id="plugin"/>
 
-#### PLUGIN
+##### PLUGIN
 
 After you create class which will be entry point, import corresponding header and use it as super class:  
 ```objc
@@ -32,7 +32,7 @@ Available methods from developer interface described [here](reference-plugin).
 
 <a id="extension"/>
 
-#### EXTENSION
+##### EXTENSION
 
 After you create class which will one of extension included into plugin, import corresponding header and use it as super class:  
 ```objc
