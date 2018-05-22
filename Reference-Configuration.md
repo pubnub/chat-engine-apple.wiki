@@ -23,51 +23,51 @@ CENConfiguration *configuration = [CENConfiguration configurationWithPublishKey:
 
 <a id="publishkey"/>
 
-[`@property (nonatomic, copy) NSString *publishKey`](#publishkey)  
+[`@property NSString *publishKey`](#publishkey)  
 Key which is used to publish data to chat(s).
 
 <br/><br/><a id="subscribekey"/>
 
-[`@property (nonatomic, copy) NSString *subscribeKey`](#subscribekey)  
+[`@property NSString *subscribeKey`](#subscribekey)  
 Key which is used to connect and receive updates from chat(s).
 
 <br/><br/><a id="cipherkey"/>
 
-[`@property (nonatomic, copy) NSString *cipherKey`](#cipherkey)  
+[`@property NSString *cipherKey`](#cipherkey)  
 Data encryption key which is used to encrypt messages pushed to PubNub service and decrypt messages received
 from live feeds on which client subscribed at this moment.  
 
 <br/><br/><a id="presenceheartbeatvalue"/>
 
-[`@property (nonatomic, assign) NSInteger presenceHeartbeatValue`](#presenceheartbeatvalue)  
+[`@property NSInteger presenceHeartbeatValue`](#presenceheartbeatvalue)  
 Number of seconds which is used by server to track whether client still online or time out.  
 
 **Default**: 60 seconds
 
 <br/><br/><a id="presenceheartbeatinterval"/>
 
-[`@property (nonatomic, assign) NSInteger presenceHeartbeatInterval`](#presenceheartbeatinterval)  
+[`@property NSInteger presenceHeartbeatInterval`](#presenceheartbeatinterval)  
 Number of seconds which is used by server to track whether client still online or time out.  
 
 **Default**: 31 second
 
 <br/><br/><a id="functionendpoint"/>
 
-[`@property (nonatomic, copy) NSString *functionEndpoint`](#functionendpoint)  
+[`@property NSString *functionEndpoint`](#functionendpoint)  
 URI which should be used to access running PubNub Functions which act as ChatEngine back-end.  
 
 **Default**: https://pubsub.pubnub.com/v1/blocks/sub-key
 
 <br/><br/><a id="globalchannel"/>
 
-[`@property (nonatomic, copy) NSString *globalChannel`](#globalchannel)  
+[`@property NSString *globalChannel`](#globalchannel)  
 Name of channel to which all has access.  
 
 **Default**: `chat-engine`
 
 <br/><br/><a id="synchronizesession"/>
 
-[`@property (nonatomic, assign, getter = shouldSynchronizeSession) BOOL synchronizeSession`](#synchronizesession)  
+[`@property (getter = shouldSynchronizeSession) BOOL synchronizeSession`](#synchronizesession)  
 Whether user session should be synchronized between different devices or not.  
 With enabled synchronization, all user devices (mobile, desktop) will be synchronized in part of active chats.  
 
@@ -75,14 +75,14 @@ With enabled synchronization, all user devices (mobile, desktop) will be synchro
 
 <br/><br/><a id="enablemeta"/>
 
-[`@property (nonatomic, assign) BOOL enableMeta`](#enablemeta)  
+[`@property BOOL enableMeta`](#enablemeta)  
 Whether created / synchronized (if enabled [synchronizeSession](reference-configuration#synchronizesession) chat instances should fetch meta information from [ChatEngine](reference-chatengine) network or not.
 
 **Default**: `NO`
 
 <br/><br/><a id="throwexceptions"/>
 
-[`@property (nonatomic, assign, getter = shouldThrowExceptions) BOOL throwExceptions`](#throwexceptions)  
+[`@property (getter = shouldThrowExceptions) BOOL throwExceptions`](#throwexceptions)  
 Whether [ChatEngine](reference-chatengine) should trhow errors or not.
 
 **Default**: `NO`
