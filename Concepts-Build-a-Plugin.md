@@ -6,11 +6,12 @@ A plugin is set of classes which allow to augment ChatEngine objects functionali
 
 ### Plugin Anatomy
 
-Plugin package consist from two or three components (depending from plugin requirements): [plugin](reference-plugin), [extension](reference-extension) and [middleware](reference-middleware).  
+Plugin package consist from two or three components (depending from plugin requirements): [plugin](#plugin), [extension](#extension) and [middleware](#middleware).  
 The plugin system use subclass of [Plugin](reference-plugin) as entry point. This class using developer-available interface provide information which is required by plugin system to identify where and how plugin's package components should be used.  
 
+<a id="plugin"/>
 
-### Plugin
+##### Plugin
 
 After you create class which will be entry point, import corresponding header and use it as super class:  
 ```objc
@@ -29,7 +30,9 @@ In your _MyPlugin_ implementation file import developer's category for plugin:
 
 Available methods from developer interface described [here](reference-plugin).
 
-### Extension
+<a id="extension"/>
+
+##### Extension
 
 After you create class which will one of extension included into plugin, import corresponding header and use it as super class:  
 ```objc
@@ -48,7 +51,9 @@ In your _MyPluginExtension_ implementation file import developer's category for 
 
 Available methods from developer interface described [here](reference-extension).
 
-### Middleware
+<a id="middleware"/>
+
+##### Middleware
 
 After you create class which will one of middleware included into plugin, import corresponding header and use it as super class:  
 ```objc
