@@ -1,3 +1,5 @@
+# CEPExtension
+
 Extension is part of plugin package which provide extension to ChatEngine objects functionality.  
 
 Only developer category on this class provide functionality. These methods should be used by plugin developer to provide client with required information about how it should be used.  
