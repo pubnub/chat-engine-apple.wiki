@@ -65,4 +65,4 @@ Binds a plugin to this object.
 | Name      | Type     | Description |
 |:---------:|:--------:| ----------- |
 | `plugin` | id       | The plugin class or identifier. |
-| `block` | ^(id __nullable extension) | Reference on extension execution context block. Block pass one argument - reference on extension instance which can be used. |
+| `block` | ^(id extension) | Reference on extension execution context block. Block pass one argument - reference on extension instance which can be used. |
