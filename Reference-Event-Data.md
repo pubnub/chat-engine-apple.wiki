@@ -1,3 +1,5 @@
+# CENEventData
+
 Received / emitted event payload has pre-defined structure described by `CENEventData` typedef.  
 
 <a href="eventdata-data"/>
