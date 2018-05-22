@@ -36,7 +36,7 @@ Proto plugins registered for specific object type ([Chat](reference-chat), [User
 
 <a id="register-proto"/>  
 
-[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^proto)(NSString *object, Class plugin)`](#register-proto)  
+[`@property CENPluginsBuilderInterface * (^proto)(NSString *object, Class plugin)`](#register-proto)  
 Property provide access to builder which allow register proto plugin. `store()` API will bind specified plugin to all objects of specified type.  
 
 ###### PARAMETERS
@@ -67,7 +67,7 @@ Register plugin to work with specific object. Following object has interface whi
 
 <a id="register-object-plugin"/>
 
-[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^plugin)(Class plugin)`](#register-object-plugin)  
+[`@property CENPluginsBuilderInterface * (^plugin)(Class plugin)`](#register-object-plugin)  
 Property provide access to builder which allow register plugin for object. `store()` API will instantiate and bind plugin to caller object.  
 
 ###### PARAMETERS
@@ -102,7 +102,7 @@ This API allow to unregister already instantiated plugin instances for object of
 
 <a id="unregister-proto"/>  
 
-[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^proto)(NSString *object, id plugin)`](#unregister-proto)  
+[`@property CENPluginsBuilderInterface * (^proto)(NSString *object, id plugin)`](#unregister-proto)  
 Property provide access to builder which allow unregister proto plugin. `remove()` API will unlink specified plugin from all objects of specified type (including the one, which already has been created and bound with plugin).  
 
 ###### PARAMETERS
@@ -128,7 +128,7 @@ Unregister plugin from specific object. Following object has interface which all
 
 <a id="unregister-object-plugin"/>
 
-[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^plugin)(id plugin)`](#unregister-object-plugin)  
+[`@property CENPluginsBuilderInterface * (^plugin)(id plugin)`](#unregister-object-plugin)  
 Property provide access to builder which allow register plugin for object. `remove()` API will instantiate and bind plugin to caller object.  
 
 ###### PARAMETERS
@@ -160,7 +160,7 @@ This API allow to check whether specified proto plugin already registered for ob
 
 <a id="check-proto"/>  
 
-[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^proto)(NSString *object, id plugin)`](#check-proto)  
+[`@property CENPluginsBuilderInterface * (^proto)(NSString *object, id plugin)`](#check-proto)  
 Property provide access to builder which allow check proto plugin registration. `exists()` API will check whether there is information about plugin for specified object type which can be used for instantiation for new objects or not.  
 
 ###### PARAMETERS
@@ -188,7 +188,7 @@ This API allow to check whether specified plugin already registered for specific
 
 <a id="check-object-plugin"/>
 
-[`@property (nonatomic, readonly, strong) CENPluginsBuilderInterface * (^plugin)(id plugin)`](#check-object-plugin)  
+[`@property CENPluginsBuilderInterface * (^plugin)(id plugin)`](#check-object-plugin)  
 Property provide access to builder which allow check plugin registration. `exists()` API will check whether there is information about plugin for receiving object.
 
 ###### PARAMETERS
