@@ -42,14 +42,14 @@ from live feeds on which client subscribed at this moment.
 [`@property NSInteger presenceHeartbeatValue`](#presenceheartbeatvalue)  
 Number of seconds which is used by server to track whether client still online or time out.  
 
-**Default**: 60 seconds
+**Default**: 150 seconds
 
 <br/><br/><a id="presenceheartbeatinterval"/>
 
 [`@property NSInteger presenceHeartbeatInterval`](#presenceheartbeatinterval)  
 Number of seconds which is used by server to track whether client still online or time out.  
 
-**Default**: 31 second
+**Default**: 120 seconds
 
 <br/><br/><a id="functionendpoint"/>
 
