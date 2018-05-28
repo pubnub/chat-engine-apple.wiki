@@ -50,6 +50,18 @@ them.feed.on(@"update", ^(NSDictionary *payload) {
 });
 ```
 
+<br/><br/><a id="session"/>
+
+[`@property CENSession *session`](#session)  
+User's synchronization [session](reference-session) used to track changes in list of active chats across local user devices (which currently online).  
+
+#### EXAMPLE
+
+```objc
+self.client.me.session.on(@"$.chat.join", ^(CENChat *chat) {
+    NSLog(@"I joined a '%@' from another device", chat.name);
+});
+```
 
 <br/><br/><a id="state"/>
 
