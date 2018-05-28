@@ -157,6 +157,7 @@
     * [extension()](reference-user#extension)
     * [removeAll()](reference-user#removeall)
   * [CENConfiguration](reference-configuration)
+  * [CENSession](reference-session)
   * [CENObject](reference-object)
   * [CENEventEmitter](reference-emitter)
   * [CENEvent](reference-event)
