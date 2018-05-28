@@ -33,7 +33,7 @@ self.client.me.session.on(@"$.chat.join", ^(CENChat *chat) {
 });
 ```
 
-<br/><br/><a id="event-chat-leave"/>
+<br/><a id="event-chat-leave"/>
 
 [`$.chat.leave`](#event-chat-leave)  
 Fired when user leave chat from another device using same account.  
