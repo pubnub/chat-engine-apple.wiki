@@ -20,7 +20,7 @@ self.client.me.session.on(@"$.group.restored", ^(NSString *group) {
 });
 ```
 
-<br/><br/><a id="event-chat-join"/>
+<br/><a id="event-chat-join"/>
 
 [`$.chat.join`](#event-chat-join)  
 Fired when user join to new chat from another device using same account.  
