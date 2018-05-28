@@ -4,6 +4,18 @@ It is possible to synchronize all chats list change for local user represented b
 
 Synchronization disabled by default and if required, can be enabled by setting [Configuration.synchronizeSession](reference-configuration#synchronizesession) to **YES**.  
 
+### Properties
+
+<a id="chats"/>
+
+[`@property NSDictionary<NSString *, NSDictionary<NSString *, CENChat *> *> *chats`](#chats)  
+Stores reference on dictionary which contain chats collection stored under [group](reference-chat-group)s name as keys. Each group chat collection represent dictionary where keys are name of [Chat](reference-chat)'s channel and value is chat instance.  
+
+#### EXAMPLE
+
+```objc
+NSLog(@"User-defined chats: %@", self.client.me.session[CENChatGroups.custom]);
+```
 
 ### Events
 
