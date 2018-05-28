@@ -103,6 +103,7 @@
   * [CENMe](reference-me)
     * [direct](reference-me#direct)
     * [feed](reference-me#feed)
+    * [session](reference-me#session)
     * [state](reference-me#state)
     * [off()](reference-me#off)
     * [offAny()](reference-me#offany)
