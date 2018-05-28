@@ -59,7 +59,7 @@ User's synchronization [session](reference-session) used to track changes in lis
 
 ```objc
 self.client.me.session.on(@"$.chat.join", ^(CENChat *chat) {
-    NSLog(@"I joined a '%@' from another device", chat.name);
+    NSLog(@"I joined '%@' from another device.", chat.name);
 });
 ```
 
