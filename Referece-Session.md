@@ -10,26 +10,38 @@ Synchronization disabled by default and if required, can be enabled by setting [
 <a id="event-group-restored"/>
 
 [`$.group.restored`](#event-group-restored)  
-Fired when a [Chat](#reference-chat) has been created within ChatEngine.
+Fired when [session](reference-session) finished synchronization of chats for one of known chat [group](reference-chat-group)s has been completed.  
 
 #### EXAMPLE
 
 ```objc
-self.client.on(@"$.created.chat", ^(CENChat *chat) {
-    NSLog(@"Chat was created: %@", chat);
+self.client.me.session.on(@"$.group.restored", ^(NSString *group) {
+    NSLog(@"Completed synchronization of chats from '%@' group.", group);
 });
 ```
 
+<br/><br/><a id="event-chat-join"/>
 
-<br/><br/><a id="event-created-me"/>
-
-[`$.created.me`](#event-created-me)  
-Fired when a [Me](#reference-me) has been created within ChatEngine.
+[`$.chat.join`](#event-chat-join)  
+Fired when user join to new chat from another device using same account.  
 
 #### EXAMPLE
 
 ```objc
-self.client.on(@"$.created.me", ^(CENMe *me) {
-    NSLog(@"Me was created: %@", me);
+self.client.me.session.on(@"$.chat.join", ^(CENChat *chat) {
+    NSLog(@"I joined '%@' from another device.", chat.name);
+});
+```
+
+<br/><br/><a id="event-chat-leave"/>
+
+[`$.chat.leave`](#event-chat-leave)  
+Fired when user leave chat from another device using same account.  
+
+#### EXAMPLE
+
+```objc
+self.client.me.session.on(@"$.chat.leave", ^(CENChat *chat) {
+    NSLog(@"I leaved'%@' from another device.", chat.name);
 });
 ```
