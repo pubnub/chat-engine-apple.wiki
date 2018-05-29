@@ -4,10 +4,10 @@ Chat is [ChatEngine](reference-chatengine) organized in groups by their usage co
 
 <a href="chatgroup-system"/>
 
-[`CENChatGroup.emit`](#chatgroup-system)  
+[`CENChatGroup.system`](#chatgroup-system)  
 Name of chats group which unify system ([ChatEngine](reference-chatengine) service) chats.
 
 <a href="chatgroup-custom"/>
 
-[`CENChatGroup n.on`](#chatgroup-custom)  
+[`CENChatGroup.custom`](#chatgroup-custom)  
 Name of chats group which unify chats which has been created by [local](reference-me) user.
