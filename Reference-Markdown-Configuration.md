@@ -29,5 +29,5 @@ Subkeys described in `CENMarkdownParserElement` typedef [here](reference-markdow
             NSForegroundColorAttributeName: [UIColor lightGrayColor]
         }
     }
-}
+};
 ```
