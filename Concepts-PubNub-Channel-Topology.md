@@ -14,7 +14,7 @@ Every channel created within ChatEngine thereafter is prepended with the global 
 
 Every Chats is created under a sub namespace dependent on the context and permissions.
 
-<a href="globalchannel" />
+<a id="globalchannel" />
 
 [`globalChannel`](#globalchannel)
 
@@ -24,7 +24,7 @@ NSLog(@"Global chat channel: '%@'", self.client.global.channel);
 // Global chat channel: 'chat-engine'
 ```
 
-<a href="globalchannel-and-chat-public" />
+<a id="globalchannel-and-chat-public" />
 
 [`globalChannel + '#chat#public.*'`](#globalchannel-and-chat-public)
 
@@ -36,7 +36,7 @@ NSLog(@"Chat channel: '%@'", chat.channel);
 // Chat channel: 'chat-engine#chat#public.#custom-channel'
 ```
 
-<a href="globalchannel-and-chat-private" />
+<a id="globalchannel-and-chat-private" />
 
 [`globalChannel + '#chat#private.*'`](#globalchannel-and-chat-private)
 
@@ -48,7 +48,7 @@ NSLog(@"Chat channel: '%@'", privateChat.channel);
 // Chat channel: 'chat-engine#chat#private.#private-channel'
 ```
 
-<a href="globalchannel-user-uuid-read" />
+<a id="globalchannel-user-uuid-read" />
 
 [`globalChannel + '#user#' + myUUID + '#read.*'`](#globalchannel-user-uuid-read)
 
@@ -60,7 +60,7 @@ NSLog(@"User feed chat channel: '%@'", user.feed.channel);
 // User feed chat channel: 'chat-engine#user#joe#read#feed'
 ```
 
-<a href="globalchannel-user-uuid-write" />
+<a id="globalchannel-user-uuid-write" />
 
 [`globalChannel + '#user#' + myUUID + '#write.*'`](#globalchannel-user-uuid-write)
 
