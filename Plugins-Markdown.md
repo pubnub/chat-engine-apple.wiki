@@ -34,4 +34,45 @@ Configuration dictionary root may contain data under keys specified in `CENMarkd
 
 Plugin can be registered for specific [Chat](reference-chat) instance or for all [Chat](reference-chat) instances created by client (as proto plugin). More about plugins registration explained [here](concepts-plugins).  
 
-In example we will register markdown plugin for [global](reference-chatengine#global) chat for simplicity with some non-default [configuration](#configuration)
+In example we will register markdown plugin for [global](reference-chatengine#global) chat for simplicity with some non-default [configuration](#configuration):  
+```objc
+NSDictionary *configuration = @{ 
+    CENMarkdownConfiguration.events: @[@"announcement"], 
+    CENMarkdownConfiguration.messageKey: @"msg" 
+};
+
+self.client.on(@"$.ready", ^(CENMe *me) {
+    self.client.global.plugin([CENMarkdownPlugin class]).configuration(configuration).store();
+});
+```  
+
+After registration, we can listen for registered `announcement` events and use UI component to show formatted message:  
+```objc
+self.client.global.on(@"announcement", ^(NSDictionary *payload) {
+    id announcement = payload[CENEventData.data][@"msg"];
+
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if ([announcement isKindOfClass:[NSAttributedString class]]) {
+            self.popUpTextView.attributedText = announcement;
+        } else {
+            /**
+             * Print out plain string because published message didn't have
+             * Markdown markup in it. 
+             */
+            self.popUpTextView.text = announcement;
+        }
+    });
+});
+
+// This will be ignored by Markdown plugin because of unknown event: message.
+self.client.global.emit(@"message")
+    .data(@{ @"msg": @"**Bold** text" }).perform();
+
+// This will be accepted but not processed, because string doesn't contain Markdown markup.
+self.client.global.emit(@"announcement")
+    .data(@{ @"msg": @"Simple text" }).perform();
+
+// This will be accepted and processed.
+self.client.global.emit(@"announcement")
+    .data(@{ @"msg": @"Powered by [PubNub](https://pubnub.com)" }).perform();
+```
