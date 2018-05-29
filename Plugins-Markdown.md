@@ -5,6 +5,24 @@ This plugin provide ability to pre-process received messages which contain [Mark
 To make it easier to integrate into projects, plugin contains simplified [Markdown](https://daringfireball.net/projects/markdown/) parser which allow to send messages with following markup elements: _italic_, **bold**, `code`, [links](https://pubnub.com) and images.  
 More advanced [Markdown](https://daringfireball.net/projects/markdown/) processors should be added as dependencies and add another `library.framework` which can be problem if [ChatEngine](reference-chatengine) is bundled inside of another library.
 
+### Integration
+
+To integrate markdown plugin with you project, it should be added into **Podfile**:  
+```ruby
+pod 'CENChatEngine/Plugin/Markdown'
+```
+
+Next we need to integrate it into project by running following command:
+```
+pod install
+```  
+
+Now we can import plugin into class which is responsible for work with [ChatEngine](reference-chatengine) client:
+```objc
+// Import plugin.
+#import <CENChatEngine/CENMarkdownPlugin.h>
+```
+
 ### Configuration
 
 Markdown plugin allow to customize fonts which should be used to known traits and keys from which data should be pulled out from message payload.  
