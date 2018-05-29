@@ -68,7 +68,10 @@ self.client.global.on(@"announcement", ^(NSDictionary *payload) {
 self.client.global.emit(@"message")
     .data(@{ @"msg": @"**Bold** text" }).perform();
 
-// This will be accepted but not processed, because string doesn't contain Markdown markup.
+/**
+ * This will be accepted but not processed, because string doesn't contain 
+ * Markdown markup.
+ */
 self.client.global.emit(@"announcement")
     .data(@{ @"msg": @"Simple text" }).perform();
 
