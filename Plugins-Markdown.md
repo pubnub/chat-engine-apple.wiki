@@ -29,6 +29,20 @@ Markdown plugin allow to customize fonts which should be used to known traits an
 
 Configuration dictionary root may contain data under keys specified in `CENMarkdownConfiguration` typedef described [here](reference-markdown-configuration).
 
+##### EXAMPLE
+
+```objc
+NSDictionary *configuration = @{
+    CENMarkdownConfiguration.messageKey: @"msg",
+    CENMarkdownConfiguration.parserConfiguration: @{
+        CENMarkdownParserElement.italicAttributes: @{
+            NSFontAttributeName: [UIFont fontWithName:@"HelveticaNeue-Italic" size:16.f],
+            NSForegroundColorAttributeName: [UIColor lightGrayColor]
+        }
+    }
+}
+```
+
 
 ### Register plugin
 
