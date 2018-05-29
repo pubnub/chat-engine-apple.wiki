@@ -42,7 +42,8 @@ NSDictionary *configuration = @{
 };
 
 self.client.on(@"$.ready", ^(CENMe *me) {
-    self.client.global.plugin([CENMarkdownPlugin class]).configuration(configuration).store();
+    self.client.global.plugin([CENMarkdownPlugin class])
+        .configuration(configuration).store();
 });
 ```  
 
