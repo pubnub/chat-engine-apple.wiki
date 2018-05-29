@@ -40,7 +40,7 @@ NSDictionary *configuration = @{
             NSForegroundColorAttributeName: [UIColor lightGrayColor]
         }
     }
-}
+};
 ```
 
 
