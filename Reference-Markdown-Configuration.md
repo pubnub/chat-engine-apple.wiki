@@ -25,7 +25,7 @@ Subkeys described in `CENMarkdownParserElement` typedef [here](reference-markdow
 @{
     CENMarkdownConfiguration.parserConfiguration: @{
         CENMarkdownParserElement.italicAttributes: @{
-            NSFontAttributeName: [UIFont fontWithName:@"HelveticaNeue" size:16.f],
+            NSFontAttributeName: [UIFont fontWithName:@"HelveticaNeue-Italic" size:16.f],
             NSForegroundColorAttributeName: [UIColor lightGrayColor]
         }
     }
