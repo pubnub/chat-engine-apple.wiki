@@ -70,3 +70,31 @@ self.client.global.on(@"$typingIndicator.stopTyping", ^(NSDictionary *payload) {
 // To change typing indicator state, plugin's helper methods can be used.
 [CENTypingIndicatorPlugin setTyping:YES inChat:self.client.global];
 ```  
+
+### Methods
+
+`CENTypingIndicatorPlugin` plugin has few helper class methods to manage it.  
+
+<a id="settyping">
+
+[`+ (void)setTyping:(BOOL)isTyping inChat:(CENChat *)chat`](#settyping)  
+Change current typing indicator state for specified `chat`.  
+
+##### PARAMETERS
+
+| Name    | Type         | Attributes | Description |
+|:-------:|:------------:|:----------:| ----------- |  
+| `isTyping` | BOOL | | Whether [local](reference-me) user should send information about starting typing activity (`YES`) or stop (`NO`). |  
+| `chat` | [CENChat](reference-chat) | | Reference on [Chat](reference-chat) instance for which typing indicator update should be sent. |  
+
+<br/><a id="checkistypinginchat">
+
+[`+ (void)checkIsTypingInChat:(CENChat *)chat withCompletion:(void(^)(BOOL isTyping))block`](#checkistypinginchat)  
+Check whether typing indicator currently active in specified `chat` or not.  
+
+##### PARAMETERS
+
+| Name    | Type         | Attributes | Description |
+|:-------:|:------------:|:----------:| ----------- |  
+| `chat` | [CENChat](reference-chat) | | Reference on [Chat](reference-chat) for which check should be done. |  
+| `block` | ^(BOOL isTyping) | | Reference on check completion block. Block pass only one argument - whether typing indicator active or not. |  
