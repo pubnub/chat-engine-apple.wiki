@@ -64,6 +64,8 @@ self.client.global.on(@"$unread", ^(NSDictionary *payload) {
 [CENUnreadMessagesPlugin setChat:self.client.global active:YES];
 ```  
 
+List of unread event payload described [here](reference-unread-messages-event). 
+
 ### Methods
 
 `CENUnreadMessagesPlugin` plugin has few helper class methods to manage it.  
