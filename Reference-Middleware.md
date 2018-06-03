@@ -90,3 +90,8 @@ Bellow is code from [markdown](plugins-markdown) plugin initialization completio
     self.parser = [CENMarkdownParser parserWithConfiguration:configuration];
 }
 ```
+
+<br/><a id="ondestruct"/>
+
+[`- (void)onDestruct`](#ondestruct)  
+Middleware removal handler. This method will be called by ChatEngine plugins system right before middleware will be unregistered.    
