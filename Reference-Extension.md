@@ -32,7 +32,7 @@ This method called from within extension context block and it is safe to get acc
 
 #### EXAMPLE
 
-Bellow is code from [unread messages](plugins-unread-messages) plugin initialization completion block:  
+Bellow is code from [unread messages](plugins-unread-messages) plugin initialization completion:  
 ```objc
 - (void)onCreate {
     
@@ -48,5 +48,24 @@ Bellow is code from [unread messages](plugins-unread-messages) plugin initializa
             [weakSelf handleEvent:event];
         }];
     };
+}
+```
+
+<br/><a id="ondestruct"/>
+
+[`- (void)onDestruct`](#ondestruct)  
+Extension destruction handler. This method will be called by ChatEngine plugins system right before extension removal from [object](#object).
+
+This method called from within extension context block and it is safe to get access to [object](#object) for which it has been registered before and [configuration](reference-plugin#configuration) with which plugin has been registered.  
+
+#### EXAMPLE
+
+Bellow is code from [unread messages](plugins-unread-messages) plugin destruction:  
+```objc
+- (void)onDestruct {
+    
+    for (NSString *event in self.configuration[CENUnreadMessagesConfiguration.events]) {
+        [self.object removeHandler:self.eventHandlerBlock forEvent:event];
+    }
 }
 ```
