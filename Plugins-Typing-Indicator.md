@@ -38,7 +38,7 @@ In example above, if user stop typing, plugin automatically will send update aft
 
 Plugin can be registered for specific [Chat](reference-chat) instance or for all [Chat](reference-chat) instances created by client (as proto plugin). More about plugins registration explained [here](concepts-plugins).  
 
-In example we will register markdown plugin for [global](reference-chatengine#global) chat for simplicity with some non-default [configuration](#configuration):  
+In example we will register plugin for [global](reference-chatengine#global) chat for simplicity with some non-default [configuration](#configuration):  
 ```objc
 NSDictionary *configuration = @{
     CENTypingIndicatorConfiguration.timeout: @(10.f)
