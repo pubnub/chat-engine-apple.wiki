@@ -1,4 +1,4 @@
-#CENTypingIndicatorPlugin
+# CENTypingIndicatorPlugin
 
 This plugin adds ability to send updated on whether user started / ended message input. For each kind of user's action plugin emit separate event: start (`$typingIndicator.startTyping`) and stop (`$typingIndicator.stopTyping`).   
 
