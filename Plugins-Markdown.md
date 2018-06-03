@@ -7,7 +7,7 @@ More advanced [Markdown](https://daringfireball.net/projects/markdown/) processo
 
 ### Integration
 
-To integrate markdown plugin with you project, it should be added into **Podfile**:  
+To integrate plugin with you project, it should be added into **Podfile**:  
 ```ruby
 pod 'CENChatEngine/Plugin/Markdown'
 ```
