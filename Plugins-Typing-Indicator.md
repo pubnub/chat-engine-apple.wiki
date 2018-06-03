@@ -4,7 +4,7 @@ This plugin adds ability to send updated on whether user started / ended message
 
 ### Integration
 
-To integrate markdown plugin with you project, it should be added into **Podfile**:  
+To integrate plugin with you project, it should be added into **Podfile**:  
 ```ruby
 pod 'CENChatEngine/Plugin/TypingIndicator'
 ```
