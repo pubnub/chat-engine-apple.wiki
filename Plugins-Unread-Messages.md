@@ -22,7 +22,14 @@ Now we can import plugin into class which is responsible for work with [ChatEngi
 
 ### Configuration
 
-Plugin provide pretty simple configuration options - list of event names for which plugin will count unread messages (when chat `inactive`). This option passed to plugin configuration under `CENUnreadMessagesConfiguration.events` key.
+Plugin provide pretty simple configuration options - list of event names for which plugin will count unread messages (when chat `inactive`). This option passed to plugin configuration under `CENUnreadMessagesConfiguration.events` key.  
+
+Default configuration shown below:
+```objc
+@{
+    CENUnreadMessagesConfiguration.events: @[@"message"]
+}
+```
 
 ##### EXAMPLE
 
