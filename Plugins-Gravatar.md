@@ -22,7 +22,9 @@ Now we can import plugin into class which is responsible for work with [ChatEngi
 
 ### Configuration
 
-Plugin can be instructed with information about location of `email` in user's `state` and where gravitas URL should be stored in `state`. Configuration dictionary root may contain data under keys specified in `CENGravatarPluginConfiguration` typedef described [here](reference-gravatar-configuration).  
+Plugin can be instructed with information about location of `email` in user's `state` and where gravitas URL should be stored in `state`.  
+
+Configuration dictionary root may contain data under keys specified in `CENGravatarPluginConfiguration` typedef described [here](reference-gravatar-configuration).  
 
 Default configuration shown below:
 ```objc
