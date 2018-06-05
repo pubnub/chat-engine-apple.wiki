@@ -81,8 +81,8 @@ Search for user for which passed `criteria` will match to data which stored unde
 
 ##### PARAMETERS
 
-| Name    | Type         | Attributes | Description |
-|:-------:|:------------:|:----------:| ----------- |  
-| `criteria ` | NSString | | Reference on string which should be used for match check with configured data in user's [state](reference-user#state) object. |  
-| `chat` | [CENChat](reference-chat) | | Reference on [Chat](reference-chat) instance inside of which participants should be filtered by `criteria`. |  
-| `block` | ^(NSArray<CENUser *> *) | | Search completion block. Block pass only one argument - list of [User](reference-user) instances which matched search `criteria`. |  
+| Name    | Type         | Description |
+|:-------:|:------------:| ----------- |  
+| `criteria ` | NSString | Reference on string which should be used for match check with configured data in user's [state](reference-user#state) object. |  
+| `chat` | [CENChat](reference-chat) | Reference on [Chat](reference-chat) instance inside of which participants should be filtered by `criteria`. |  
+| `block` | ^(NSArray<CENUser *> *) | Search completion block. Block pass only one argument - list of [User](reference-user) instances which matched search `criteria`. |  
