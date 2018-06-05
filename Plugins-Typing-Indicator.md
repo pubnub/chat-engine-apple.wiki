@@ -22,7 +22,14 @@ Now we can import plugin into class which is responsible for work with [ChatEngi
 
 ### Configuration
 
-Plugin provide pretty simple configuration options - time after which plugin automatically send `$typingIndicator.stopTyping` event. This option passed to plugin configuration under `CENTypingIndicatorConfiguration.timeout` key.
+Plugin provide pretty simple configuration options - time after which plugin automatically send `$typingIndicator.stopTyping` event. This option passed to plugin configuration under `CENTypingIndicatorConfiguration.timeout` key.  
+
+Default configuration shown below:
+```objc
+@{
+    CENTypingIndicatorConfiguration.timeout: @(1.f)
+}
+```
 
 ##### EXAMPLE
 
