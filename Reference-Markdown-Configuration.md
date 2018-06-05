@@ -11,7 +11,7 @@ Value passed for this configuration key represent list of event names for which 
 <a id="configuration-messagekey"/>
 
 [`CENMarkdownConfiguration.messageKey`](#configuration-messagekey)  
-Name of key under which stored stored string in event [data payload](reference-event-data#eventdata-data). After pre-processing, updated value will replace data at specified key.
+Name of key under which stored string in event [data payload](reference-event-data#eventdata-data). After pre-processing, updated value will replace data at specified key.
 
 <a id="configuration-parserconfiguration"/>
 
