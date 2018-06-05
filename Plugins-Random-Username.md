@@ -22,7 +22,7 @@ Now we can import plugin into class which is responsible for work with [ChatEngi
 
 ### Configuration
 
-Plugin provide pretty simple configuration options - name of key in user's [state](reference-user#state) where generated name will be stored. This option passed to plugin configuration under `CENRandomUsernameConfiguration.propertyName` key.
+Plugin provide pretty simple configuration options - name of key in user's [state](reference-user#state) where generated name will be stored. This option passed to plugin configuration under `CENRandomUsernameConfiguration.propertyName` key.  
 
 Default configuration shown below:
 ```objc
