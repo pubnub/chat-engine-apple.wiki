@@ -27,7 +27,72 @@ Now we can import plugin into class which is responsible for work with [ChatEngi
 
 Markdown plugin allow to customize fonts which should be used to known traits and keys from which data should be pulled out from message payload.  
 
-Configuration dictionary root may contain data under keys specified in `CENMarkdownConfiguration` typedef described [here](reference-markdown-configuration).
+Configuration dictionary root may contain data under keys specified in `CENMarkdownConfiguration` typedef described [here](reference-markdown-configuration).  
+
+Default configuration shown below:
+```objc
+// iOS
+@{
+    CENMarkdownConfiguration.events: @[@"message"],
+    CENMarkdownConfiguration.messageKey: @"text",
+    CENMarkdownConfiguration.parserConfiguration: @{
+        CENMarkdownParserElement.defaultAttributes: {
+            NSFontAttributeName: [UIFont fontWithName:@"HelveticaNeue" size:14.f],
+            NSForegroundColorAttributeName: [UIColor blackColor]
+        },
+        CENMarkdownParserElement.italicAttributes: {
+            NSFontAttributeName: [UIFont fontWithName:@"HelveticaNeue-Italic" size:14.f],
+            NSForegroundColorAttributeName: [UIColor blackColor]
+        },
+        CENMarkdownParserElement.boldAttributes: {
+            NSFontAttributeName: [UIFont fontWithName:@"HelveticaNeue-Bold" size:14.f],
+            NSForegroundColorAttributeName: [UIColor blackColor]
+        },
+        CENMarkdownParserElement.strikethroughAttributes: {
+            NSStrikethroughStyleAttributeName: @(NSUnderlineStyleThick)
+        },
+        CENMarkdownParserElement.linkAttributes: {
+            NSFontAttributeName: [UIFont fontWithName:@"HelveticaNeue" size:14.f]
+        },
+        CENMarkdownParserElement.codeAttributes: {
+            NSFontAttributeName: [UIFont fontWithName:@"Courier" size:14.f],
+            NSBackgroundColorAttributeName: [UIColor lightGrayColor],
+            NSForegroundColorAttributeName: [UIColor darkGrayColor]
+        }
+    }
+}
+
+// macOS
+@{
+    CENMarkdownConfiguration.events: @[@"message"],
+    CENMarkdownConfiguration.messageKey: @"text",
+    CENMarkdownConfiguration.parserConfiguration: @{
+        CENMarkdownParserElement.defaultAttributes: {
+            NSFontAttributeName: [NSFont fontWithName:@"HelveticaNeue" size:14.f],
+            NSForegroundColorAttributeName: [NSColor blackColor]
+        },
+        CENMarkdownParserElement.italicAttributes: {
+            NSFontAttributeName: [NSFont fontWithName:@"HelveticaNeue-Italic" size:14.f],
+            NSForegroundColorAttributeName: [NSColor blackColor]
+        },
+        CENMarkdownParserElement.boldAttributes: {
+            NSFontAttributeName: [NSFont fontWithName:@"HelveticaNeue-Bold" size:14.f],
+            NSForegroundColorAttributeName: [NSColor blackColor]
+        },
+        CENMarkdownParserElement.strikethroughAttributes: {
+            NSStrikethroughStyleAttributeName: @(NSUnderlineStyleThick)
+        },
+        CENMarkdownParserElement.linkAttributes: {
+            NSFontAttributeName: [NSFont fontWithName:@"HelveticaNeue" size:14.f]
+        },
+        CENMarkdownParserElement.codeAttributes: {
+            NSFontAttributeName: [NSFont fontWithName:@"Courier" size:14.f],
+            NSBackgroundColorAttributeName: [NSColor lightGrayColor],
+            NSForegroundColorAttributeName: [NSColor darkGrayColor]
+        }
+    }
+}
+```
 
 ##### EXAMPLE
 
