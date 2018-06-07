@@ -1,4 +1,4 @@
-# CENOnlineSearchPlugin
+# CENOnlineUserSearchPlugin
 
 This plugin adds ability to get list of users which conform to search criteria in chat.  
 
@@ -24,13 +24,13 @@ Now we can import plugin into class which is responsible for work with [ChatEngi
 
 Plugin can be instructed with information about location of value (which will be matched against search request) in user's `state` and whether search should be case-sensitive or not.  
 
-Configuration dictionary root may contain data under keys specified in `CENOnlineSearchConfiguration` typedef described [here](reference-online-search-configuration).  
+Configuration dictionary root may contain data under keys specified in `CENOnlineUserSearchConfiguration` typedef described [here](reference-online-search-configuration).  
 
 Default configuration shown below:
 ```objc
 @{
-    CENOnlineSearchConfiguration.propertyName: @"uuid",
-    CENOnlineSearchConfiguration.caseSensitive: @NO
+    CENOnlineUserSearchConfiguration.propertyName: @"uuid",
+    CENOnlineUserSearchConfiguration.caseSensitive: @NO
 }
 ```
 
@@ -39,7 +39,7 @@ Default configuration shown below:
 
 ```objc
 NSDictionary *configuration = @{
-    CENOnlineSearchConfiguration.propertyName: @"state.firstName"
+    CENOnlineUserSearchConfiguration.propertyName: @"state.firstName"
 };
 ```
 
@@ -52,19 +52,19 @@ Plugin can be registered for specific [Chat](reference-chat) instance or for all
 In example we will register plugin for [global](reference-chatengine#global) chat for simplicity with some non-default [configuration](#configuration):  
 ```objc
 NSDictionary *configuration = @{
-    CENOnlineSearchConfiguration.propertyName: @"state.firstName"
+    CENOnlineUserSearchConfiguration.propertyName: @"state.firstName"
 };
 
 self.client.on(@"$.ready", ^(CENMe *me) {
-    self.client.global.plugin([CENOnlineSearchPlugin class])
+    self.client.global.plugin([CENOnlineUserSearchPlugin class])
         .configuration(configuration).store();
 });
 ```  
 
 After registration, we can search for users with specific _first name_:  
 ```objc
-[CENOnlineSearchPlugin search:@"serhii" inChat:self.client.global 
-               withCompletion:^(NSArray<CENUser *> *users) {
+[CENOnlineUserSearchPlugin search:@"serhii" inChat:self.client.global 
+                   withCompletion:^(NSArray<CENUser *> *users) {
     
     NSLog(@"%s users with 'serhii' as first name has been found.", users.count);
 }];
@@ -72,7 +72,7 @@ After registration, we can search for users with specific _first name_:
 
 ### Methods
 
-`CENOnlineSearchPlugin ` plugin has one helper class methods to manage it.  
+`CENOnlineUserSearchPlugin` plugin has one helper class methods to manage it.  
 
 <a id="search">
 
