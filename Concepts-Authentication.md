@@ -12,7 +12,7 @@ CENConfiguration *configuration = [CENConfiguration configurationWithPublishKey:
                                                                    subscribeKey:@"YOUR_SUB_KEY"];
 self.client = [CENChatEngine clientWithConfiguration:configuration];
 self.client.connect(username).authKey(@"YOUR_AUTH_KEY").perform();
-```  
+```
 
 It authorizes PubNub Access Manager permissions for the supplied authentication key on all read and write channels. See [PubNub Channel Topology](concepts-pubnub-channel-topology).  
 `YOUR_AUTH_KEY` is typically a session based token that should be cycled frequently. Providing a consistent `auth key` is not recommended.  

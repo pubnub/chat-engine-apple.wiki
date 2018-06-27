@@ -26,6 +26,7 @@
   * [Random Username](plugins-random-username)
   * [Typing Indicator](plugins-typing-indicator)
   * [Unread Messages](plugins-unread-messages)
+  * [Push Notifications](plugins-push-notifications)
 * [Reference](reference-chat)
   * [CENChat](reference-chat)
     * [asleep](reference-chat#asleep)
