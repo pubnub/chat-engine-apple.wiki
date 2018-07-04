@@ -276,7 +276,7 @@ Notified [Me](reference-me) that they've been invited to a new private [Chat](re
 #### EXAMPLE
 
 ```objc
-self.client.me.on(@"$.invite", ^(NSDictionary *payload) {
+self.client.me.direct.on(@"$.invite", ^(NSDictionary *payload) {
     CENChat *privateChat = self.client.Chat().name(payload[@"channel"]).create();
 });
 ```
