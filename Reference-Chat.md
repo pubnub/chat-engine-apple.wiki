@@ -137,7 +137,7 @@ secretChat.invite(someoneElse);
 
 // someoneElse in another instance of ChatEngine
 me.direct.on(@"$.invite", ^(NSDictionary *payload) {
-    CENChat *secretChat = self.client.Chat(payload[@"channel"]).create();
+    CENChat *secretChat = self.client.Chat(payload[CENEventData.data][@"channel"]).create();
 });
 ```
 

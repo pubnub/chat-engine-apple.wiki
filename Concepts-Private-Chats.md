@@ -23,6 +23,6 @@ This will send `otherUser` a secure invite to the [Chat](reference-chat) via [Us
 You can get notified of invites by subscribing to the [$.invite](reference-me#event-invite) event.  
 ```objc
 me.direct.on(@"$.invite", ^(NSDictionary *payload) {
-    CENChat *privateChat = self.client.Chat().name(payload[@"channel"]).create();
+    CENChat *privateChat = self.client.Chat().name(payload[CENEventData.data][@"channel"]).create();
 });
 ```
