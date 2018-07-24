@@ -114,7 +114,7 @@ This instance of ChatEngine represented as a special [User](reference-user) know
 
 <br/><br/><a id="pubnub"/>
 
-[`@property PubNub *pubnub`](#me)  
+[`@property PubNub *pubnub`](#pubnub)  
 An instance of PubNub, the networking infrastructure that powers the realtime communication between [Users](reference-user) in Chats.
 
 
