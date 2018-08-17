@@ -6,8 +6,9 @@ Although you mat emit any valid JSON using [Chat.emit](reference-chat#emit), whe
     CENEventData.sender: ChatEngine.User(),  // the User responsible for emitting the message.
     CENEventData.chat: ChatEngine.Chat(),    // the Chat the event was broadcasted over.
     CENEventData.data: @{ ... },             // Anything sent to Chat.emit() shows up here.
+    CENEventData.event: NSString,            // Name of event for which payload has been created.
     CENEventData.timetoken: NSNumber,        // Event publish unixtimestamp.
-    CENEventData.eventID: NSString,          // Unique event identifier.
+    CENEventData.eventID: NSString           // Unique event identifier.
 }
 ```  
 
