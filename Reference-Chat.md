@@ -210,7 +210,7 @@ Stop a handler block from listen to any events.
 #### EXAMPLE
 
 ```objc
-self.eventHandlingBlock = ^(NSString *event, NSDictionary *payload) {
+self.eventHandlingBlock = ^(NSString *event, id data) {
     NSLog(@"Something happened!");
 };
 
@@ -254,7 +254,7 @@ chat.on(@"event.*", ^(NSString *event, NSDictionary *payload) {
 
 <br/><br/><a id="onany"/>
 
-[`@property CENChat * (^onAny)(NSString *event, NSDictionary *payload)`](#onany)  
+[`@property CENChat * (^onAny)(NSString *event, id data)`](#onany)  
 Inherited From: [Emitter.onAny](reference-emitter#onany)  
 Listen for any event on this object and fire a handler block when it's emitted.  
 
@@ -262,12 +262,12 @@ Listen for any event on this object and fire a handler block when it's emitted.
 
 | Name      | Type     | Description |
 |:---------:|:--------:| ----------- |
-| `handler` | id       | The handler block to run when any event is emitted. Block pass name of event and event payload. |  
+| `handler` | id       | The handler block to run when any event is emitted. Block pass name of event and event data. |  
 
 #### EXAMPLE
 
 ```objc
-chat.onAny(^(NSString *event, NSDictionary *payload) {
+chat.onAny(^(NSString *event, id data) {
     NSLog(@"All events trigger this.");
 });
 ```
@@ -396,7 +396,7 @@ chat.on(@"$.connected", ^{
 
 <br/><br/><a id="event-connected"/>
 
-[`$.disconnected`](#event-connected)  
+[`$.disconnected`](#event-disconnected)  
 Broadcast that the [Chat](#reference-chat) is disconnected from the network.
 
 #### EXAMPLE
@@ -537,7 +537,7 @@ Fired when a [User](reference-user) intentionally leaves a [Chat](reference-chat
 #### EXAMPLE
 
 ```objc
-chat.on(@"$.offline.left", ^(CENUser *user) {
+chat.on(@"$.offline.leave", ^(CENUser *user) {
     NSLog(@"'%@' left the room manually.", user.uuid);
 });
 ```

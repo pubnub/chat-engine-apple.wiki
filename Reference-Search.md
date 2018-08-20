@@ -119,7 +119,7 @@ Stop a handler block from listen to any events.
 #### EXAMPLE
 
 ```objc
-search.eventHandlingBlock = ^(NSString *event, NSDictionary *payload) {
+search.eventHandlingBlock = ^(NSString *event, id data) {
     NSLog(@"Something happened!");
 };
 
@@ -163,7 +163,7 @@ search.on(@"$.search.*", ^(NSString *event, NSDictionary *payload) {
 
 <br/><br/><a id="onany"/>
 
-[`@property CENSearch * (^onAny)(NSString *event, NSDictionary *payload)`](#onany)  
+[`@property CENSearch * (^onAny)(NSString *event, id data)`](#onany)  
 Inherited From: [Emitter.onAny](reference-emitter#onany)  
 Listen for any event on this object and fire a handler block when it's emitted.  
 
@@ -171,12 +171,12 @@ Listen for any event on this object and fire a handler block when it's emitted.
 
 | Name      | Type     | Description |
 |:---------:|:--------:| ----------- |
-| `handler` | id       | The handler block to run when any event is emitted. Block pass name of event and event payload. |  
+| `handler` | id       | The handler block to run when any event is emitted. Block pass name of event and event data. |  
 
 #### EXAMPLE
 
 ```objc
-search.onAny(^(NSString *event, NSDictionary *payload) {
+search.onAny(^(NSString *event, id data) {
     NSLog(@"All events trigger this.");
 });
 ```

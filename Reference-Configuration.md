@@ -80,9 +80,16 @@ Whether created / synchronized (if enabled [synchronizeSession](reference-config
 
 **Default**: `NO`
 
+<br/><br/><a id="debugevents"/>
+
+[`@property (getter = shouldDebugEvents) BOOL debugEvents`](#throwexceptions)  
+Whether [ChatEngine](reference-chatengine) should enable debug for all emitted events or not.
+
+**Default**: `NO`
+
 <br/><br/><a id="throwexceptions"/>
 
 [`@property (getter = shouldThrowExceptions) BOOL throwExceptions`](#throwexceptions)  
-Whether [ChatEngine](reference-chatengine) should trhow errors or not.
+Whether [ChatEngine](reference-chatengine) should throw errors or not.
 
 **Default**: `NO`
