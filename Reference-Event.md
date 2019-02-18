@@ -1,219 +1,304 @@
-Event represents an event that may be emitted or subscribed to.
+# CENEvent
 
-### Subclass  
-
-* [Object](reference-object)  
-* [Emitter](reference-emitter)  
+User's message event emitter.
 
 
-### Properties
+## Subclass  
+
+* [CENEventEmitter](reference-emitter)  
+
+
+## Properties
 
 <a id="channel"/>
 
 [`@property NSString *channel`](#channel)  
 See: [PubNub Channels](https://support.pubnub.com/support/solutions/articles/14000045182-what-is-a-channel-)  
-The [Chat.channel](reference-chat#channel) that this events is registered to.
+Channel name which is used by [chat](#chat) to deliver emitted event.
 
 <a id="chat"/>
 
 [`@property CENChat *chat`](#chat)  
-Events are always a property of a [Chat](reference-chat). Responsible for listening to specific events and firing events when they occur.
+[CENChat](reference-chat) from which user emitted [event](#event).
 
 <br/><a id="event"/>
 
 [`@property NSString *event`](#event)  
-The string representation of the event. This is supplied as the first parameter to [Chat.on](reference-chat#on).
+Emitted event name.
+This name should be used as first parameter in [CENChat.on](reference-chat#on) method to handle it.
 
 
-### Methods
+## Methods
 
-<a id="off"/>
+<a id="extension"/>
 
-[`@property CENUser * (^off)(NSString *event, id handler)`](#off)  
-Inherited From: [Emitter.off](reference-emitter#off)  
-Stop a handler block from listening to an event.  
+[`extension(id plugin)`](#extension)  
+Inherited from: [CENObject.extension](reference-object#extension)  
+Access receiver's interface extensions.
 
-#### PARAMETERS
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `event`   | NSString | The event name. |
-| `handler` | id       | Reference on same handler block which has been used with `on()`. |  
+<br/><br/><a id="off"/>
 
-#### EXAMPLE
+[`off(NSString *event, CENEventHandlerBlock handler)`](#off)  
+Inherited From: [CENEventEmitter.off](reference-emitter#off)  
+Unsubscribe from particular or multiple (wildcard) `events` by removing `handler` from listeners 
+list.  
 
+### Parameters:
+
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `event`   | NSString *           |  Required  | Name of event for which handler should be removed. |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which has been used during event handler registration. | 
+
+### Returns:
+
+[Receiver](reference-event) which can be used to chain other methods call.  
+
+### Example
+
+Stop specific event handling.
 ```objc
-self.eventHandlingBlock = ^(NSDictionary *payload) {
-    NSLog(@"Something happened!");
+self.emitCompletionHandlingBlock = ^(CENEmittedEvent *event) {
+    // Handle successful event emit.
 };
 
-event.on(@"event", self.eventHandlingBlock);
-// .....
-event.off(@"event", self.eventHandlingBlock);
+self.event.off(@"$.emitted", self.emitCompletionHandlingBlock);
 ```
+
+Stop multiple events handling.
+```objc
+self.emitCompletionHandlingBlock = ^(CENEmittedEvent *event) {
+    // Handle any first emitted error.
+};
+
+self.event.off(@"$.error.*", self.emitCompletionHandlingBlock);
+```
+
 
 <br/><br/><a id="offany"/>
 
-[`@property CENUser * (^offAny)(id handler)`](#offany)  
-Inherited from: [Emitter.offAny](reference-emitter#offany)  
-Stop a handler block from listen to any events.   
+[`offAny(CENEventHandlerBlock handler)`](#offany)  
+Inherited from: [CENEventEmitter.offAny](reference-emitter#offany)  
+Unsubscribe from any events emitted by receiver by removing `handler` from listeners list.   
 
-#### PARAMETERS
+### Parameters:
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `handler` | id       | Reference on same handler block which has been used with `onAny()`. |  
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which has been used during event handler registration. | 
 
-#### EXAMPLE
+### Returns:
+
+[Receiver](reference-event) which can be used to chain other methods call.  
+
+### Example
 
 ```objc
-self.eventHandlingBlock = ^(NSString *event, id data) {
-    NSLog(@"Something happened!");
+self.anyHandlingBlock = ^(CENEmittedEvent *event) {
+    // Handle any event emitted by object.
 };
 
-event.onAny(self.eventHandlingBlock);
-// .....
-event.offAny(self.eventHandlingBlock);
+self.event.offAny(self.anyHandlingBlock);
 ```
 
 
 <br/><br/><a id="on"/>
 
-[`@property CENUser * (^on)(NSString *event, id handler)`](#on)  
-Inherited From: [Emitter.on](reference-emitter#on)  
-Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
+[`on(NSString *event, CENEventHandlerBlock handler)`](#on)  
+Inherited From: [CENEventEmitter.on](reference-emitter#on)  
+Subscribe on particular or multiple (wildcard) `events` which will be emitted by receiver and handle
+it with provided event handler.  
 
-#### PARAMETERS
+### Parameters:
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `event`   | NSString | The event name. |
-| `handler` | id       | The handler block to run when the event is emitted. If `event` contain wildcard block in addition to event payload pass event name. |  
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `event`   | NSString *           |  Required  | Name of event which should be handled by `handler`. |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which will handle specified `event`. Block / closure pass only one argument - locally emitted event [representation object](reference-emitted-event). | 
 
-#### EXAMPLE
+### Returns:
 
+[Receiver](reference-event) which can be used to chain other methods call.  
+
+### Example
+
+Handle specific event.
 ```objc
-// Get notified of 'event' emitted by passed emitter.
-event.on(@"$.error.getState", ^(NSError *error) {
-    NSLog(@"'$.error.getState' was fired", event);
-});
+self.chat.emit(@"test-event").data(@{ @"message": @"Hello world" })
+    .on(@"$.emitted", ^(CENEmittedEvent *event) {
+        // Handle event emit completion.
+    }).perform();
+```
 
-/** 
- * Get notified of 'event.a' and 'event.b' emitted by passed emitter. 
- * Handler block include additional argument to which handled event 
- * name will be passed. 
- */
-event.on(@"event.*", ^(NSString *event, NSDictionary *payload) {
-    NSLog(@"'%@' was fired", event);
-});
+Handle one of multiple events once using wildcard.
+```objc
+self.chat.emit(@"test-event").data(@{ @"message": @"Hello world" })
+    .on(@"$.error.*", ^(CENEmittedEvent *event) {
+        // Handle any emitted error.
+    }).perform();
 ```
 
 
 <br/><br/><a id="onany"/>
 
-[`@property CENUser * (^onAny)(NSString *event, id data)`](#onany)  
-Inherited From: [Emitter.onAny](reference-emitter#onany)  
-Listen for any event on this object and fire a handler block when it's emitted.  
+[`onAny(CENEventHandlerBlock handler)`](#onany)  
+Inherited From: [CENEventEmitter.onAny](reference-emitter#onany)  
+Subscribe on any events which will be emitted by receiver and handle them with provided event 
+handler.  
 
-#### PARAMETERS
+### Parameters:
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `handler` | id       | The handler block to run when any event is emitted. Block pass name of event and event data. |  
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which will handle any events. Block / closure pass only one argument - locally emitted event [representation object](reference-emitted-event). | 
 
-#### EXAMPLE
+### Returns:
+
+[Receiver](reference-event) which can be used to chain other methods call.  
+
+### Example
 
 ```objc
-event.onAny(^(NSString *event, id data) {
-    NSLog(@"All events trigger this.");
-});
+self.chat.emit(@"test-event").data(@{ @"message": @"Hello world" })
+    .onAny(^(CENEmittedEvent *event) {
+        // Handle any event emitted by object.
+    }).perform();
 ```
 
 
 <br/><br/><a id="once"/>
 
-[`@property CENUser * (^once)(NSString *event, id handler)`](#once)  
-Inherited From: [Emitter.once](reference-emitter#once)  
-Listen for an event and only fire the handler block a single time.  
+[`once(NSString *event, CENEventHandlerBlock handler)`](#once)  
+Inherited From: [CENEventEmitter.once](reference-emitter#once)  
+Subscribe on particular or multiple (wildcard) `events` which will be emitted by receiver and 
+handle it once with provided event handler.  
 
-#### PARAMETERS
+### Parameters:
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `event`   | NSString | The event name. |
-| `handler` | id       | The handler block to run once. If `event` contain wildcard block in addition to payload pass event name. |  
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `event`   | NSString *           |  Required  | Name of event which should be handled by `handler`. |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which will handle specified `event`. Block / closure pass only one argument - locally emitted event [representation object](reference-emitted-event). | 
 
-#### EXAMPLE
+### Returns:
 
+[Receiver](reference-event) which can be used to chain other methods call.  
+
+### Example
+
+Handle specific event once.
 ```objc
-event.once(@"event", ^(NSDictionary *payload) {
-    NSLog(@"This is only fired once!");
-});
+self.chat.emit(@"test-event").data(@{ @"message": @"Hello world" })
+    .once(@"$.emitted", ^(CENEmittedEvent *event) {
+        // Handle emitted event.
+    }).perform();
 ```
+
+Handle one of multiple events once using wildcard.
+```objc
+self.chat.emit(@"test-event").data(@{ @"message": @"Hello world" })
+    .once(@"$.error.*", ^(CENEmittedEvent *event) {
+        // Handle any first emitted error.
+    }).perform();
+```
+
+
+<br/><br/><a id="plugin-exists"/>
+
+[`plugin(id).exists()`](#plugin-exists)  
+Inherited From: [CENObject.plugin](reference-object#plugin-exists)  
+Check whether plugin exists using specified parameters.  
  
 
-<br/><br/><a id="plugin"/>
+<br/><br/><a id="plugin-remove"/>
 
-[`@property CENPluginsBuilderInterface * (^plugin)(id plugin)`](#plugin)  
-Inherited From: [Object.plugin](reference-object#plugin)  
-Tutorials: [Plugins](concepts-plugins)  
-Binds a plugin to this object.  
+[`plugin(id).remove()`](#plugin-remove)  
+Inherited From: [CENObject.plugin](reference-object#plugin-remove)  
+Remove plugin using specified parameters.  
+ 
 
-#### PARAMETERS
+<br/><br/><a id="plugin-store"/>
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `plugin ` | id       | The plugin class or identifier. |
+[`plugin(id).identifier(NSString *).configuration(NSDictionary *).store()`](#plugin-store)  
+Inherited From: [CENObject.plugin](reference-object#plugin-store)  
+Create plugin using specified parameters.  
+
 
 <br/><br/><a id="removeall"/>
 
-[`@property CENUser * (^removeAll)(NSString *event)`](#removeall)  
-Inherited from: [Emitter.removeAll](reference-emitter#removeall)  
-Stop all handler blocks from listening to an event.  
+[`removeAll(NSString *event)`](#removeall)  
+Inherited from: [CENEventEmitter.removeAll](reference-emitter#removeall)  
+Unsubscribe all `event` or multiple (wildcard) `events` handlers.  
 
-#### PARAMETERS
+### Parameters:
 
-| Name    | Type     | Description     |
-|:-------:|:--------:| --------------- |
-| `event` | NSString | The event name. |
+| Name    | Type       | Attributes | Description     |
+|:-------:|:----------:|:----------:| --------------- |
+| `event` | NSString * |  Required  | Name of event for which has been used to register handler blocks. | 
 
-#### EXAMPLE
+### Returns:
 
+[Receiver](reference-event) which can be used to chain other methods call.  
+
+### Example
+
+Remove specific event handlers
 ```objc
-event.removeAll(@"event");
+self.event.removeAll(@"$.emitted");
+```
+
+Remove multiple event handlers
+```objc
+self.event.removeAll(@"$.error.*");
 ```
 
 
-### Events
+## Events
 
 <a id="event-emitted"/>
 
 [`$.emitted`](#event-emitted)  
 Message successfully published.
 
-#### EXAMPLE
+### Properties:
+
+| Name      | Type       |  Value                        | Description |
+|:---------:|:----------:|:-----------------------------:| ----------- |
+| `event`   | NSString * | `$.emitted`                   | Name of handled event. |
+| `emitter` | id         | [CENEvent](reference-event) * | Object, which emitted local event. In this case it will be `self.event` since handler added to listen [event](#reference-event) emitted events. |
+| `data`    | id         | `NSDictionary *`              | Payload [emitted](concepts-messages#receive-messages) by remote user. |
+
+### Example
 
 ```objc
-event.on(@"$.emitted", ^(NSDictionary *payload) {
+event.on(@"$.emitted", ^(CENEmittedEvent *event) {
+    NSDictionary *payload = ((NSDictionary *)event.data)[CENEventData.data];
+    
     NSLog(@"Event has been sent at: %@", payload[CENEventData.timetoken]);
 });
 ```
+
 
 <br/><br/><a id="event-error-emitter"/>
 
 [`$.error.emitter`](#event-error-emitter)  
 There was a problem fetching the state of this user.
 
-#### PARAMETERS
+### Properties:
 
-| Name    | Type    | Description     |
-|:-------:|:-------:| --------------- |
-| `error` | NSError | Error instance with error information. |
+| Name      | Type       |  Value                        | Description |
+|:---------:|:----------:|:-----------------------------:| ----------- |
+| `event`   | NSString * | `$.error.emitter`             | Name of handled event. |
+| `emitter` | id         | [CENEvent](reference-event) * | Object, which emitted local event. In this case it will be `self.event` since handler added to listen [event](#reference-event) emitted events. |
+| `data`    | id         | `NSError *`                   | Error instance with error information about what exactly went wrong during event publishing. |
 
-#### EXAMPLE
+### Example
 
 ```objc
-chat.on(@"$.error.emitter", ^(NSError *error) {
+chat.on(@"$.error.emitter", ^(CENEmittedEvent *event) {
+    NSError *erro = event.data;
+    
     NSLog(@"Event emit did fail: %@", error);
 });
 ```

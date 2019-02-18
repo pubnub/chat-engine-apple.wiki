@@ -1,102 +1,170 @@
 # CENUnreadMessagesPlugin
 
-This plugin adds ability to send updated on whether new event has been sent to `inactive` chat.  
+The Unread Message Counts Plugin allows you to count the number of unread messages.
 
-### Integration
 
-To integrate plugin with you project, it should be added into **Podfile**:  
-```ruby
-pod 'CENChatEngine/Plugin/UnreadMessages'
-```
+## Requires
 
-Next we need to integrate it into project by running following command:
-```
-pod install
-```  
+Following actions required to complete plugin integration:
+1. Addition to **Podfile**:  
+   ```ruby
+   pod 'CENChatEngine/Plugin/UnreadMessages'
+   ```
+2. Added dependency installation:  
+   ```text
+   pod install
+   ```
+3. Import plugin into class which is responsible for work with [CENChatEngine](reference-chatengine) 
+   client:  
+   ```objc
+   #import <CENChatEngine/CENUnreadMessagesPlugin.h>
+   ```
 
-Now we can import plugin into class which is responsible for work with [ChatEngine](reference-chatengine) client:
+### Example
+
+Setup with default configuration:
 ```objc
-// Import plugin.
-#import <CENChatEngine/CENUnreadMessagesPlugin.h>
+// Register plugin for every created chat.
+self.client.proto(@"Chat", [CENUnreadMessagesPlugin class]).store();
+
+// or register plugin for particular chat (global), when CENChatEngine will be ready.
+self.client.once(@"$.ready", ^(CENEmittedEvent *event) {
+    self.client.global.plugin([CENUnreadMessagesPlugin class]).store();
+});
 ```
 
-### Configuration
-
-Plugin provide pretty simple configuration options - list of event names for which plugin will count unread messages (when chat `inactive`). This option passed to plugin configuration under `CENUnreadMessagesConfiguration.events` key.  
-
-Default configuration shown below:
-```objc
-@{
-    CENUnreadMessagesConfiguration.events: @[@"message"]
-}
-```
-
-##### EXAMPLE
-
-```objc
-NSDictionary *configuration = @{
-    CENUnreadMessagesConfiguration.events: @[@"ping", @"pong", @"message"]
-};
-```
-
-With this configuration, plugin will count only next events: `ping`, `pong` and `messages` and ignore unknown (for example `alert`).  
-
-### Register plugin
-
-Plugin can be registered for specific [Chat](reference-chat) instance or for all [Chat](reference-chat) instances created by client (as proto plugin). More about plugins registration explained [here](concepts-plugins).  
-
-In example we will register plugin for [global](reference-chatengine#global) chat for simplicity with some non-default [configuration](#configuration):  
+Setup with custom events list:
 ```objc
 NSDictionary *configuration = @{
-    CENUnreadMessagesConfiguration.events: @[@"ping", @"pong", @"message"]
+    CENUnreadMessagesConfiguration.events: @[@"ping", @"pong"]
 };
 
-self.client.on(@"$.ready", ^(CENMe *me) {
+// Register plugin for every created chat.
+self.client.proto(@"Chat", [CENUnreadMessagesPlugin class])
+    .configuration(configuration).store();
+
+// or register plugin for particular chat (global), when CENChatEngine will be ready.
+self.client.once(@"$.ready", ^(CENEmittedEvent *event) {
     self.client.global.plugin([CENUnreadMessagesPlugin class])
         .configuration(configuration).store();
 });
-```  
+```
 
-After registration, we can listen for unread messages count change:  
+
+### Parameters:
+
+| Name     | Type                  | Default         | Description |
+|:--------:|:---------------------:|:---------------:| ----------- |
+| `events` | NSArray<NSString *> * | `@[@"message"]` | List of event names for which plugin should be used. |
+
+Each parameter is _field_ inside of `CENUnreadMessagesConfiguration` _typedef struct_.
+
+<a id="eventstatusdata">
+
+`CENUnreadMessagesEvent` _typedef struct_ contains only two keys which allow check `$unread` event 
+information:  
+* `CENUnreadMessagesEvent.event` - dictionary with original [CENChatEngine](reference-chatengine) 
+   messages / events which has been received while [chat](reference-chat) was `inactive`. 
+* `CENUnreadMessagesEvent.count` - number of unread messages / events. 
+
+
+## Methods
+
+<a id="set-chat-state">
+
+[`+ (void)setChat:(CENChat *)chat active:(BOOL)isActive`](#set-chat-state)  
+Update [chat's](reference-chat) activity.
+
+### Parameters:
+
+| Name       | Type                        | Attributes | Description |
+|:----------:|:---------------------------:|:----------:| ----------- |  
+| `chat`     | [CENChat](reference-chat) * |  Required  | [Chat](reference-chat) for which activity should be changed. |
+| `isActive` | BOOL                        |  Required  | Whether [chat](reference-chat) active at this moment or not. |
+
+### Example
+
 ```objc
-self.client.global.on(@"$unread", ^(NSDictionary *payload) {
-    CENChat *chat = payload[CENUnreadMessagesEvent.chat];
-    NSString *event = payload[CENUnreadMessagesEvent.event];
-    NSNumber *count = payload[CENUnreadMessagesEvent.count];
+// Focused on the chat room.
+[CENUnreadMessagesPlugin setChat:self.chat active:YES];
 
-    NSLog(@"'%@' received another '%@' event and now contain %@ unread messages.", chat.name, event, count);
+// Looking at any other chat room.
+[CENUnreadMessagesPlugin setChat:self.chat active:NO];
+```
+
+
+<br/><br/><a id="is-active">
+ 
+[`+ (BOOL)isChatActive:(CENChat *)chat`](#is-active) 
+Check whether [chat](reference-chat) marked as active or not.
+
+### Parameters:
+
+| Name    | Type                        | Attributes | Description |
+|:-------:|:---------------------------:|:----------:| ----------- |  
+| `chat`  | [CENChat](reference-chat) * |  Required  | [Chat](reference-chat) for which activity should be checked. |
+
+### Returns:
+
+Whether [chat](reference-chat) active at this moment or not.
+
+### Example
+
+```objc
+// Focused on the chat room.
+[CENUnreadMessagesPlugin setChat:self.chat active:YES];
+
+BOOL isActive = [CENUnreadMessagesPlugin isChatActive:self.chat];
+```
+
+
+<br/><br/><a id="unread-count">
+
+[`+ (NSUInteger)unreadCountForChat:(CENChat *)chat`](#unread-count)  
+Get current unread messages count for [chat](reference-chat).
+
+### Parameters:
+
+| Name    | Type                        | Attributes | Description |
+|:-------:|:---------------------------:|:----------:| ----------- |  
+| `chat`  | [CENChat](reference-chat) * | Required | [Chat](reference-chat) for which count should be fetched. |
+
+### Returns:
+
+Number of unread events count.
+
+### Example
+
+```objc
+NSUInteger unreadCount = [CENUnreadMessagesPlugin unreadCountForChat:self.chat];
+```
+
+
+## Events
+
+<a id="event-unread"/>
+
+[`$unread`](#event-unread)  
+Notify locally when new unread event for chat has been received.
+
+### Properties:
+
+| Name      | Type       |  Value                        | Description |
+|:---------:|:----------:|:-----------------------------:| ----------- |
+| `event`   | NSString * | `$typingIndicator.stopTyping` | Name of handled event. |
+| `emitter` | id         | [CENChat](reference-chat) *   | Object, which emitted local event. In this case it will be `self.chat` since handler added to listen [chat](reference-chat) emitted events. |
+| `data`    | id         | `NSDictionary *`              | Payload with [event](#eventstatusdata), which has been emitted by plugin for inactive [chat](reference-chat). |
+
+### Example
+
+```objc
+self.chat.on(@"$unread", ^(CENEmittedEvent *event) {
+    NSDictionary *pluginPayload = event.data;
+    NSDictionary *eventPayload = pluginPayload[CENUnreadMessagesEvent.event];
+    CENUser *sender = eventPayload[CENEventData.sender];
+    
+    NSLog(@"%@ sent a message you haven't seen (there is %@ unread messages) in %@ the full "
+          "event is: %@", sender.uuid, pluginPayload[CENUnreadMessagesEvent.count],
+          self.chat.name, eventPayload);
 });
-
-// To mark chat as active, use following helper method.
-[CENUnreadMessagesPlugin setChat:self.client.global active:YES];
-```  
-
-List of unread event payload described [here](reference-unread-messages-event). 
-
-### Methods
-
-`CENUnreadMessagesPlugin` plugin has few helper class methods to manage it.  
-
-<a id="setactive">
-
-[`+ (void)setChat:(CENChat *)chat active:(BOOL)isActive`](#setactive)  
-Change current typing indicator state for specified `chat`.  
-
-##### PARAMETERS
-
-| Name    | Type         | Attributes | Description |
-|:-------:|:------------:|:----------:| ----------- |  
-| `chat` | [CENChat](reference-chat) | | Reference on [Chat](reference-chat) instance for which activity state should be changed. |  
-| `isActive` | BOOL | | Whether [Chat](reference-chat) currently active or not (whether `$unread` events should be generated). |  
-
-<br/><a id="fetchunreadcountforchat">
-
-[`+ (void)fetchUnreadCountForChat:(CENChat *)chat withCompletion:(void(^)(NSUInteger count))block`](#fetchunreadcountforchat)  
-Retrieve information about current number of unseen messages in `chat`.  
-
-##### PARAMETERS
-
-| Name    | Type         | Attributes | Description |
-|:-------:|:------------:|:----------:| ----------- |  
-| `chat` | [CENChat](reference-chat) | | Reference on [Chat](reference-chat) for which data fetch should be done. |  
-| `block` | ^(NSUInteger count) | | Reference on fetch completion block. Block pass only one argument - number of unseen messages. |  
+```

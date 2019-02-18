@@ -1,59 +1,309 @@
 # CENSession
 
-It is possible to synchronize all chats list change for local user represented by [Me](reference-me) using sessions. So, each time when one of devices where user authorized, join new chat or leave some - this events will be synchronized across all other online devices.  
+[Local user](reference-me) [chats](reference-chat) list synchronization session.
 
-Synchronization disabled by default and if required, can be enabled by setting [Configuration.synchronizeSession](reference-configuration#synchronizesession) to **YES**.  
+**Note:** Synchronization disabled by default and if required, can be enabled by setting 
+[CENConfiguration.synchronizeSession](reference-configuration#synchronizesession) to **YES**.  
 
-### Properties
+
+## Subclass  
+
+* [CENEventEmitter](reference-emitter)  
+
+
+## Properties
 
 <a id="chats"/>
 
-[`@property NSDictionary<NSString *, NSDictionary<NSString *, CENChat *> *> *chats`](#chats)  
-Stores reference on dictionary which contain chats collection stored under [group](reference-chat-group)s name as keys. Each group chat collection represent dictionary where keys are name of [Chat](reference-chat)'s channel and value is chat instance.  
+[`@property NSDictionary<NSString *, CENChat *> *chats`](#chats)  
+Map of synchronized chat channel names to [chats](reference-chat) which they represent.
 
-#### EXAMPLE
 
+## Methods
+
+<a id="off"/>
+
+[`off(NSString *event, CENEventHandlerBlock handler)`](#off)  
+Inherited From: [CENEventEmitter.off](reference-emitter#off)  
+Unsubscribe from particular or multiple (wildcard) `events` by removing `handler` from listeners 
+list.  
+
+### Parameters:
+
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `event`   | NSString *           |  Required  | Name of event for which handler should be removed. |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which has been used during event handler registration. | 
+
+### Returns:
+
+[Receiver](reference-session) which can be used to chain other methods call.  
+
+### Example
+
+Stop specific event handling.
 ```objc
-NSLog(@"User-defined chats: %@", self.client.me.session[CENChatGroups.custom]);
+self.restoreHandlingBlock = ^(CENEmittedEvent *event) {
+    // Handle user's chats group restore completion.
+};
+
+self.client.me.session.off(@"$.group.restored", self.restoreHandlingBlock);
 ```
 
-### Events
+Stop multiple events handling.
+```objc
+self.syncHandlingBlock = ^(CENEmittedEvent *event) {
+    // Handle any chats synchronization event.
+};
 
-<a id="event-group-restored"/>
+self.client.me.session.off(@"$.chat.*", self.syncHandlingBlock);
+```
 
-[`$.group.restored`](#event-group-restored)  
-Fired when [session](reference-session) finished synchronization of chats for one of known chat [group](reference-chat-group)s has been completed.  
 
-#### EXAMPLE
+<br/><br/><a id="offany"/>
+
+[`offAny(CENEventHandlerBlock handler)`](#offany)  
+Inherited from: [CENEventEmitter.offAny](reference-emitter#offany)  
+Unsubscribe from any events emitted by receiver by removing `handler` from listeners list.   
+
+### Parameters:
+
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which has been used during event handler registration. | 
+
+### Returns:
+
+[Receiver](reference-session) which can be used to chain other methods call.  
+
+### Example
 
 ```objc
-self.client.me.session.on(@"$.group.restored", ^(NSString *group) {
-    NSLog(@"Completed synchronization of chats from '%@' group.", group);
+self.anyHandlingBlock = ^(CENEmittedEvent *event) {
+    // Handle event.
+};
+self.client.me.session.offAny(self.anyHandlingBlock);
+```
+
+
+<br/><br/><a id="on"/>
+
+[`on(NSString *event, CENEventHandlerBlock handler)`](#on)  
+Inherited From: [CENEventEmitter.on](reference-emitter#on)  
+Subscribe on particular or multiple (wildcard) `events` which will be emitted by receiver and handle
+it with provided event handler.  
+
+### Parameters:
+
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `event`   | NSString *           |  Required  | Name of event which should be handled by `handler`. |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which will handle specified `event`. Block / closure pass only one argument - locally emitted event [representation object](reference-emitted-event). | 
+
+### Returns:
+
+[Receiver](reference-session) which can be used to chain other methods call.  
+
+### Example
+
+Handle specific event.
+```objc
+self.client.me.session.on(@"$.group.restored", ^(CENEmittedEvent *event) {
+    // Handle user's chats group restore completion.
 });
 ```
 
-<br/><a id="event-chat-join"/>
+Handle multiple events using wildcard.
+```objc
+self.client.me.session.on(@"$.chat.*", ^(CENEmittedEvent *event) {
+    // Handle '$.chat.join' and / or '$.chat.leave' chats synchronization events.
+});
+```
 
-[`$.chat.join`](#event-chat-join)  
-Fired when user join to new chat from another device using same account.  
 
-#### EXAMPLE
+<br/><br/><a id="onany"/>
+
+[`onAny(CENEventHandlerBlock handler)`](#onany)  
+Inherited From: [CENEventEmitter.onAny](reference-emitter#onany)  
+Subscribe on any events which will be emitted by receiver and handle them with provided event 
+handler.  
+
+### Parameters:
+
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which will handle any events. Block / closure pass only one argument - locally emitted event [representation object](reference-emitted-event). | 
+
+### Returns:
+
+[Receiver](reference-session) which can be used to chain other methods call.  
+
+### Example
 
 ```objc
-self.client.me.session.on(@"$.chat.join", ^(CENChat *chat) {
+self.client.me.session.onAny(^(CENEmittedEvent *event) {
+    // Handle emitted event.
+});
+```
+
+
+<br/><br/><a id="once"/>
+
+[`once(NSString *event, CENEventHandlerBlock handler)`](#once)  
+Inherited From: [CENEventEmitter.once](reference-emitter#once)  
+Subscribe on particular or multiple (wildcard) `events` which will be emitted by receiver and 
+handle it once with provided event handler.  
+
+### Parameters:
+
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `event`   | NSString *           |  Required  | Name of event which should be handled by `handler`. |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which will handle specified `event`. Block / closure pass only one argument - locally emitted event [representation object](reference-emitted-event). | 
+
+### Returns:
+
+[Receiver](reference-session) which can be used to chain other methods call.  
+
+### Example
+
+Handle specific event once.
+```objc
+self.client.me.session.once(@"$.group.restored", ^(CENEmittedEvent *event) {
+    // Handle user's chats group restore completion once.
+});
+```
+
+Handle one of multiple events once using wildcard.
+```objc
+self.client.me.session.once(@"$.chat.*", ^(CENEmittedEvent *event) {
+    // Handle any chats synchronization event.
+});
+```
+
+
+<br/><br/><a id="removeall"/>
+
+[`removeAll(NSString *event)`](#removeall)  
+Inherited from: [CENEventEmitter.removeAll](reference-emitter#removeall)  
+Unsubscribe all `event` or multiple (wildcard) `events` handlers.  
+
+### Parameters:
+
+| Name    | Type       | Attributes | Description     |
+|:-------:|:----------:|:----------:| --------------- |
+| `event` | NSString * |  Required  | Name of event for which has been used to register handler blocks. | 
+
+### Returns:
+
+[Receiver](reference-session) which can be used to chain other methods call.  
+
+### Example
+
+Remove specific event handlers
+```objc
+self.client.me.session.removeAll(@"$.chat.join");
+```
+
+Remove multiple event handlers
+```objc
+self.client.me.session.removeAll(@"$.chat.*");
+```
+
+
+
+## Events
+
+<a id="event-chat-join"/>
+
+[`$.chat.join`](#event-chat-join)  
+Notify locally when [local user](reference-me) join to new [chat](reference-chat) from another 
+device using same account.  
+
+### Properties:
+
+| Name      | Type       |  Value                            | Description |
+|:---------:|:----------:|:---------------------------------:| ----------- |
+| `event`   | NSString * | `$.chat.join`                     | Name of handled event. |
+| `emitter` | id         | [CENSession](reference-session) * | Object, which emitted local event. In this case it will be `self.client.me.session` since handler added to listen [session](reference-session) emitted events. |
+| `data`    | id         | `CENChat *`                       | [Chats](reference-chat) to which [local user](reference-me) connected from another device. |
+
+### Example
+
+```objc
+self.client.me.session.on(@"$.chat.join", ^(CENEmittedEvent *event) {
+    CENChat *chat = event.data;
+    
     NSLog(@"I joined '%@' from another device.", chat.name);
 });
 ```
 
-<br/><a id="event-chat-leave"/>
+<br/><br/><a id="event-chat-leave"/>
 
 [`$.chat.leave`](#event-chat-leave)  
-Fired when user leave chat from another device using same account.  
+Notify locally when [local user](reference-me) leave [chat](reference-chat) from another device 
+using same account.  
 
-#### EXAMPLE
+### Properties:
+
+| Name      | Type       |  Value                            | Description |
+|:---------:|:----------:|:---------------------------------:| ----------- |
+| `event`   | NSString * | `$.chat.leave`                    | Name of handled event. |
+| `emitter` | id         | [CENSession](reference-session) * | Object, which emitted local event. In this case it will be `self.client.me.session` since handler added to listen [session](reference-session) emitted events. |
+| `data`    | id         | [CENChat](reference-chat) *       | [Chats](reference-chat) which [local user](reference-me) leaved from another device. |
+
+### Example
 
 ```objc
-self.client.me.session.on(@"$.chat.leave", ^(CENChat *chat) {
-    NSLog(@"I leaved'%@' from another device.", chat.name);
+self.client.me.session.on(@"$.chat.leave", ^(CENEmittedEvent *event) {
+    CENChat *chat = event.data;
+    
+    NSLog(@"I leaved '%@' from another device.", chat.name);
+});
+```
+
+
+<br/><br/><a id="event-error-sync"/>
+
+[`$.error.sync`](#event-error-sync)  
+Notify locally when SDK was unable to complete local user session synchronization.
+
+### Properties:
+
+| Name      | Type       |  Value                            | Description |
+|:---------:|:----------:|:---------------------------------:| ----------- |
+| `event`   | NSString * | `$.error.sync`                    | Name of handled event. |
+| `emitter` | id         | [CENSession](reference-session) * | Object, which emitted local event. In this case it will be `self.client.me.session` since handler added to listen [session](reference-session) emitted events. |
+| `data`    | id         | `NSError *`                       | Error object which contain information about what exactly went wrong during last API usage. |
+
+### Example
+
+```objc
+self.client.me.session.on(@"$.error.sync", ^(CENEmittedEvent *event) {
+    NSError *error = event.data;
+});
+```
+
+<br/><br/><a id="event-group-restored"/>
+
+[`$.group.restored`](#event-group-restored)  
+Notify locally when [session](reference-session) did finish custom chats (created by 
+[local user](reference-me)) group synchronization.  
+
+### Properties:
+
+| Name      | Type       |  Value                            | Description |
+|:---------:|:----------:|:---------------------------------:| ----------- |
+| `event`   | NSString * | `$.group.restored`                | Name of handled event. |
+| `emitter` | id         | [CENSession](reference-session) * | Object, which emitted local event. In this case it will be `self.client.me.session` since handler added to listen [session](reference-session) emitted events. |
+| `data`    | id         | `NSString *`                      | Custom [chats](reference-chat) group identifier. |
+
+### Example
+
+```objc
+self.client.me.session.on(@"$.group.restored", ^(CENEmittedEvent *event) {
+    NSString *group = event.data;
+    
+    NSLog(@"Completed synchronization of chats from '%@' group.", group);
 });
 ```

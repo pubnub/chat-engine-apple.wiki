@@ -1,12 +1,12 @@
 Sometimes it can be difficult to understand exactly what's happening in ChatEngine. ChatEngine includes some handy utilities to make debugging and profiling easier.
 
-### Debug Mode  
+## Debug Mode  
 
 This mode will output every event happening within ChatEngine system and it's payload. The event log tells a story about what's happening inside. Events are logged as they are triggered locally.  
 
 You can turn on debug mode by setting [CENConfiguration.debugevents](reference-configuration#debugevents) to `YES` before passing it to [ChatEngine.clientWithConfiguration:](reference-chatengine#constructor).  
 
-#### EXAMPLE
+### Example
 
 ```objc
 CENConfiguration *configuration = [CENConfiguration configurationWithPublishKey:@"demo-36" subscribeKey:@"demo-36"];
@@ -47,7 +47,7 @@ This is effectively the same as writing:
 
 **IMPORTANT:** **This should not be enabled in production.**  It is very verbose and will have negative performance implications.  
 
-### Increase logger verbosity
+## Increase logger verbosity
 
 Along with [PubNub logger](https://www.pubnub.com/docs/ios-objective-c/pubnub-objective-c-troubleshooting-guide) it is possible to configure own ChatEngine logger to output information about used API or network requests to PubNub Function.  
 You can change verbosity level like this:  

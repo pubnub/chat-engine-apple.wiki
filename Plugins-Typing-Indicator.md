@@ -1,107 +1,163 @@
 # CENTypingIndicatorPlugin
 
-This plugin adds ability to send updated on whether user started / ended message input. For each kind of user's action plugin emit separate event: start (`$typingIndicator.startTyping`) and stop (`$typingIndicator.stopTyping`).   
+Typing indicators show that the user is typing with visual cues such as blinking dots or an explicit notification such as `typing…`. The ChatEngine Typing Indicator plugin emits events when a user starts and stops typing.
 
-### Integration
 
-To integrate plugin with you project, it should be added into **Podfile**:  
-```ruby
-pod 'CENChatEngine/Plugin/TypingIndicator'
-```
+## Requires
 
-Next we need to integrate it into project by running following command:
-```
-pod install
-```  
+Following actions required to complete plugin integration:
+1. Addition to **Podfile**:  
+   ```ruby
+   pod 'CENChatEngine/Plugin/TypingIndicator'
+   ```
+2. Added dependency installation:  
+   ```text
+   pod install
+   ```
+3. Import plugin into class which is responsible for work with [CENChatEngine](reference-chatengine) 
+   client:  
+   ```objc
+   #import <CENChatEngine/CENTypingIndicatorPlugin.h>
+   ```
 
-Now we can import plugin into class which is responsible for work with [ChatEngine](reference-chatengine) client:
+### Example
+
+Setup with default configuration:
 ```objc
-// Import plugin.
-#import <CENChatEngine/CENTypingIndicatorPlugin.h>
+// Register plugin for every created chat.
+self.client.proto(@"Chat", [CENTypingIndicatorPlugin class]).store();
+
+// or register plugin for particular chat (global), when CENChatEngine will be ready.
+self.client.once(@"$.ready", ^(CENEmittedEvent *event) {
+    self.client.global.plugin([CENTypingIndicatorPlugin class]).store();
+});
 ```
 
-### Configuration
-
-Plugin provide pretty simple configuration options - time after which plugin automatically send `$typingIndicator.stopTyping` event. This option passed to plugin configuration under `CENTypingIndicatorConfiguration.timeout` key.  
-
-Default configuration shown below:
-```objc
-@{
-    CENTypingIndicatorConfiguration.timeout: @(1.f)
-}
-```
-
-##### EXAMPLE
-
-```objc
-NSDictionary *configuration = @{
-    CENTypingIndicatorConfiguration.timeout: @(10.f)
-};
-```
-
-In example above, if user stop typing, plugin automatically will send update after `10` seconds.
-
-### Register plugin
-
-Plugin can be registered for specific [Chat](reference-chat) instance or for all [Chat](reference-chat) instances created by client (as proto plugin). More about plugins registration explained [here](concepts-plugins).  
-
-In example we will register plugin for [global](reference-chatengine#global) chat for simplicity with some non-default [configuration](#configuration):  
+Setup with custom timeout value:
 ```objc
 NSDictionary *configuration = @{
-    CENTypingIndicatorConfiguration.timeout: @(10.f)
+    CENTypingIndicatorConfiguration.timeout: @(5.f)
 };
 
-self.client.on(@"$.ready", ^(CENMe *me) {
+// Register plugin for every created chat.
+self.client.proto(@"Chat", [CENTypingIndicatorPlugin class])
+    .configuration(configuration).store();
+
+// or register plugin for particular chat (global), when CENChatEngine will be ready.
+self.client.once(@"$.ready", ^(CENEmittedEvent *event) {
     self.client.global.plugin([CENTypingIndicatorPlugin class])
         .configuration(configuration).store();
 });
-```  
+```
 
-After registration, we can listen for typing indicator state change:  
+
+### Parameters:
+
+| Name      | Type                  | Default         | Description |
+|:---------:|:---------------------:|:---------------:| ----------- |
+| `events`  | NSArray<NSString *> * | `@[@"message"]` | List of event names for which plugin should be used. |
+| `timeout` | NSNumber *            | `1.f`           | Typing event timeout. |
+
+Each parameter is _field_ inside of `CENTypingIndicatorConfiguration` _typedef struct_.
+
+
+## Methods
+
+<a id="set-typing">
+
+[`+ (void)setTyping:(BOOL)isTyping inChat:(CENChat *)chat`](#set-typing)  
+Update typing indicator state.
+
+### Parameters:
+
+| Name       | Type                        | Attributes | Description |
+|:----------:|:---------------------------:|:----------:| ----------- |  
+| `isTyping` | BOOL                        |  Required  | Whether user typing at this moment or not. |
+| `chat`     | [CENChat](reference-chat) * |  Required  | [Chat](reference-chat) for which typing indicator should be changed. |
+
+### Example
+
 ```objc
-self.client.global.on(@"$typingIndicator.startTyping", ^(NSDictionary *payload) {
+// Emit the typing event.
+[CENTypingIndicatorPlugin setTyping:YES inChat:self.chat];
+
+/**
+ * Manually emit the stop tying event this is automatically emitted after the timeout period,
+ * or when a message is sent.
+ */
+[CENTypingIndicatorPlugin setTyping:NO inChat:self.chat];
+```
+
+
+<br/><br/><a id="is-typing">
+
+[`+ (BOOL)isTypingInChat:(CENChat *)chat`](#is-typing)  
+Check whether typing indicator currently `ON` in [chat](reference-chat) or not.
+
+### Parameters:
+
+| Name   | Type                        | Attributes | Description |
+|:------:|:---------------------------:|:----------:| ----------- |  
+| `chat` | [CENChat](reference-chat) * |  Required  | [Chat](reference-chat) for which check should be done. |
+
+### Returns:
+
+Whether typing indicator currently on in specified [chat](reference-chat) or off.
+
+### Example
+
+```objc
+BOOL isTyping = [CENTypingIndicatorPlugin isTypingInChat:self.chat];
+```
+
+
+## Events
+
+<a id="event-typingindicator-start-typing"/>
+
+[`$typingIndicator.startTyping`](#event-typingindicator-start-typing)  
+Notify locally when typing did start.
+
+### Properties:
+
+| Name      | Type       |  Value                         | Description |
+|:---------:|:----------:|:------------------------------:| ----------- |
+| `event`   | NSString * | `$typingIndicator.startTyping` | Name of handled event. |
+| `emitter` | id         | [CENChat](reference-chat) *    | Object, which emitted local event. In this case it will be `self.chat` since handler added to listen [chat](reference-chat) emitted events. |
+| `data`    | id         | `NSDictionary *`               | `$typingIndicator.startTyping` doesn't have any data which can be passed to event handler. |
+
+### Example
+
+```objc
+self.chat.on(@"$typingIndicator.startTyping", ^(CENEmittedEvent *event) {
+    NSDictionary *payload = event.data;
     CENUser *user = payload[CENEventData.sender];
-    CENChat *chat = payload[CENEventData.chat];
 
-    NSLog(@"'%@' started typing in '%@'", user.uuid, chat.name);
+    NSLog(@"'%@' start typing in '%@'", user.uuid, self.client.global.name);
 });
+```
 
-// This handler will fire after 10 seconds because we didn't disabled typing indicator.
-self.client.global.on(@"$typingIndicator.stopTyping", ^(NSDictionary *payload) {
+
+<br/><br/><a id="event-typingindicator-stop-typing"/>
+
+[`$typingIndicator.stopTyping`](#event-typingindicator-stop-typing)  
+Notify locally when typing did stop.
+
+### Properties:
+
+| Name      | Type       |  Value                        | Description |
+|:---------:|:----------:|:-----------------------------:| ----------- |
+| `event`   | NSString * | `$typingIndicator.stopTyping` | Name of handled event. |
+| `emitter` | id         | [CENChat](reference-chat) *   | Object, which emitted local event. In this case it will be `self.chat` since handler added to listen [chat](reference-chat) emitted events. |
+| `data`    | id         | `NSDictionary *`              | `$typingIndicator.stopTyping` doesn't have any data which can be passed to event handler. |
+
+### Example
+
+```objc
+self.chat.on(@"$typingIndicator.stopTyping", ^(CENEmittedEvent *event) {
+    NSDictionary *payload = event.data;
     CENUser *user = payload[CENEventData.sender];
-    CENChat *chat = payload[CENEventData.chat];
 
-    NSLog(@"'%@' stopped typing in '%@'", user.uuid, chat.name);
+    NSLog(@"'%@' did stop typing in '%@'", user.uuid, self.client.global.name);
 });
-
-// To change typing indicator state, plugin's helper methods can be used.
-[CENTypingIndicatorPlugin setTyping:YES inChat:self.client.global];
-```  
-
-### Methods
-
-`CENTypingIndicatorPlugin` plugin has few helper class methods to manage it.  
-
-<a id="settyping">
-
-[`+ (void)setTyping:(BOOL)isTyping inChat:(CENChat *)chat`](#settyping)  
-Change current typing indicator state for specified `chat`.  
-
-##### PARAMETERS
-
-| Name    | Type         | Attributes | Description |
-|:-------:|:------------:|:----------:| ----------- |  
-| `isTyping` | BOOL | | Whether [local](reference-me) user should send information about starting typing activity (`YES`) or stop (`NO`). |  
-| `chat` | [CENChat](reference-chat) | | Reference on [Chat](reference-chat) instance for which typing indicator update should be sent. |  
-
-<br/><a id="checkistypinginchat">
-
-[`+ (void)checkIsTypingInChat:(CENChat *)chat withCompletion:(void(^)(BOOL isTyping))block`](#checkistypinginchat)  
-Check whether typing indicator currently active in specified `chat` or not.  
-
-##### PARAMETERS
-
-| Name    | Type         | Attributes | Description |
-|:-------:|:------------:|:----------:| ----------- |  
-| `chat` | [CENChat](reference-chat) | | Reference on [Chat](reference-chat) for which check should be done. |  
-| `block` | ^(BOOL isTyping) | | Reference on check completion block. Block pass only one argument - whether typing indicator active or not. |  
+```

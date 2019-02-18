@@ -1,171 +1,215 @@
 # CENChatEngine
 
-<a id="constructor"/>
-
-[`+ (instancetype)clientWithConfiguration:(CENConfiguration *)configuration`](#constructor)  
-Create and configure new [ChatEngine](reference-chatengine) client instance with pre-defined configuration.  
-
-#### PARAMETERS
-
-| Name    | Type         | Attributes | Description |
-|:-------:|:------------:|:----------:| ----------- |  
-| `configuration` | [CENConfiguration](reference-configuration) | | Reference on instance which store all user-provided information about how client should operate and handle events. |  
-
-#### EXAMPLE
-
-```objc
-CENConfiguration *configuration = [CENConfiguration configurationWithPublishKey:@"demo-36" subscribeKey:@"demo-36"];
-self.client = [CENChatEngine clientWithConfiguration:configuration];
-```
-
-### Subclass  
-
-* [Emitter](reference-emitter)  
-
-### Properties
-
-<a id="chat"/>
-
-[`@property CENChatBuilderInterface * (^Chat)(void)`](#chat)  
-Property provide access to builder which allow create or fetch [chat](reference-chat). `create()` API will instantiate new [Chat](reference-chat) instance, or returns an existing instance if chat has already been created.  
-
-#### PARAMETERS
-
-Next parameters can be passed to builder:  
-
-| Name          | Type         | Attributes | Default                            | Description |
-|:-------------:|:------------:|:----------:|:----------------------------------:| ----------- |
-| `name`        | NSString     | optional   | `Random unixtimestamp-based name.` | Chat name.  |  
-| `private`     | BOOL         | optional   | `NO` | Whether chat require owner's authorization to get access to it or not.<br/>Public chat(s) can be accessed by any user, but `private` require it's owner to grant access rights to read and write. |  
-| `autoConnect` | BOOL         | optional   | `YES` |Whether chat should start receive updates on creation or not.<br/>If set to `YES`, [ChatEngine](reference-chatengine) will subscribe for real-time updates after chat instance will be created |  
-| `meta`        | NSDictionary | optional   | | Reference on meta data which should be appended to created [chat](reference-chat).<br/>This option require to set `enableMeta` to `YES` in [CENConfiguration](reference-configuration) which used for [ChatEngine](reference-chatengine) configuration.  |  
-| `group`       | NSString     | optional   | `custom` |Chat(s) aggregation group name. Available values descrived by [this](reference-structure-chat-groups) structure.  |  
-
-All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).   
-
-#### EXAMPLE
-
-```objc
-CENConfiguration *configuration = [CENConfiguration configurationWithPublishKey:@"demo-36" subscribeKey:@"demo-36"];
-self.client = [CENChatEngine clientWithConfiguration:configuration];
-self.client.once(@"$.ready", ^(CENMe *me) {
-    CENChat *chat = self.client.Chat().name(@"lobby").create();
-});
-// .....
-// Find public chat instance with 'lobby' name.
-CENChat *chat = self.client.Chat().name(@"lobby").get();
-```
+[CENChatEngine](reference-chatengine) client which is responsible for organization of 
+[users](reference-user) interaction through [chats](reference-chat) and provide responses back to 
+completion block / closure / delegate.
 
 
-<br/><br/><a id="chats"/>
+## Subclass  
 
-[`@property NSDictionary<NSString *, CENChat *> *chats`](#chats)  
-A map of all known [Chats](reference-chat) in this instance of ChatEngine.
+* [CENEventEmitter](reference-emitter)  
+
+
+## Properties
+
+<a id="chats"/>
+
+[`@property NSDictionary<NSString *, CENChat *> *chats`](#chats)
+A map of all known [chats](reference-chat) in this instance of ChatEngine.
+
+
+<br/><br/><a id="current-configuration"/>
+
+[`@property CENConfiguration *currentConfiguration`](#current-configuration)  
+Current [CENChatEngine](reference-chatengine) client configuration.
 
 
 <br/><br/><a id="chat-global"/>
 
 [`@property CENChat *global`](#chat-global)  
-A global [Chat](reference-chat) that all [Users](reference-user) join when they connect to ChatEngine. Useful for announcement, alerts, and global events.
+A global [chat](reference-chat) to which join all [users](reference-user) when 
+[CENChatEngine](reference-chatengine) client connects.
 
 
-<br/><br/><a id="user"/>
+<br/><br/><a id="logger"/>
 
-[`@property CENUserBuilderInterface * (^User)(NSString *uuid)`](#user)  
-Property provide access to builder which allow create or fetch [user](reference-user). `create()` API will instantiate new [User](reference-user) instance, or returns an existing instance if user has already been created.  
-
-#### PARAMETERS
-
-Next parameters can be passed to builder:  
-
-| Name    | Type         | Attributes | Description |
-|:-------:|:------------:|:----------:| ----------- |  
-| `uuid`  | NSString     |            | Unique user identifier. |  
-| `state` | NSDictionary | optional   | Dictionary which may contain additional information about \c user and publicly available from ChatEngine network  |  
-
-All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).
-
-
-#### EXAMPLE
-
-```objc
-CENConfiguration *configuration = [CENConfiguration configurationWithPublishKey:@"demo-36" subscribeKey:@"demo-36"];
-self.client = [CENChatEngine clientWithConfiguration:configuration];
-self.client.once(@"$.ready", ^(CENMe *me) {
-    CENUser *user = self.client.User(@"PubNub").create();
-});
-// .....
-// Find user instance with 'PubNub' name.
-CENUser *user = self.client.User(@"PubNub").get();
-```
-
-
-<br/><br/><a id="users"/>
-
-[`@property NSDictionary<NSString *, CENUser *> *users`](#users)  
-A map of all known [Users](reference-user) in this instance of ChatEngine.
+[`@property PNLLogger *logger`](#logger)  
+[CENChatEngine](reference-chatengine) logger which can be used to insert additional logs to console
+(if enabled) and file (if enabled).
 
 
 <br/><br/><a id="me"/>
 
 [`@property CENMe *me`](#me)  
-This instance of ChatEngine represented as a special [User](reference-user) known as [Me](reference-me).
+This instance of [CENChatEngine](reference-chatengine) represented as a special 
+[user](reference-user) known as [local user](reference-me).  
 
 
 <br/><br/><a id="pubnub"/>
 
 [`@property PubNub *pubnub`](#pubnub)  
-An instance of PubNub, the networking infrastructure that powers the realtime communication between [Users](reference-user) in Chats.
+[PubNub](https://pubnub.com) client instance, the networking infrastructure that powers the realtime
+communication between [users](reference-user) in [chats](reference-chat).
 
 
 <br/><br/><a id="isready"/>
 
 [`@property (getter = isReady) BOOL ready`](#isready)  
-Indicates if ChatEngine has fired the `$.ready` event.
+Whether [CENChatEngine](reference-chatengine) client is ready to use or not.  
+[$.ready](#event-ready) event will be emitted when [CENChatEngine](reference-chatengine) client is 
+ready.
 
 
-### Methods
+<br/><br/><a id="sdkversion"/>
 
-<a id="connect"/>
+[`@property NSString *sdkVersion`](#sdkversion)  
+[CENChatEngine](reference-chatengine) SDK version.
 
-[`@property CENUserConnectBuilderInterface * (^connect)(NSString *uuid)`](#connect)  
-Connect to realtime service and create instance of [Me](reference-me).  
 
-#### PARAMETERS
+<br/><br/><a id="users"/>
 
-Next parameters can be passed to builder:  
+[`@property NSDictionary<NSString *, CENUser *> *users`](#users)  
+A map of all known [users](reference-user) in this [CENChatEngine](reference-chatengine) client.
 
-| Name    | Type         | Attributes | Description |
-|:-------:|:------------:|:----------:| ----------- |  
-| `uuid`   | NSString | | A unique string for [Me](reference-me). It can be a device id, username, user id, email, etc. Must be alphanumeric. |  
-| `state`   | NSDictionary | optional | An object containing information about this client ([Me](reference-me)). This JSON object is sent to all other clients on the network, so no passwords! |  
-| `authKey`   | NSString | optional | A authentication secret. Will be sent to authentication backend for validation. This is usually an access token. See [Authentication](concepts-authentication) for more. |  
 
-All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).
+## Methods
 
-#### FIRES:
+<a id="constructor"/>
 
-* [$.connected](#event-network-up-connected)
+[`+ (instancetype)clientWithConfiguration:(CENConfiguration *)configuration`](#constructor)  
+Create and configure new [CENChatEngine](reference-chatengine) client instance.
 
-#### EXAMPLE
+### Parameters:
+
+| Name            | Type                                          | Attributes | Description |
+|:---------------:|:---------------------------------------------:|:----------:| ----------- |  
+| `configuration` | [CENConfiguration](reference-configuration) * |  Required  | User-provided information about how client should operate and handle events. |
+
+### Returns:
+
+Configured and ready to use [CENChatEngine](reference-chatengine) client.  
+
+### Example
 
 ```objc
-CENConfiguration *configuration = [CENConfiguration configurationWithPublishKey:@"demo-36" subscribeKey:@"demo-36"];
+CENConfiguration *configuration = [CENConfiguration configurationWithPublishKey:@"demo-36"
+                                                                   subscribeKey:@"demo-36"];
 self.client = [CENChatEngine clientWithConfiguration:configuration];
+```
+
+<br/><br/><a id="chat-create"/>
+
+[`Chat().name(NSString *).private(BOOL).autoConnect(BOOL).meta(NSDictionary *).create()`](#chat-create)  
+Create and configure [chat](reference-chat) using specified parameters.   
+
+### Parameters:
+
+| Name          | Type           | Attributes | Default         | Description |
+|:-------------:|:--------------:|:----------:|:---------------:| ----------- |
+| `name`        | NSString *     |  | `[NSDate date]` | Unique alphanumeric chat identifier with maximum 50 characters. Usually something like `The Watercooler`, `Support`, or `Off Topic`. See [PubNub Channels](https://support.pubnub.com/support/solutions/articles/14000045182-what-is-a-channel-).<br/>PubNub `channel` names are limited to `92` characters. If a user exceeds this limit while creating chat, an `error` will be thrown. The limit includes the prefixes and suffixes added by the chat engine as listed [here](advanced-concepts-pubnub-channel-topology). |  
+| `private`     | BOOL           |  | `NO`            | Whether [chat](reference-chat) access should be restricted only to invited [users](reference-user) or not. |  
+| `autoConnect` | BOOL           |  | `YES`           | Whether [local user](reference-me) should be connected to this chat after creation or not. If set to `NO`, call [CENChat.connect](reference-chat#connect) method to connect to this [chat](reference-chat). |  
+| `meta`        | NSDictionary * |  | `@{}`           | Information which should be persisted on server. To use this parameter [CENConfiguration.enableMeta](reference-configuration#enablemeta) should be set to `YES` during [CENChatEngine](reference-chatengine) client configuration. |
+
+**Note:** Builder parameters can be specified in different variations depending from needs.
+
+### Returns:
+
+Configured and ready to use [CENChat](reference-chat) instance.
+
+### Fires:
+
+* [$.created.chat](reference-chat#event-created-chat)
+* [$.error.auth](reference-chat#event-error-auth)
+
+### Example
+
+```objc
+CENChat *chat = self.client.Chat().name(@"lobby").create();
+```
+
+<br/><br/><a id="chat-get"/>
+
+[`Chat().name(NSString *).private(BOOL).get()`](#chat-get)  
+Search for [chat](reference-chat) using specified parameters. 
+
+### Parameters:
+
+| Name          | Type           | Attributes | Default | Description |
+|:-------------:|:--------------:|:----------:|:-------:| ----------- |
+| `name`        | NSString *     | Required   |         | Unique alphanumeric chat identifier with maximum 50 characters. Usually something like `The Watercooler`, `Support`, or `Off Topic`. See [PubNub Channels](https://support.pubnub.com/support/solutions/articles/14000045182-what-is-a-channel-).<br/>PubNub `channel` names are limited to `92` characters. If a user exceeds this limit while creating chat, an `error` will be thrown. The limit includes the prefixes and suffixes added by the chat engine as listed [here](advanced-concepts-pubnub-channel-topology). |  
+| `private`     | BOOL           |            | `NO`    | Whether [chat](reference-chat) access should be restricted only to invited [users](reference-user) or not. |
+
+**Note:** Builder parameters can be specified in different variations depending from needs.
+
+### Returns:
+
+Previously created [chat](reference-chat) instance or `nil` in case if it doesn't exists.
+
+### Example
+
+```objc
+CENChat *chat = self.client.Chat().name(@"lobby").get();
+```
+
+<br/><br/><a id="connect"/>
+
+[`connect(NSString *uuid).state(NSDictionary *).authKey(NSString *).perform()`](#connect)  
+Connect [local user](reference-me) to real-time service using specified parameters.  
+
+### Parameters:
+
+| Name      | Type           | Attributes | Default         | Description |
+|:---------:|:--------------:|:----------:|:---------------:| ----------- |  
+| `uuid`    | NSString *     |  Required  |                 | Unique alphanumeric identifier for [local user](reference-me). It can be a device id, username, user id, email, etc. |  
+| `state`   | NSDictionary * |            | `@{}`           | Object with [local user](reference-me) state which will be publicly available from [CENChatEngine.global](reference-chatengine#global) chat.<br/>This object is sent to all other clients on the network, so no passwords! |  
+| `authKey` | NSString *     |            | `[NSUUID UUID]` | User authentication secret key. Will be sent to authentication backend for validation. This is usually an access token. See \b {Authentication authentication} for more. See [Security](concepts-security) for more. |  
+
+**Note:** Builder parameters can be specified in different variations depending from needs.
+
+### Returns:
+
+[Receiver](reference-chatengine) which can be used to chain other methods call.   
+
+### Fires:
+
+* [$.connected](reference-chat#event-connected)
+* [$.created.chat](reference-chat#event-created-chat)
+* [$.created.me](reference-me#event-created-me)
+* [$.created.session](reference-session#event-created-session)
+* [$.error.auth](reference-chat#event-error-auth)
+* [$.error.sync](reference-session#event-error-sync)
+* [$.network.down.decryption](#event-network-down-decryption)
+* [$.network.down.denied](#event-network-down-denied)
+* [$.network.down.issue](#event-network-down-issue)
+* [$.network.down.offline](#event-network-down-offline)
+* [$.network.down.tlsuntrusted](#event-network-down-tlsuntrusted)
+* [$.network.up.connected](#event-network-up-connected)
+* [$.network.up.reconnected](#event-network-up-reconnected)
+* [$.ready](#event-ready)
+
+### Example
+
+```objc
 self.client.connect(@"PubNub").authKey(@"secret").perform();
 ```
 
 
 <br/><br/><a id="disconnect"/>
 
-[`@property CENChatEngine * (^disconnect)(void)`](#disconnect)  
-Disconnect from all [Chats](reference-chat) and mark them as asleep.  
+[`disconnect()`](#disconnect)  
+Disconnect from all [chats](reference-chat) and mark them as asleep.  
 
-#### FIRES:
+### Returns:
 
-* [$.disconnected](#event-network-down-disconnected)
+[Receiver](reference-chatengine) which can be used to chain other methods call.   
 
-#### EXAMPLE
+### Fires:
+
+* [$.disconnected](reference-chat#event-disconnected)
+* [$.network.down.disconnected](#event-network-down-disconnected)
+
+### Example
 
 ```objc
 // Create a new chat.
@@ -183,222 +227,294 @@ chat.on(@"$.disconnected", ^{
 
 <br/><br/><a id="off"/>
 
-[`@property CENChatEngine * (^off)(NSString *event, id handler)`](#off)  
-Inherited From: [Emitter.off](reference-emitter#off)  
-Stop a handler block from listening to an event.  
+[`off(NSString *event, CENEventHandlerBlock handler)`](#off)  
+Inherited From: [CENEventEmitter.off](reference-emitter#off)  
+Unsubscribe from particular or multiple (wildcard) `events` by removing `handler` from listeners 
+list.  
 
-#### PARAMETERS
+### Parameters:
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `event`   | NSString | The event name. |
-| `handler` | id       | Reference on same handler block which has been used with `on()`. |  
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `event`   | NSString *           |  Required  | Name of event for which handler should be removed. |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which has been used during event handler registration. | 
 
-#### EXAMPLE
+### Returns:
 
+[Receiver](reference-chatengine) which can be used to chain other methods call.  
+
+### Example
+
+Stop specific event handling
 ```objc
-self.eventHandlingBlock = ^(id emitter, NSDictionary *payload) {
-    NSLog(@"Something happened!");
+self.createHandlingBlock = ^(CENEmittedEvent *event) {
+    // Handle chat instance creation.
 };
 
-self.client.on(@"$.created.chat", self.eventHandlingBlock);
-// .....
-self.client.off(@"$.created.chat", self.eventHandlingBlock);
+self.client.off(@"$.created.chat", self.createHandlingBlock);
 ```
+
+Stop multiple event handling
+```objc
+self.createHandlingBlock = ^(id emitter, NSDictionary *payload) {
+    // Handle object creation events: $.created.chat, $.created.user,
+    // $.created.me, $.created.search and other.
+};
+
+self.client.off(@"$.created.*", self.createHandlingBlock);
+```
+
 
 <br/><br/><a id="offany"/>
 
-[`@property CENChatEngine * (^offAny)(id handler)`](#offany)  
-Inherited from: [Emitter.offAny](reference-emitter#offany)  
-Stop a handler block from listen to any events.   
+[`offAny(CENEventHandlerBlock handler)`](#offany)  
+Inherited from: [CENEventEmitter.offAny](reference-emitter#offany)  
+Unsubscribe from any events emitted by receiver by removing `handler` from listeners list.   
 
-#### PARAMETERS
+### Parameters:
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `handler` | id       | Reference on same handler block which has been used with `onAny()`. |  
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which has been used during event handler registration. | 
 
-#### EXAMPLE
+### Returns:
+
+[Receiver](reference-chatengine) which can be used to chain other methods call.  
+
+### Example
 
 ```objc
-self.eventHandlingBlock = ^(NSString *event, id emitterOrData, id data) {
-    NSLog(@"Something happened!");
+self.anyHandlingBlock = ^(CENEmittedEvent *event) {
+    // Handle any client event.
 };
-
-self.client.onAny(self.eventHandlingBlock);
-// .....
-self.client.offAny(self.eventHandlingBlock);
+self.client.offAny(self.anyHandlingBlock);
 ```
 
 
 <br/><br/><a id="on"/>
 
-[`@property CENChatEngine * (^on)(NSString *event, id handler)`](#on)  
-Inherited From: [Emitter.on](reference-emitter#on)  
-Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
+[`on(NSString *event, CENEventHandlerBlock handler)`](#on)  
+Inherited From: [CENEventEmitter.on](reference-emitter#on)  
+Subscribe on particular or multiple (wildcard) `events` which will be emitted by receiver and handle
+it with provided event handler.  
 
-#### PARAMETERS
+### Parameters:
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `event`   | NSString | The event name. |
-| `handler` | id       | The handler block to run when the event is emitted. If `event` contain wildcard block in addition to emitter and event payload pass event name. |  
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `event`   | NSString *           |  Required  | Name of event which should be handled by `handler`. |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which will handle specified `event`. Block / closure pass only one argument - locally emitted event [representation object](reference-emitted-event). | 
 
-#### EXAMPLE
+### Returns:
 
+[Receiver](reference-chatengine) which can be used to chain other methods call.  
+
+### Example
+
+Handle specific event.
 ```objc
-// Get notified of 'event' emitted by passed emitter.
-self.client.on(@"$.created.chat", ^(id emitter, NSDictionary *payload) {
-    NSLog(@"'event' was fired", event);
+self.client.on(@"$.created.chat", ^(CENEmittedEvent *event) {
+    // Handle chat instance creation.
 });
+```
 
-/** 
- * Get notified of created.chat and created.user emitted by passed emitter. 
- * Handler block include additional argument to which handled event 
- * name will be passed. 
- */
-self.client.on(@"$.created.*", ^(NSString *event, id emitter, NSDictionary *payload) {
-    NSLog(@"'%@' was fired", event);
+Handle multiple events using wildcard.
+```objc
+self.client.on(@"$.created.*", ^(CENEmittedEvent *event) {
+    // Handle object creation events: $.created.chat, $.created.user,
+    // $.created.me, $.created.search and other.
 });
 ```
 
 
 <br/><br/><a id="onany"/>
 
-[`@property CENChatEngine * (^onAny)(NSString *event, id emitterOrData, id data)`](#onany)  
-Inherited From: [Emitter.onAny](reference-emitter#onany)  
-Listen for any event on this object and fire a handler block when it's emitted.  
-If event has been generated by ChatEngine client itself, then `emitterOrData` can be reference on data generated by event (if any). If ChatEngine forward events from other objects, `emitterOrData` reference on object from which event has been forwarded.
+[`onAny(CENEventHandlerBlock handler)`](#onany)  
+Inherited From: [CENEventEmitter.onAny](reference-emitter#onany)  
+Subscribe on any events which will be emitted by receiver and handle them with provided event 
+handler.  
 
+### Parameters:
 
-#### PARAMETERS
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which will handle any events. Block / closure pass only one argument - locally emitted event [representation object](reference-emitted-event). | 
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `handler` | id       | The handler block to run when any event is emitted. Block pass three arguments: name of event, event emitter/data and event payload. |  
+### Returns:
 
-#### EXAMPLE
+[Receiver](reference-chatengine) which can be used to chain other methods call.  
+
+### Example
 
 ```objc
-self.client.onAny(^(NSString *event, id emitterOrData, id data) {
-    NSLog(@"All events trigger this.");
+self.client.onAny(^(CENEmittedEvent *event) {
+    // Handle any client event.
 });
 ```
 
 
 <br/><br/><a id="once"/>
 
-[`@property CENChatEngine * (^once)(NSString *event, id handler)`](#once)  
-Inherited From: [Emitter.once](reference-emitter#once)  
-Listen for an event and only fire the handler block a single time.  
+[`once(NSString *event, CENEventHandlerBlock handler)`](#once)  
+Inherited From: [CENEventEmitter.once](reference-emitter#once)  
+Subscribe on particular or multiple (wildcard) `events` which will be emitted by receiver and 
+handle it once with provided event handler.  
 
-#### PARAMETERS
+### Parameters:
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `event`   | NSString | The event name. |
-| `handler` | id       | The handler block to run once. If `event` contain wildcard block in addition to emitter and event payload pass event name. |  
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `event`   | NSString *           |  Required  | Name of event which should be handled by `handler`. |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which will handle specified `event`. Block / closure pass only one argument - locally emitted event [representation object](reference-emitted-event). | 
 
-#### EXAMPLE
+### Returns:
 
+[Receiver](reference-chatengine) which can be used to chain other methods call.  
+
+### Example
+
+Handle specific event once.
 ```objc
-self.client.once(@"$.ready", ^(id emitter, NSDictionary *payload) {
-    NSLog(@"This is only fired once!");
+self.client.once(@"$.created.chat", ^(CENEmittedEvent *event) {
+    // Handle chat instance creation once.
+});
+```
+
+Handle one of multiple events once using wildcard.
+```objc
+self.client.once(@"$.created.*", ^(CENEmittedEvent *event) {
+    // Handle any object creation event once: $.created.chat, $.created.user,
+    // $.created.me, $.created.search and other.
 });
 ```
 
 
-<br/><br/><a id="proto"/>
+<br/><br/><a id="proto-exists"/>
 
-[`@property CENPluginsBuilderInterface * (^proto)(NSString *object, id plugin)`](#proto)  
-Inherited From: [Emitter.once](reference-emitter#once)  
-Listen for an event and only fire the handler block a single time.  
+[`proto(NSString *object, id plugin).exists()`](#proto-exists)  
+Check whether proto plugin exists using specified parameters.  
+ 
+### Parameters
 
-#### PARAMETERS
+| Name            | Type               | Attributes | Description |
+|:---------------:|:------------------:|:----------:| ----------- |
+| `object`        | NSString *         |  Required  | Object's type for which proto plugins should be accessed: `Chat`, `User`, `Me` or `Search`. |
+| `plugin`        | Class / NSString * |  Required  | [CEPPlugin](referemce-plugin) subclass class or plugin's unique identifier retrieved. |
 
-| Name            | Type         | Attributes | Description |
-|:---------------:|:------------:|:----------:| ----------- |  
-| `object`        | NSString     |            | Name of object to which `plugin` should be attached: `User`, `Me`, `Chat` or `Search`. |
-| `plugin`        | id           |            | Reference on class which should be registered as `proto` plugin or plugin's identifier for removal or check . |   
-| `identifier`    | NSString     |  optional  | Custom identifier under which `proto` plugin should be registered. |   
-| `configuration` | NSDictionary |  optional  | Dictionary with set of data which required by plugin developer for it's proper operation. |   
+### Returns:
 
-All `optional` parameters can be omitted from API call (API use builder pattern to provide flexibility).
+Whether proto plugin exists or not.
 
-#### EXAMPLE
+### Example
 
 ```objc
-// Register Chat's proto plugin using plugin-defined identifier
-self.client.proto(@"Chat", [CENMarkdownPlugin class]).store();
-
-// Register Chat's proto plugin using custom identifier and configuration.
-self.client.proto(@"Chat", [CENTypingIndicatorPlugin class])
-    .identifier(@"my-typing-indicator")
-    .configuration(@{ CENTypingIndicatorConfiguration.timeout: @(3.f) }).store();
-
-// Check whether Chat has markdown proto plugin.
 if (self.client.proto(@"Chat", [CENMarkdownPlugin class]).exists()) {
     // Markdown proto plugin already registered.
 }
+```
 
-// Check whether Chat has typing indicator proto plugin.
-if (self.client.proto(@"Chat", @"my-typing-indicator").exists()) {
-    // Markdown proto plugin already registered.
-}
 
-// Remove Chat's typing indicator proto plugin.
-self.client.proto(@"Chat", @"my-typing-indicator").remove();
+<br/><br/><a id="proto-remove"/>
+
+[`proto(NSString *object, id plugin).exists()`](#proto-remove)   
+Remove plugin using specified parameters.  
+ 
+### Parameters
+
+| Name            | Type               | Attributes | Description |
+|:---------------:|:------------------:|:----------:| ----------- |
+| `object`        | NSString *         |  Required  | Object's type for which proto plugins should be accessed: `Chat`, `User`, `Me` or `Search`. |
+| `plugin`        | Class / NSString * |  Required  | [CEPPlugin](referemce-plugin) subclass class or plugin's unique identifier retrieved. |
+
+### Example
+
+```objc
+self.client.proto(@"Chat", [CENMarkdownPlugin class]).remove();
+```
+
+
+<br/><br/><a id="proto-store"/>
+
+[`proto(NSString *object, id plugin).identifier(NSString *).configuration(NSDictionary *).store()`](#proto-store)   
+Create proto plugin using specified parameters.  
+ 
+### Parameters
+
+| Name            | Type               | Attributes | Default               | Description |
+|:---------------:|:------------------:|:----------:|:---------------------:| ----------- |
+| `object`        | NSString *         |  Required  |                       | Object's type for which proto plugins should be accessed: `Chat`, `User`, `Me` or `Search`. |
+| `plugin`        | Class / NSString * |  Required  |                       | [CEPPlugin](referemce-plugin) subclass class or plugin's unique identifier retrieved. | 
+| `identifier`    | NSString *         |            | `Plugin's identifier` | Plugin identifier under which initialized plugin will be stored and can be retrieved. | 
+| `configuration` | NSDictionary *     |            | `@{}`                 | Dictionary with configuration for plugin. | 
+
+**Note:** Builder parameters can be specified in different variations depending from needs.
+
+### Example
+
+```objc
+self.client.proto(@"Chat", [AwesomeChatPlugin class])
+    .identifier(@"com.awesome.plugin")
+    .configuration(@{ @"api-key": @"secret" })
+    .store();
 ```
 
 
 <br/><br/><a id="reauthorize"/>
 
-[`@property CENChatEngine * (^reauthorize)(NSString *authKey)`](#reauthorize)  
-Disconnects, changes authentication token, performs handshake with server and reconnects with new auth key. Used for extending logged in session for active users.
+[`reauthorize(NSString *authKey)`](#reauthorize)  
+Re-authorize [local user](reference-user) with new `authorization` key.  
+Disconnects, changes authentication token, performs handshake with server and reconnects with new 
+auth key. Used for extending logged in session for active users.
 
-#### PARAMETERS
+### Parameters:
 
-| Name      | Type     | Attributes | Description |
-|:---------:|:--------:|:----------:| ----------- |  
-| `authKey` | NSString |            | Reference on key which should be used for `local` user from now on. |
+| Name      | Type       | Attributes | Description |
+|:---------:|:----------:|:----------:| ----------- |  
+| `authKey` | NSString * |  Required  | Reference on key which should be used for `local` user from now on. |
 
-#### EXAMPLE
+### Fires: 
+
+* [$.connected](reference-chat#event-connected)
+* [$.error.auth](reference-chat#event-error-auth)
+* [$.network.down.denied](#event-network-down-denied)
+* [$.network.down.issue](#event-network-down-issue)
+* [$.network.down.offline](#event-network-down-offline)
+* [$.network.up.connected](#event-network-up-connected)
+
+### Example
 
 ```objc
-CENConfiguration *configuration = [CENConfiguration configurationWithPublishKey:@"demo-36" subscribeKey:@"demo-36"];
-self.client = [CENChatEngine clientWithConfiguration:configuration];
-self.client.connect(@"PubNub").authKey(@"secret").perform();
+// After some time, maybe after some access token expiration.
+self.client.reauthorize(@"super-secret");
 
-self.client.once(@"$.connected", ^(CENChat *chat) {
-    // First connection established. 
-});
-
-// Some time passes, session token expires.
-self.client.reauthorize(authKey);
-
-self.client.once(@"$.connected", ^(CENChat *chat) {
-    // Second connection established. 
+self.client.once(@"$.connected", ^(CENEmittedEvent *event) {
+    // Handle connection again after authorization with different key.
 });
 ```
 
 
 <br/><br/><a id="reconnect"/>
 
-[`@property CENChatEngine * (^reconnect)(void)`](#reconnect)  
-Performs authentication with server and restores connection to all sleeping chats.
+[`reconnect()`](#reconnect)  
+Performs authentication with server and restores connection to all sleeping chats.  
 
-#### FIRES:
+### Fires:
 
-* [$.connected](#event-network-up-connected)
+* [$.connected](reference-chat#event-connected)
+* [$.error.auth](reference-chat#event-error-auth)
+* [$.network.down.denied](#event-network-down-denied)
+* [$.network.down.issue](#event-network-down-issue)
+* [$.network.down.offline](#event-network-down-offline)
+* [$.network.up.connected](#event-network-up-connected)
 
-#### EXAMPLE
+### Example
 
 ```objc
-// Create a new chat.
+// Create a new chat
 CENChat *chat = self.client.Chat().create();
 
-// Disconnect from ChatEngine.
-self.client.connect(@"PubNub").authKey(@"secret").perform();
+// Disconnect from ChatEngine
+self.client.disconnect();
 
 // Reconnect sometime later.
 self.client.reconnect();
@@ -406,76 +522,110 @@ self.client.reconnect();
 
 <br/><br/><a id="removeall"/>
 
-[`@property CENChatEngine * (^removeAll)(NSString *event)`](#removeall)  
-Inherited from: [Emitter.removeAll](reference-emitter#removeall)  
-Stop all handler blocks from listening to an event.  
+[`removeAll(NSString *event)`](#removeall)  
+Inherited from: [CENEventEmitter.removeAll](reference-emitter#removeall)  
+Unsubscribe all `event` or multiple (wildcard) `events` handlers.  
 
-#### PARAMETERS
+### Parameters:
 
-| Name    | Type     | Description     |
-|:-------:|:--------:| --------------- |
-| `event` | NSString | The event name. |
+| Name    | Type       | Attributes | Description     |
+|:-------:|:----------:|:----------:| --------------- |
+| `event` | NSString * |  Required  | Name of event for which has been used to register handler blocks. | 
 
-#### EXAMPLE
+### Returns:
+
+[Receiver](reference-chatengine) which can be used to chain other methods call.  
+
+### Example
 
 ```objc
 self.client.removeAll(@"$.state");
 ```
 
 
-### Events
+<br/><br/><a id="user-create"/>
 
-<a id="event-created-chat"/>
+[`User(NSString *uuid).state(NSDictionary *).create()`](#user-create)  
+Create new [user](reference-user) using specified parameters.  
 
-[`$.created.chat`](#event-created-chat)  
-Fired when a [Chat](#reference-chat) has been created within ChatEngine.
+### Parameters:
 
-#### EXAMPLE
+| Name    | Type           | Attributes | Default | Description |
+|:-------:|:--------------:|:----------:|:-------:| ----------- |  
+| `uuid`  | NSString *     |  Required  |         | Unique alphanumeric identifier for this [user](reference-user). It can be a device id, username, user id, email, etc. |  
+| `state` | NSDictionary * |            | `@{}`   | `NSDictionary` with `user`'s information synchronized between all clients of [CENChatEngine.global](reference-chatengine#global) chat. |  
 
+**Note:** Builder parameters can be specified in different variations depending from needs.
+
+### Returns:
+
+Configured and ready to use [CENUser](reference-user) instance.
+
+### Example
+
+Create user w/o state
 ```objc
-self.client.on(@"$.created.chat", ^(CENChat *chat) {
-    NSLog(@"Chat was created: %@", chat);
-});
+CENUser *user = self.client.User(@"ChatEngineUser").create();
+```
+
+Create user w/ state
+```objc
+CENUser *user = self.client.User(@"ChatEngineUser").state(@{ @"name": @"PubNub" }).create();
 ```
 
 
-<br/><br/><a id="event-created-me"/>
+<br/><br/><a id="user-get"/>
 
-[`$.created.me`](#event-created-me)  
-Fired when a [Me](#reference-me) has been created within ChatEngine.
+[`User(NSString *uuid).get()`](#user-get)  
+Search for user instance basing on passed parameters. 
 
-#### EXAMPLE
+### Parameters:
+
+| Name    | Type           | Attributes | Default | Description |
+|:-------:|:--------------:|:----------:|:-------:| ----------- |  
+| `uuid`  | NSString *     |  Required  |         | Unique alphanumeric identifier for this [user](reference-user). It can be a device id, username, user id, email, etc. |  
+| `state` | NSDictionary * |            | `nil`   | Dictionary which may contain additional information about `user` and publicly available from ChatEngine network. |  
+
+### Returns:
+
+Previously created [CENUser](reference-user) instance or `nil` in case if it doesn't exists.
+
+### Example
 
 ```objc
-self.client.on(@"$.created.me", ^(CENMe *me) {
-    NSLog(@"Me was created: %@", me);
-});
+CENUser *user = self.client.User(@"ChatEngineUser").get();
 ```
 
 
-<br/><br/><a id="event-created-user"/>
+## Events
 
-[`$.created.user`](#event-created-user)  
-Fired when a [User](#reference-user) has been created within ChatEngine.
+[CENChatEngine](reference-chatengine) in addition to own [events](#events) is able to handle events
+sent by other components ([CENChat](reference-chat#events), [CENUser](reference-user#events),
+[CENMe](reference-me#events), [CENSession](reference-chat#events), 
+[CENEvent](reference-event#events) and [CENSearch](reference-search#events)) where locally emitted 
+event [representation object](reference-emitted-event) `emitter` property will be set to 
+corresponding object.
 
-#### EXAMPLE
-
-```objc
-self.client.on(@"$.created.user", ^(CENUser *user) {
-    NSLog(@"User was created: %@", user);
-});
-```
-
-
-<br/><br/><a id="event-network-down-badrequest"/>
+<br/><a id="event-network-down-badrequest"/>
 
 [`$.network.down.badrequest`](#event-network-down-badrequest)  
-ChatEngine was unable to connect to real-time network because of incomplete configuration of used PubNub client API.
+Notify locally what [CENChatEngine](reference-chatengine) was unable to connect to real-time network 
+because of incomplete configuration of used [PubNub](https://pubnub.com) client API.  
 
-#### EXAMPLE
+### Properties:
+
+| Name      | Type       |  Value         | Description |
+|:---------:|:----------:|:--------------:| ----------- |
+| `event`   | NSString * | `$.network.down.badrequest` | Name of handled event. |
+| `emitter` | id         | [CENChatEngine](reference-chatengine) * | Object, which emitted local event. In this case it will be `self.client` since handler added to listen [CENChatEngine](reference-chatengine) emitted events. |
+| `data`    | id         | [PNErrorStatus](https://www.pubnub.com/docs/ios-objective-c/status-events) * | Error object which contain information about what exactly went wrong during last API usage. |
+
+### Example
 
 ```objc
-self.client.on(@"$.network.down.badrequest", ^(PNErrorStatus *status) {
+self.client.on(@"$.network.down.badrequest", ^(CENEmittedEvent *event) {
+    PNErrorStatus *status = event.data;
+    
     NSLog(@"Error information: %@", status.errorData.information);
 });
 ```
@@ -484,13 +634,23 @@ self.client.on(@"$.network.down.badrequest", ^(PNErrorStatus *status) {
 <br/><br/><a id="event-network-down-decryption"/>
 
 [`$.network.down.decryption`](#event-network-down-decryption)  
-If using decryption strategies and the decryption fails.
+Notify locally what used decryption passphrase (`cipherKey`) can't be used to decrypt received data.  
 
-#### EXAMPLE
+### Properties:
+
+| Name      | Type       |  Value         | Description |
+|:---------:|:----------:|:--------------:| ----------- |
+| `event`   | NSString * | `$.network.down.decryption` | Name of handled event. |
+| `emitter` | id         | [CENChatEngine](reference-chatengine) * | Object, which emitted local event. In this case it will be `self.client` since handler added to listen [CENChatEngine](reference-chatengine) emitted events. |
+| `data`    | id         | [PNErrorStatus](https://www.pubnub.com/docs/ios-objective-c/status-events) * | Error object which contain information about what exactly went wrong during last API usage. |
+
+### Example
 
 ```objc
-self.client.on(@"$.network.down.decryption", ^(PNErrorStatus *status) {
+self.client.on(@"$.network.down.decryption", ^(CENEmittedEvent *event) {
+    PNErrorStatus *status = event.data;
     PNMessageData *messageData = status.associatedObject;
+    
     NSLog(@"Unable to decrypt message sent from '%@': %@", messageData.publisher, messageData.message);
 });
 ```
@@ -499,12 +659,23 @@ self.client.on(@"$.network.down.decryption", ^(PNErrorStatus *status) {
 <br/><br/><a id="event-network-down-denied"/>
 
 [`$.network.down.denied`](#event-network-down-denied)  
-PAM permission failure.
+Notify locally what user's authorization key used with 
+[CENChatEngine.connect](reference-chatengine#connect) doesn't have required permissions.  
 
-#### EXAMPLE
+### Properties:
+
+| Name      | Type       |  Value         | Description |
+|:---------:|:----------:|:--------------:| ----------- |
+| `event`   | NSString * | `$.network.down.denied` | Name of handled event. |
+| `emitter` | id         | [CENChatEngine](reference-chatengine) * | Object, which emitted local event. In this case it will be `self.client` since handler added to listen [CENChatEngine](reference-chatengine) emitted events. |
+| `data`    | id         | [PNErrorStatus](https://www.pubnub.com/docs/ios-objective-c/status-events) * | Error object which contain information about what exactly went wrong during last API usage. |
+
+### Example
 
 ```objc
-self.client.on(@"$.network.down.denied", ^(PNErrorStatus *status) {
+self.client.on(@"$.network.down.denied", ^(CENEmittedEvent *event) {
+    PNErrorStatus *status = event.data;
+    
     if (status.errorData.channels) {
         NSLog(@"Missing access rights for channels: %@", status.errorData.channels);
     }
@@ -516,15 +687,49 @@ self.client.on(@"$.network.down.denied", ^(PNErrorStatus *status) {
 ```
 
 
+<br/><br/><a id="event-network-down-disconnected"/>
+
+[`$.network.down.disconnected`](#event-network-down-disconnected)  
+SDK unsubscribed from channels on user's request.  
+
+### Properties:
+
+| Name      | Type       |  Value         | Description |
+|:---------:|:----------:|:--------------:| ----------- |
+| `event`   | NSString * | `$.network.down.disconnected` | Name of handled event. |
+| `emitter` | id         | [CENChatEngine](reference-chatengine) * | Object, which emitted local event. In this case it will be `self.client` since handler added to listen [CENChatEngine](reference-chatengine) emitted events. |
+| `data`    | id         | [PNSubscribeStatus](https://www.pubnub.com/docs/ios-objective-c/api-reference-publish-and-subscribe#subscribe_returns) * | [PubNub](https://pubnnub.com) SDK object which contain information about list of active subscriptions and time of last response. |
+
+### Example
+
+```objc
+self.client.on(@"$.network.down.disconnected", ^(CENEmittedEvent *event) {
+    PNSubscribeStatus *status = event.data;
+                                                   
+    NSLog(@"Disconnected");
+});
+```
+
+
 <br/><br/><a id="event-network-down-issue"/>
 
 [`$.network.down.issue`](#event-network-down-issue)  
-A subscribe event experienced and exception when running.
+Notify locally what subscribe event experienced an exception when running.  
 
-#### EXAMPLE
+### Properties:
+
+| Name      | Type       |  Value         | Description |
+|:---------:|:----------:|:--------------:| ----------- |
+| `event`   | NSString * | `$.network.down.issue` | Name of handled event. |
+| `emitter` | id         | [CENChatEngine](reference-chatengine) * | Object, which emitted local event. In this case it will be `self.client` since handler added to listen [CENChatEngine](reference-chatengine) emitted events. |
+| `data`    | id         | [PNErrorStatus](https://www.pubnub.com/docs/ios-objective-c/status-events) * | Error object which contain information about what exactly went wrong during last API usage. |
+
+### Example
 
 ```objc
-self.client.on(@"$.network.down.issue", ^(PNErrorStatus *status) {
+self.client.on(@"$.network.down.issue", ^(CENEmittedEvent *event) {
+    PNErrorStatus *status = event.data;
+    
     NSLog(@"Error information: %@", status.errorData.information);
 });
 ```
@@ -533,12 +738,22 @@ self.client.on(@"$.network.down.issue", ^(PNErrorStatus *status) {
 <br/><br/><a id="event-network-down-offline"/>
 
 [`$.network.down.offline`](#event-network-down-offline)  
-SDK detected that network is down.
+Notify locally what SDK detected that network is down.  
 
-#### EXAMPLE
+### Properties:
+
+| Name      | Type       |  Value         | Description |
+|:---------:|:----------:|:--------------:| ----------- |
+| `event`   | NSString * | `$.network.down.offline` | Name of handled event. |
+| `emitter` | id         | [CENChatEngine](reference-chatengine) * | Object, which emitted local event. In this case it will be `self.client` since handler added to listen [CENChatEngine](reference-chatengine) emitted events. |
+| `data`    | id         | [PNSubscribeStatus](https://www.pubnub.com/docs/ios-objective-c/api-reference-publish-and-subscribe#subscribe_returns) * | [PubNub](https://pubnnub.com) SDK object which contain information about list of active subscriptions and time of last response. |
+
+### Example
 
 ```objc
-self.client.on(@"$.network.down.issue", ^(PNSubscribeStatus *status) {
+self.client.on(@"$.network.down.offline", ^(CENEmittedEvent *event) {
+    PNSubscribeStatus *status = event.data;
+    
     if (status.subscribedChannels.count) {
         NSLog(@"Unexpectedly disconnected from channels: %@", status.subscribedChannels);
     }
@@ -553,27 +768,23 @@ self.client.on(@"$.network.down.issue", ^(PNSubscribeStatus *status) {
 <br/><br/><a id="event-network-down-tlsuntrusted"/>
 
 [`$.network.down.tlsuntrusted`](#event-network-down-tlsuntrusted)  
-SDK detected issues with service certificates.
+Notify locally what SDK detected issues with service certificates.  
 
-#### EXAMPLE
+### Properties:
+
+| Name      | Type       |  Value         | Description |
+|:---------:|:----------:|:--------------:| ----------- |
+| `event`   | NSString * | `$.network.down.tlsuntrusted` | Name of handled event. |
+| `emitter` | id         | [CENChatEngine](reference-chatengine) * | Object, which emitted local event. In this case it will be `self.client` since handler added to listen [CENChatEngine](reference-chatengine) emitted events. |
+| `data`    | id         | [PNErrorStatus](https://www.pubnub.com/docs/ios-objective-c/status-events) * | Error object which contain information about what exactly went wrong during last API usage. |
+
+### Example
 
 ```objc
-self.client.on(@"$.network.down.tlsuntrusted", ^(PNErrorStatus *status) {
+self.client.on(@"$.network.down.tlsuntrusted", ^(CENEmittedEvent *event) {
+    PNErrorStatus *status = event.data;
+                                     
     NSLog(@"Error information: %@", status.errorData.information);
-});
-```
-
-
-<br/><br/><a id="event-network-down-disconnected"/>
-
-[`$.network.down.disconnected`](#event-network-down-disconnected)  
-SDK unsubscribed from channels on user's request.
-
-#### EXAMPLE
-
-```objc
-self.client.on(@"$.network.down.disconnected", ^(PNStatus *status) {
-    NSLog(@"Disconnected");
 });
 ```
 
@@ -581,12 +792,22 @@ self.client.on(@"$.network.down.disconnected", ^(PNStatus *status) {
 <br/><br/><a id="event-network-up-connected"/>
 
 [`$.network.up.connected`](#event-network-up-connected)  
-SDK subscribed with a new mix of channels.
+Notify locally what SDK subscribed with a new mix of channels.  
 
-#### EXAMPLE
+### Properties:
+
+| Name      | Type       |  Value         | Description |
+|:---------:|:----------:|:--------------:| ----------- |
+| `event`   | NSString * | `$.network.up.connected` | Name of handled event. |
+| `emitter` | id         | [CENChatEngine](reference-chatengine) * | Object, which emitted local event. In this case it will be `self.client` since handler added to listen [CENChatEngine](reference-chatengine) emitted events. |
+| `data`    | id         | [PNSubscribeStatus](https://www.pubnub.com/docs/ios-objective-c/api-reference-publish-and-subscribe#subscribe_returns) * | [PubNub](https://pubnnub.com) SDK object which contain information about list of active subscriptions and time of last response. |
+
+### Example
 
 ```objc
-self.client.on(@"$.network.up.connected", ^(PNSubscribeStatus *status) {
+self.client.on(@"$.network.up.connected", ^(CENEmittedEvent *event) {
+    PNSubscribeStatus *status = event.data;
+    
     if (status.subscribedChannels.count) {
         NSLog(@"Connected to channels: %@", status.subscribedChannels);
     }
@@ -601,12 +822,22 @@ self.client.on(@"$.network.up.connected", ^(PNSubscribeStatus *status) {
 <br/><br/><a id="event-network-up-reconnected"/>
 
 [`$.network.up.reconnected`](#event-network-up-reconnected)  
-SDK was able to reconnect to pubnub.
+Notify locally what SDK was able to reconnect to PubNub.  
 
-#### EXAMPLE
+### Properties:
+
+| Name      | Type       |  Value         | Description |
+|:---------:|:----------:|:--------------:| ----------- |
+| `event`   | NSString * | `$.network.up.reconnected` | Name of handled event. |
+| `emitter` | id         | [CENChatEngine](reference-chatengine) * | Object, which emitted local event. In this case it will be `self.client` since handler added to listen [CENChatEngine](reference-chatengine) emitted events. |
+| `data`    | id         | [PNSubscribeStatus](https://www.pubnub.com/docs/ios-objective-c/api-reference-publish-and-subscribe#subscribe_returns) * | [PubNub](https://pubnnub.com) SDK object which contain information about list of active subscriptions and time of last response. |
+
+### Example
 
 ```objc
-self.client.on(@"$.network.up.reconnected", ^(PNSubscribeStatus *status) {
+self.client.on(@"$.network.up.reconnected", ^(CENEmittedEvent *event) {
+    PNSubscribeStatus *status = event.data;
+    
     if (status.subscribedChannels.count) {
         NSLog(@"Re-connected to channels: %@", status.subscribedChannels);
     }
@@ -618,43 +849,24 @@ self.client.on(@"$.network.up.reconnected", ^(PNSubscribeStatus *status) {
 ```
 
 
-<br/><br/><a id="event-error-sync"/>
-
-[`$.error.sync`](#event-error-sync)  
-SDK was unable to complete local user session synchronization.
-
-#### EXAMPLE
-
-```objc
-self.client.on(@"$.error.sync", ^(NSError *error) {
-    // Session synchronization did fail.
-});
-```
-
-
 <br/><br/><a id="event-ready"/>
 
 [`$.ready`](#event-ready)  
-Fired when ChatEngine is connected to the internet and ready to go!
+Notify locally when [CENChatEngine](reference-chatengine) is connected to the internet and ready to
+go!
 
-#### EXAMPLE
+### Properties:
 
-```objc
-self.client.on(@"$.ready", ^(CENMe *me) {
-    // Connected and ready to go!
-});
-```
+| Name      | Type       |  Value         | Description |
+|:---------:|:----------:|:--------------:| ----------- |
+| `event`   | NSString * | `$.ready` | Name of handled event. |
+| `emitter` | id         | [CENChatEngine](reference-chatengine) * | Object, which emitted local event. In this case it will be `self.client` since handler added to listen [CENChatEngine](reference-chatengine) emitted events. |
+| `data`    | id         | [CENMe](reference-me) * | [Local user](reference-me) with which [CENChatEngine](reference-chatengine) connected to real-time network. |
 
-
-<br/><br/><a id="event-state"/>
-
-[`$.state`](#event-state)  
-Broadcast that [User](reference-user) has changed state.
-
-#### EXAMPLE
+### Example
 
 ```objc
-self.client.on(@"$.state", ^(CENUser *user) {
-    NSLog(@"'%@' has changed state: %@", user.uuid, user.state);
+self.client.on(@"$.ready", ^(CENEmittedEvent *event) {
+    CENMe *me = event.data;
 });
 ```

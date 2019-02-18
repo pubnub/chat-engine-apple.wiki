@@ -1,86 +1,75 @@
 # CEPPlugin
 
-Plugins is objects which allow to augment ChatEngine objects data flow and functionality.  
-This is main class which is used by plugin system to figure out what extensions and middleware should be used for various ChatEngine object.  
+Base class for [CENObject](reference-object) plugins.  
+Plugin developers should import class category (`<CENChatEngine/CEPPlugin+Developer.h>`) which 
+provide interface with explanation about how plugin should be written.
 
-Only developer category on these class provide functionality. This methods should be used by plugin developer to provide client with required information about how it should be used.  
 
-### Properties
+## Properties
 
 <a id="configuration"/>
 
 [`@property NSDictionary *configuration`](#configuration)  
-Dictionary which is passed during plugin registration and will be passed by ChatEngine during extension and/or middleware instantiation.  
+NSDictionary which is passed during plugin registration and will be passed by 
+[CENChatEngine](reference-chatengine) during extension and/or middleware instantiation.  
 
 <br/><a id="identifier"/>
 
-[`@property NSString *identifier`](#identifier)  
-Default plugin identifier.  
+[`@property (class) NSString *identifier`](#identifier)  
+Unique plugin identifier. 
 
-### Methods
+
+## Methods
 
 <a id="extensionclassfor"/>
 
-[`- (nullable Class)extensionClassFor:(CENObject *)object`](#extensionclassfor)  
-When implemented by plugin, it provide information about [extension](reference-extension) class which should be used for passed `object` instance.  
+[`- (Class)extensionClassFor:(CENObject *)object`](#extensionclassfor)   
+Get interface extension class for [object](reference-object).  
+Depending from object type it is possible to setup different extensions by passing corresponding 
+class in response.
+
+### Parameters:
+
+| Name     | Type                            | Description |
+|:--------:|:-------------------------------:| ----------- |  
+| `object` | [CENObject](reference-object) * | [Object](reference-object) for which interface extension requested.  |
+
+### Returns:
+
+Interface extension class or `nil` in case if plugin doesn't provide one for passed 
+[object](reference-object).  
+
+
+<br/><br/><a id="middlewareclassforlocation"/>
+
+[`- (Class)middlewareClassForLocation:(NSString *)location object:(CENObject *)object`](#middlewareclassforlocation)
+Get middleware class for [object](reference-object) at specified `location`.    
+Depending from object type it is possible to setup different middleware for specified `location`. 
+Available locations explained in [CEPMiddleware.location](reference-middleware#location).  
 
 #### PARAMETERS
 
-| Name    | Type         | Description        |
-|:-------:|:------------:| ------------------ |  
-| `object` | [CENObject](reference-object) | ChatEngine object for which interface extension requested.  |   
+| Name       | Type                            | Description |
+|:----------:|:-------------------------------:| ----------- |  
+| `location` | NSString *                      | Location at which middleware expected to be used.  |   
+|  `object`  | [CENObject](reference-object) * | [Object](reference-object) for which middleware at specified \c location requested  |
 
-#### EXAMPLE
+### Returns:
 
-```objc
-- (Class)extensionClassFor:(CENObject *)object {
+Middleware class or `nil` in case if plugin doesn't provide middleware for passed 
+[object](reference-object) at specified `location`.
 
-    if ([object isKindOfClass:[CENChat class]]) {
-        return [PluginChatExtension class];
-    } else if ([object isKindOfClass:[CENMe class]]) { 
-        return [PluginMeExtension class];
-    }
 
-    return nil;
-}
-```
 
-<br/><a id="middlewareclassforlocation"/>
-
-[`- (nullable Class)middlewareClassForLocation:(NSString *)location object:(CENObject *)object`](#middlewareclassforlocation)  
-When implemented by plugin, it provide information about [middleware](reference-middleware) class which should be used for passed `object` instance at specific location (possible values described [here](reference-middleware-locations)).  
-
-#### PARAMETERS
-
-| Name       | Type         | Description        |
-|:----------:|:------------:| ------------------ |  
-| `location` | NSString | One of middleware mount [locations](reference-middleware-locations).  |   
-|  `object`  | [CENObject](reference-object) | ChatEngine object for which interface extension requested.  |    
-
-#### EXAMPLE
-
-```objc
-- (Class)middlewareClassForLocation:(NSString *)location 
-                             object:(CENObject *)object {
-    
-    if ([location isEqualToString:CEPMiddlewareLocations.on] && 
-        [object isKindOfClass:[CENChat class]]) {
-
-        return [PluginChatDataParserMiddleware class];
-    }
-
-    return nil;
-}
-```
-
-<br/><a id="oncreate"/>
+<br/><br/><a id="oncreate"/>
 
 [`- (void)onCreate`](#oncreate)  
-Plugin initialization completion handler. This method will be called by ChatEngine plugins system right before plugin will be bound to object.  
+Handle plugin instantiation completion.  
+Also, this handler is last place where configuration can be modified (for example default values is 
+set) before it will be passed to [extensions](reference-extension) and 
+[middleware](reference-middleware).   
 
-From within this method it is possible to get access to [configuration](reference-plugin#configuration) which has been passed during registration. Also, this handler is last place where configuration can be modified (for example default values is set) before it will be passed to [extensions](reference-extension) and [middleware](reference-middleware).   
-
-#### EXAMPLE
+### EXAMPLE
 
 ```objc
 - (void)onCreate {

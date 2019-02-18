@@ -1,64 +1,64 @@
 # CENRandomUsernamePlugin
 
-This plugin adds ability to set random name for [local](reference-me) user by update his state.  
+Assigns a random username to new users.
 
-### Integration
 
-To integrate plugin with you project, it should be added into **Podfile**:  
-```ruby
-pod 'CENChatEngine/Plugin/RandomUsername'
-```
+## Requires
 
-Next we need to integrate it into project by running following command:
-```
-pod install
-```  
+Following actions required to complete plugin integration:
+1. Addition to **Podfile**:  
+   ```ruby
+   pod 'CENChatEngine/Plugin/RandomUsername'
+   ```
+2. Added dependency installation:  
+   ```text
+   pod install
+   ```
+3. Import plugin into class which is responsible for work with [CENChatEngine](reference-chatengine) 
+   client:  
+   ```objc
+   #import <CENChatEngine/CENRandomUsernamePlugin.h>
+   ```
 
-Now we can import plugin into class which is responsible for work with [ChatEngine](reference-chatengine) client:
+### Example
+
+Setup with default configuration
 ```objc
-// Import plugin.
-#import <CENChatEngine/CENGravatarPlugin.h>
+// Register plugin for local user, only after CENChatEngine will create ready.
+self.client.once(@"$.ready", ^(CENEmittedEvent *event) {
+    self.client.me.plugin([CENRandomUsernamePlugin class]).store();
+});
 ```
 
-### Configuration
-
-Plugin provide pretty simple configuration options - name of key in user's [state](reference-user#state) where generated name will be stored. This option passed to plugin configuration under `CENRandomUsernameConfiguration.propertyName` key.  
-
-Default configuration shown below:
-```objc
-@{
-    CENRandomUsernameConfiguration.propertyName: @"username"
-}
-```
-
-##### EXAMPLE
-
+Setup with custom property name to which generated username will be stored
 ```objc
 NSDictionary *configuration = @{
-    CENRandomUsernameConfiguration.propertyName = @"innerAnimal"
+    CENRandomUsernameConfiguration.propertyName: @"innerAnimal"
 };
+
+// Register plugin for local user, only after CENChatEngine will create ready.
+self.client.once(@"$.ready", ^(CENEmittedEvent *event) {
+    self.client.me.plugin([CENRandomUsernamePlugin class])
+        .configuration(configuration).store();
+});
 ```
 
-With this configuration, plugin will store generated name in user's [state](reference-user#state) object under `innerAnimal` key.  
-
-### Register plugin
-
-Plugin can be registered only for [Me](reference-me) explicitly or implicitly by client when [Me](reference-me) will be created (as proto plugin). More about plugins registration explained [here](concepts-plugins).  
-
-In example we will register plugin using non-default [configuration](#configuration):  
+Access information added by plugin:
 ```objc
-NSDictionary *configuration = @{
-    CENRandomUsernameConfiguration.propertyName = @"innerAnimal"
-};
-
-self.client.on(@"$.ready", ^(CENMe *me) {
-    me.plugin([CENRandomUsernamePlugin class]).configuration(configuration).store();
+self.client.on(@"$.state",^(CENEmittedEvent *event) {
+    CENUser *user = event.data;
+    
+    if (user.state[@"innerAnimal"]) {
+        NSLog(@"'%@' inner animal is: %@", user.uuid, user.state[@"innerAnimal"]);
+    }
 });
-```  
+```
 
-After registration, we can audit random name when client will be ready:  
-```objc
-self.client.once(@"$.ready", ^(CENMe *me) {
-    NSLog(@"Username: %@", me.state[@"innerAnimal"]);
-});
-```  
+
+### Parameters:
+
+| Name           | Type       | Default    | Description |
+|:--------------:|:----------:|:----------:| ----------- |
+| `propertyName` | NSString * | `username` | Key or key-path in user's [CENMe.state](reference-me#state) where username should be stored. |
+
+Each parameter is _field_ inside of `CENRandomUsernameConfiguration` _typedef struct_. 

@@ -1,248 +1,260 @@
 # CENMe
 
-Represent the client connection as a special [User](reference-user) with write permissions. Has the ability to update it's state on the network.
+Special type of [user](reference-user) which represent currently connected client with write 
+permissions and ability to update it's state.
 
-### Subclass  
 
-* [User](reference-user)  
-* [Object](reference-object)  
-* [Emitter](reference-emitter)  
+## Subclass  
 
-### Properties
+* [CENUser](reference-user)  
+* [CENObject](reference-object)  
+* [CENEventEmitter](reference-emitter)  
+
+
+## Properties
 
 <a id="direct"/>
 
 [`@property CENChat *direct`](#direct)  
-See: [Chat](reference-chat)  
-Inherited From: [User.direct](reference-user#direct)  
-Direct is a private channel that anybody can publish to but only the user can subscribe to. Great for pushing notifications or inviting to other chats. Users will not be able to communicate with one another inside of this chat. Check out the [Chat.invite](reference-chat#invite) method for private chats utilizing [User.direct](reference-user#direct).   
-
-#### EXAMPLE
-
-```objc
-// Me
-self.client.me.direct.on(@"private-message", ^(NSDictionary *payload) {
-    CENUser *sender = payload[CENEventData.sender];
-
-    NSLog(@"'%@' sent you a direct message", sender.uuid);
-});
-
-// Another user.
-them.direct.emit(@"private-message").data(@{ @"secret": @42 }).perform();
-```
+Inherited From: [CENUser.direct](reference-user#direct)  
+[Chat](reference-chat) which can be used to send direct (private) messages which right to this user.   
 
 
 <br/><br/><a id="feed"/>
 
 [`@property CENChat *feed`](#feed)  
-See: [Chat](reference-chat)  
-Inherited From: [User.feed](reference-user#feed)  
-Feed is a Chat that only streams things a User does, like 'startTyping' or 'idle' events for example. Anybody can subscribe to a User's feed, but only the User can publish to it. Users will not be able to converse in this channel.
-
-#### EXAMPLE
-
-```objc
-// Me
-self.client.me.feed.emit(@"update").data(@{ @"msg": @"I may be away from my computer right now" }).perform();
-
-// Another user.
-them.feed.on(@"update", ^(NSDictionary *payload) {
-});
-```
+Inherited From: [CENUser.feed](reference-user#feed)  
+[Chat](reference-chat) which is used by [user](reference-user) to publish updates (public) which can
+be observed by anyone.
 
 <br/><br/><a id="session"/>
 
 [`@property CENSession *session`](#session)  
-User's synchronization [session](reference-session) used to track changes in list of active chats across local user devices (which currently online).  
-
-#### EXAMPLE
-
-```objc
-self.client.me.session.on(@"$.chat.join", ^(CENChat *chat) {
-    NSLog(@"I joined '%@' from another device.", chat.name);
-});
-```
+[Object](reference-session) which allow to synchronize chats list change between 
+[local user](reference-me) devices.  
 
 <br/><br/><a id="state"/>
 
 [`@property NSDictionary *state`](#state)  
-Inherited From: [User.state](reference-user#state)  
-Gets the user state. See [Me.update](reference-me#update) for how to assign state values.
+Inherited From: [CENUser.state](reference-user#state)  
+`NSDictionary` which represent user's state bound to 
+[CENChatEngine.global](reference-chatengine#global) chat.  
+See [CENMe.update](reference-me#update) for how to assign state values.
 
-#### EXAMPLE
 
+## Methods
+
+<a id="extension"/>
+
+[`extension(id plugin)`](#extension)  
+Inherited from: [CENObject.extension](reference-object#extension)  
+Access receiver's interface extensions.
+
+<br/><br/><a id="off"/>
+
+[`off(NSString *event, CENEventHandlerBlock handler)`](#off)  
+Inherited From: [CENEventEmitter.off](reference-emitter#off)  
+Unsubscribe from particular or multiple (wildcard) `events` by removing `handler` from listeners 
+list.  
+
+### Parameters:
+
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `event`   | NSString *           |  Required  | Name of event for which handler should be removed. |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which has been used during event handler registration. | 
+
+### Returns:
+
+[Receiver](reference-me) which can be used to chain other methods call.  
+
+### Example
+
+Stop specific event handling.
 ```objc
-NSLog(@"User's state: %@", self.client.me.state);
-```
-
-
-### Methods
-
-<a id="off"/>
-
-[`@property CENMe * (^off)(NSString *event, id handler)`](#off)  
-Inherited From: [Emitter.off](reference-emitter#off)  
-Stop a handler block from listening to an event.  
-
-#### PARAMETERS
-
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `event`   | NSString | The event name. |
-| `handler` | id       | Reference on same handler block which has been used with `on()`. |  
-
-#### EXAMPLE
-
-```objc
-self.eventHandlingBlock = ^(NSDictionary *payload) {
-    NSLog(@"Something happened!");
+self.errorHandlingBlock = ^(CENEmittedEvent *event) {
+    // Handle state update error.
 };
 
-self.client.me.on(@"$.error.getState", self.eventHandlingBlock);
-// .....
-self.client.me.off(@"$.error.getState", self.eventHandlingBlock);
+self.client.me.off(@"$.error.getState", self.errorHandlingBlock);
+```
+
+Stop multiple events handling.
+```objc
+self.errorHandlingBlock = ^(CENEmittedEvent *event) {
+    // Handle any first emitted error.
+};
+
+self.client.me.off(@"$.error.*", self.errorHandlingBlock);
 ```
 
 <br/><br/><a id="offany"/>
 
-[`@property CENMe * (^offAny)(id handler)`](#offany)  
-Inherited from: [Emitter.offAny](reference-emitter#offany)  
-Stop a handler block from listen to any events.   
+[`offAny(CENEventHandlerBlock handler)`](#offany)  
+Inherited from: [CENEventEmitter.offAny](reference-emitter#offany)  
+Unsubscribe from any events emitted by receiver by removing `handler` from listeners list.   
 
-#### PARAMETERS
+### Parameters:
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `handler` | id       | Reference on same handler block which has been used with `onAny()`. |  
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which has been used during event handler registration. | 
 
-#### EXAMPLE
+### Returns:
+
+[Receiver](reference-me) which can be used to chain other methods call.  
+
+### Example
 
 ```objc
-self.eventHandlingBlock = ^(NSString *event, id data) {
-    NSLog(@"Something happened!");
+self.anyErrorHandlingBlock = ^(CENEmittedEvent *event) {
+    // Handle any emitted events.
 };
-
-self.client.me.onAny(self.eventHandlingBlock);
-// .....
-self.client.me.offAny(self.eventHandlingBlock);
+self.client.me.offAny(self.anyErrorHandlingBlock);
 ```
 
 
 <br/><br/><a id="on"/>
 
-[`@property CENMe * (^on)(NSString *event, id handler)`](#on)  
-Inherited From: [Emitter.on](reference-emitter#on)  
-Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
+[`on(NSString *event, CENEventHandlerBlock handler)`](#on)  
+Inherited From: [CENEventEmitter.on](reference-emitter#on)  
+Subscribe on particular or multiple (wildcard) `events` which will be emitted by receiver and handle
+it with provided event handler.  
 
-#### PARAMETERS
+### Parameters:
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `event`   | NSString | The event name. |
-| `handler` | id       | The handler block to run when the event is emitted. If `event` contain wildcard block in addition to event payload pass event name. |  
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `event`   | NSString *           |  Required  | Name of event which should be handled by `handler`. |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which will handle specified `event`. Block / closure pass only one argument - locally emitted event [representation object](reference-emitted-event). | 
 
-#### EXAMPLE
+### Returns:
 
+[Receiver](reference-me) which can be used to chain other methods call.  
+
+### Example
+
+Handle specific event.
 ```objc
-// Get notified of '$.error.getState' emitted by passed emitter.
-self.client.me.on(@"$.error.getState", ^(NSError *error) {
-    NSLog(@"'$.error.getState' was fired", event);
+self.client.me.on(@"$.error.getState", ^(CENEmittedEvent *event) {
+    // Handler state update error.
 });
+```
 
-/** 
- * Get notified of any error emitted by passed emitter. 
- * Handler block include additional argument to which handled event 
- * name will be passed. 
- */
-self.client.me.on(@"$.error.*", ^(NSString *event, NSDictionary *payload) {
-    NSLog(@"'%@' was fired", event);
-});
+Handle multiple events using wildcard.
+```objc
+CENChat *chat = self.client.Chat().name(@"test-chat").create()
+    .on(@"$.error.*", ^(CENEmittedEvent *event) {
+        // Handle any emitted error.
+    });
 ```
 
 
 <br/><br/><a id="onany"/>
 
-[`@property CENMe * (^onAny)(NSString *event, id data)`](#onany)  
-Inherited From: [Emitter.onAny](reference-emitter#onany)  
-Listen for any event on this object and fire a handler block when it's emitted.  
+[`onAny(CENEventHandlerBlock handler)`](#onany)  
+Inherited From: [CENEventEmitter.onAny](reference-emitter#onany)  
+Subscribe on any events which will be emitted by receiver and handle them with provided event 
+handler.  
 
-#### PARAMETERS
+### Parameters:
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `handler` | id       | The handler block to run when any event is emitted. Block pass name of event and event data. |  
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which will handle any events. Block / closure pass only one argument - locally emitted event [representation object](reference-emitted-event). | 
 
-#### EXAMPLE
+### Returns:
+
+[Receiver](reference-me) which can be used to chain other methods call.  
+
+### Example
 
 ```objc
-self.client.me.onAny(^(NSString *event, id data) {
-    NSLog(@"All events trigger this.");
+self.client.me.onAny(^(CENEmittedEvent *event) {
+    // Handle any emitted events.
 });
 ```
 
 
 <br/><br/><a id="once"/>
 
-[`@property CENMe * (^once)(NSString *event, id handler)`](#once)  
-Inherited From: [Emitter.once](reference-emitter#once)  
-Listen for an event and only fire the handler block a single time.  
+[`once(NSString *event, CENEventHandlerBlock handler)`](#once)  
+Inherited From: [CENEventEmitter.once](reference-emitter#once)  
+Subscribe on particular or multiple (wildcard) `events` which will be emitted by receiver and 
+handle it once with provided event handler.  
 
-#### PARAMETERS
+### Parameters:
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `event`   | NSString | The event name. |
-| `handler` | id       | The handler block to run once. If `event` contain wildcard block in addition to payload pass event name. |  
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `event`   | NSString *           |  Required  | Name of event which should be handled by `handler`. |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which will handle specified `event`. Block / closure pass only one argument - locally emitted event [representation object](reference-emitted-event). | 
 
-#### EXAMPLE
+### Returns:
 
+[Receiver](reference-me) which can be used to chain other methods call.  
+
+### Example
+
+Handle specific event once.
 ```objc
-self.client.me.once(@"$.error.getState", ^(NSDictionary *payload) {
-    NSLog(@"This is only fired once!");
+self.client.me.once(@"$.error.getState", ^(CENEmittedEvent *event) {
+    // Handler state update error once.
 });
 ```
+
+Handle one of multiple events once using wildcard.
+```objc
+self.client.me.once(@"$.error.*", ^(CENEmittedEvent *event) {
+    // Handle any first emitted error.
+});
+```
+
+
+<br/><br/><a id="plugin-exists"/>
+
+[`plugin(id).exists()`](#plugin-exists)  
+Inherited From: [CENObject.plugin](reference-object#plugin-exists)  
+Check whether plugin exists using specified parameters.  
  
 
-<br/><br/><a id="plugin"/>
+<br/><br/><a id="plugin-remove"/>
 
-[`@property CENPluginsBuilderInterface * (^plugin)(id plugin)`](#plugin)  
-Inherited From: [Object.plugin](reference-object#plugin)  
-Tutorials: [Plugins](concepts-plugins)  
-Binds a plugin to this object.  
-
-#### PARAMETERS
-
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `plugin ` | id       | The plugin class or identifier. |
+[`plugin(id).remove()`](#plugin-remove)  
+Inherited From: [CENObject.plugin](reference-object#plugin-remove)  
+Remove plugin using specified parameters.  
  
-<br/><br/><a id="extension"/>
 
-[`@property CENMe * (^extension)(id plugin, void(^block)(id extension))`](#extension)  
-Tutorials: [Plugins](concepts-plugins#plugin-extension)  
-Binds a plugin to this object.  
+<br/><br/><a id="plugin-store"/>
 
-#### PARAMETERS
-
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `plugin` | id       | The plugin class or identifier. |
-| `block` | ^(id extension) | Reference on extension execution context block. Block pass one argument - reference on extension instance which can be used. |
+[`plugin(id).identifier(NSString *).configuration(NSDictionary *).store()`](#plugin-store)  
+Inherited From: [CENObject.plugin](reference-object#plugin-store)  
+Create plugin using specified parameters.  
 
 <br/><br/><a id="removeall"/>
 
-[`@property CENMe * (^removeAll)(NSString *event)`](#removeall)  
-Inherited from: [Emitter.removeAll](reference-emitter#removeall)  
-Stop all handler blocks from listening to an event.  
+[`removeAll(NSString *event)`](#removeall)  
+Inherited from: [CENEventEmitter.removeAll](reference-emitter#removeall)  
+Unsubscribe all `event` or multiple (wildcard) `events` handlers.  
 
-#### PARAMETERS
+### Parameters:
 
-| Name    | Type     | Description     |
-|:-------:|:--------:| --------------- |
-| `event` | NSString | The event name. |
+| Name    | Type       | Attributes | Description     |
+|:-------:|:----------:|:----------:| --------------- |
+| `event` | NSString * |  Required  | Name of event for which has been used to register handler blocks. | 
 
-#### EXAMPLE
+### Returns:
 
+[Receiver](reference-me) which can be used to chain other methods call.
+
+### Example
+
+Remove specific event handlers
+```objc
+self.client.me.removeAll(@"$.error.getState");
+```
+
+Remove multiple event handlers
 ```objc
 self.client.me.removeAll(@"$.error.*");
 ```
@@ -250,46 +262,103 @@ self.client.me.removeAll(@"$.error.*");
 
 <br/><br/><a id="update"/>
 
-[`@property CENChat * (^update)(NSDictionary * __nullable meta)`](#update)  
-Update [Me](reference-me)'s state in a [Chat](reference-chat). All other [Users](reference-user) will be notified of this change via [$.state](reference-chatengine#event-state). Retrieve state at any time with [Me.state](reference-me#state).
+[`update(NSDictionary *state)`](#update)  
+Update [local user](reference-me) state in a [CENChatEngine.global](reference-chatengine#global) chat.  
+All other [users](reference-user) will be notified of this change via 
+[$.state](reference-chat#event-state). 
+Retrieve state at any time with [CENUser.state](reference-user#state).
 
-#### PARAMETERS
+### Parameters
 
-| Name      | Type        | Description |
-|:---------:|:-----------:| ----------- |
-| `state`   | NSDictionary | The new state for [Me](reference-me). |  
+| Name      | Type           | Description |
+|:---------:|:--------------:| ----------- |
+| `state`   | NSDictionary * | `NSDictionary` which contain updated state for [local user](reference-me). |  
 
-#### EXAMPLE
+### Returns:
+
+[Receiver](reference-me) which can be used to chain other methods call.  
+
+### Fires:
+
+* [`$.error.auth`](reference-chat#event-error-auth)   
+
+### Example
 
 ```objc
-me.update(@{ @"value": @YES });
+self.client.me.update(@{ @"state": @"working" });
 ```
 
-### Events
+## Events
 
-<a id="event-invite"/>
+<a id="event-created-me"/>
 
-[`$.invite`](#event-invite)  
-Tutorials: [Private Chats](concepts-private-chat)  
-Notified [Me](reference-me) that they've been invited to a new private [Chat](reference-chat). Fired by the [Chat.invite](reference-chat#invite) method.
+[`$.created.me`](#event-created-me)  
+Notify locally when [local user](#reference-me) has been created within 
+[CENChatEngine](reference-chatengine).
 
-#### EXAMPLE
+### Properties:
+
+| Name      | Type       |  Value                  | Description |
+|:---------:|:----------:|:-----------------------:| ----------- |
+| `event`   | NSString * | `$.created.me`          | Name of handled event. |
+| `emitter` | id         | [CENMe](reference-me) * | Object, which emitted local event. |
+| `data`    | id         | `nil`                   | `$.created.me` doesn't have any data which can be passed to event handler. |
+
+### Example
 
 ```objc
-self.client.me.direct.on(@"$.invite", ^(NSDictionary *payload) {
-    CENChat *privateChat = self.client.Chat().name(payload[CENEventData.data][@"channel"]).create();
+self.client.on(@"$.created.me", ^(CENEmittedEvent *event) {
+    CENMe *me = event.emitter;
+    
+    NSLog(@"Me was created: %@", me);
 });
 ```
+
 
 <br/><br/><a id="event-error-getstate"/>
 
 [`$.error.getState`](#event-error-getstate)  
-There was a problem fetching the state of this user.
+Notify locally what there was a problem during user state restore.
 
-#### EXAMPLE
+### Properties:
+
+| Name      | Type       |  Value                  | Description |
+|:---------:|:----------:|:-----------------------:| ----------- |
+| `event`   | NSString * | `$.error.getState`      | Name of handled event. |
+| `emitter` | id         | [CENMe](reference-me) * | Object, which emitted local event. |
+| `data`    | id         | `NSError *`             | Error object which contain information about reason of state restore failure. |
+
+### Example
 
 ```objc
-chat.on(@"$.error.getState", ^(NSError *error) {
-    NSLog(@"State fetch did fail: %@", error);
+self.client.on(@"$.error.getState", ^(CENEmittedEvent *event) {
+    NSError *error = event.data;
+    
+    NSLog(@"User state restore did fail: %@", error);
+});
+```
+
+<br/><br/><a id="event-invite"/>
+
+[`$.invite`](#event-invite)  
+Tutorial: [Chat Rooms](concepts-chat-rooms)  
+Notify locally when [local user](reference-me) has been invited to a new [chat](reference-chat). 
+Fired by the [CENChat.invite](reference-chat#invite) method.
+
+### Properties:
+
+| Name      | Type       |  Value                  | Description |
+|:---------:|:----------:|:-----------------------:| ----------- |
+| `event`   | NSString * | `$.invite`              | Name of handled event. |
+| `emitter` | id         | [CENMe](reference-me) * | Object, which emitted local event. In this case it will be `self.client.me` since handler added to listen [me](reference-me) emitted events. |
+| `data`    | id         | `NSDictionary *`        | Payload with channel information, which has been [emitted](concepts-messages#receive-messages) by remote user. |
+
+### Example
+
+```objc
+self.client.me.direct.on(@"$.invite", ^(CENEmittedEvent *event) {
+    NSDictionary *payload = ((NSDictionary *)event.data)[CENEventData.data];
+    
+    CENChat *secretChat = self.client.Chat().name(payload[@"channel"]).create();
 });
 ```

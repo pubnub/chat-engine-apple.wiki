@@ -1,25 +1,25 @@
 # CENSearch
 
-Returned by [Chat.search](reference-chat#search). This is our Search class which allows one to search the backlog of events.  
-Powered by [PubNub History](https://www.pubnub.com/docs/ios-objective-c/storage-and-history).  
+[CENChat](reference-chat) room history search.  
 
-### Subclass  
 
-* [Object](reference-object)  
-* [Emitter](reference-emitter)  
+## Subclass  
 
-### Properties
+* [CENEventEmitter](reference-emitter)  
+* [CENObject](reference-object)  
+
+## Properties
 
 <a id="chat"/>
 
 [`@property CENChat *chat`](#chat)  
-See: [Chat](reference-chat)  
-The [Chat](reference-chat) used for searching.
+See: [CENChat](reference-chat)  
+[Chat](reference-chat) for which search has been performed.
 
 <br/><a id="count"/>
 
 [`@property NSInteger count`](#count)  
-Maximum number of events returned with single search request.  
+The maximum number of messages which can be fetched with single history request.  
 
 <br/><a id="end"/>
 
@@ -29,253 +29,319 @@ The timetoken to end searching between.
 <br/><a id="event"/>
 
 [`@property NSString *event`](#event)  
-The [Event](reference-event) to search for.  
+Name of [event](reference-event) to search for.  
 
 <br/><a id="hasmore"/>
 
 [`@property BOOL hasMore`](#hasmore)  
-Flag which represent whether there is potentially more data available in [Chat](reference-chat) history. This flag can be used for conditional call of [Search.next](reference-search#next).
+Whether there is potentially more events available for fetch.  
+This flag can be used for conditional call of [CENSearch.next](#next).
 
 <br/><a id="limit"/>
 
 [`@property NSInteger limit`](#limit)  
-The maximum number of results to return that match search criteria. Search will continue operating until it returns this number of results or it reached the end of history.  
-Limit will be ignored in case if both `start` and `end` timetokens has been passed to search configuration.  
+The maximum number of results to return that match search criteria.  
+Search will continue operating until it returns this number of results or it reached the end of 
+history.  
+Limit will be ignored in case if both 'start' and 'end' timetokens has been passed in search 
+configuration.
 
 <br/><a id="pages"/>
 
 [`@property NSInteger pages`](#pages)  
-Maximum number of search request which can be performed to reach specified search end criteria: `limit`.  
+The maximum number of history requests which [CENChatEngine](reference-chatengine) will do 
+automatically to fulfill [limit](#limit) requirement.  
 
 <br/><a id="sender"/>
 
 [`@property CENUser *sender`](#sender)  
-The [User](reference-user) who sent the message.  
+See: [CENUser](reference-user)  
+[User](reference-user) who sent the message.  
 
 <br/><a id="start"/>
 
 [`@property NSNumber *start`](#start)  
 The timetoken to begin searching between.  
 
-### Methods
 
-<a id="next"/>
+## Methods
 
-[`@property CENSearch * (^next)(void)`](#next)  
+<a id="extension"/>
+
+[`extension(id plugin)`](#extension)  
+Inherited from: [CENObject.extension](reference-object#extension)  
+Access receiver's interface extensions.
+
+
+<br/><br/><a id="next"/>
+
+[`next()`](#next)  
 Search for older events (if possible).  
 
+### Returns:
 
-#### EXAMPLE
+[Receiver](reference-search) which can be used to chain other methods call.  
+
+
+### Example
 
 ```objc
-CENSearch *search = chat.search().limit(400).pages(3);
-search.on(@"$.search.pause", ^{
-    if (search.hasMore) {
-        search.next();
-    }
-});
+CENSearch *search = self.chat.search().event(@"announcement").create();
 
-search.search();
+search.search().once(@"$.search.pause", ^(CENEmittedEvent *event) {
+    // Handle search pause because any of specified limits has been reached.
+    search.next();
+});
 ```
 
 
 <br/><br/><a id="off"/>
 
-[`@property CENSearch * (^off)(NSString *event, id handler)`](#off)  
-Inherited From: [Emitter.off](reference-emitter#off)  
-Stop a handler block from listening to an event.  
+[`off(NSString *event, CENEventHandlerBlock handler)`](#off)  
+Inherited From: [CENEventEmitter.off](reference-emitter#off)  
+Unsubscribe from particular or multiple (wildcard) `events` by removing `handler` from listeners 
+list.  
 
-#### PARAMETERS
+### Parameters:
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `event`   | NSString | The event name. |
-| `handler` | id       | Reference on same handler block which has been used with `on()`. |  
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `event`   | NSString *           |  Required  | Name of event for which handler should be removed. |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which has been used during event handler registration. | 
 
-#### EXAMPLE
+### Returns:
 
+[Receiver](reference-search) which can be used to chain other methods call.  
+
+### Example
+
+Stop specific event handling.
 ```objc
-self.eventHandlingBlock = ^(NSDictionary *payload) {
-    NSLog(@"Something happened!");
+self.pingHandlingBlock = ^(CENEmittedEvent *event) {
+    // Handle 'ping' event from chat's history.
 };
 
-search.on(@"event", self.eventHandlingBlock);
-// .....
-search.off(@"event", self.eventHandlingBlock);
+self.search.off(@"ping", self.pingHandlingBlock);
+```
+
+Stop multiple events handling.
+```objc
+self.errorHandlingBlock = ^(CENEmittedEvent *event) {
+    // Handle any first emitted error.
+};
+
+self.search.off(@"$.error.*", self.errorHandlingBlock);
 ```
 
 <br/><br/><a id="offany"/>
 
-[`@property CENSearch * (^offAny)(id handlerBlock)`](#offany)  
-Inherited from: [Emitter.offAny](reference-emitter#offany)  
-Stop a handler block from listen to any events.   
+[`offAny(CENEventHandlerBlock handler)`](#offany)  
+Inherited from: [CENEventEmitter.offAny](reference-emitter#offany)  
+Unsubscribe from any events emitted by receiver by removing `handler` from listeners list.   
 
-#### PARAMETERS
+### Parameters:
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `handler` | id       | Reference on same handler block which has been used with `onAny()`. |  
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which has been used during event handler registration. | 
 
-#### EXAMPLE
+### Returns:
+
+[Receiver](reference-search) which can be used to chain other methods call.  
+
+### Example
 
 ```objc
-search.eventHandlingBlock = ^(NSString *event, id data) {
-    NSLog(@"Something happened!");
+self.anyHandlingBlock = ^(CENEmittedEvent *event) {
+    // Handle event.
 };
 
-search.onAny(self.eventHandlingBlock);
-// .....
-search.offAny(self.eventHandlingBlock);
+self.search.offAny(self.anyHandlingBlock);
 ```
 
 
 <br/><br/><a id="on"/>
 
-[`@property CENSearch * (^on)(NSString *event, id handler)`](#on)  
-Inherited From: [Emitter.on](reference-emitter#on)  
-Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
+[`on(NSString *event, CENEventHandlerBlock handler)`](#on)  
+Inherited From: [CENEventEmitter.on](reference-emitter#on)  
+Subscribe on particular or multiple (wildcard) `events` which will be emitted by receiver and handle
+it with provided event handler.  
 
-#### PARAMETERS
+### Parameters:
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `event`   | NSString | The event name. |
-| `handler` | id       | The handler block to run when the event is emitted. If `event` contain wildcard block in addition to event payload pass event name. |  
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `event`   | NSString *           |  Required  | Name of event which should be handled by `handler`. |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which will handle specified `event`. Block / closure pass only one argument - locally emitted event [representation object](reference-emitted-event). | 
 
-#### EXAMPLE
+### Returns:
 
+[Receiver](reference-search) which can be used to chain other methods call.  
+
+### Example
+
+Handle specific event.
 ```objc
-// Get notified of 'event' emitted by passed emitter.
-search.on(@"event", ^(NSDictionary *payload) {
-    NSLog(@"'event' was fired", event);
+self.search.on(@"ping", ^(CENEmittedEvent *event) {
+    // Handle 'ping' event from chat's history.
 });
+```
 
-/** 
- * Get notified of $.search.start and $.search.finish emitted by passed emitter. 
- * Handler block include additional argument to which handled event 
- * name will be passed. 
- */
-search.on(@"$.search.*", ^(NSString *event, NSDictionary *payload) {
-    NSLog(@"'%@' was fired", event);
+Handle multiple events using wildcard.
+```objc
+self.search.on(@"$typingIndicator.*", ^(CENEmittedEvent *event) {
+    // Handle '$typingIndicator.startTyping' and / or '$typingIndicator.stopTyping' event from
+    // chat's history.
 });
 ```
 
 
 <br/><br/><a id="onany"/>
 
-[`@property CENSearch * (^onAny)(NSString *event, id data)`](#onany)  
-Inherited From: [Emitter.onAny](reference-emitter#onany)  
-Listen for any event on this object and fire a handler block when it's emitted.  
+[`onAny(CENEventHandlerBlock handler)`](#onany)  
+Inherited From: [CENEventEmitter.onAny](reference-emitter#onany)  
+Subscribe on any events which will be emitted by receiver and handle them with provided event 
+handler.  
 
-#### PARAMETERS
+### Parameters:
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `handler` | id       | The handler block to run when any event is emitted. Block pass name of event and event data. |  
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which will handle any events. Block / closure pass only one argument - locally emitted event [representation object](reference-emitted-event). | 
 
-#### EXAMPLE
+### Returns:
+
+[Receiver](reference-search) which can be used to chain other methods call.  
+
+### Example
 
 ```objc
-search.onAny(^(NSString *event, id data) {
-    NSLog(@"All events trigger this.");
+self.search.onAny(^(CENEmittedEvent *event) {
+    // Handle emitted event.
 });
 ```
 
 
 <br/><br/><a id="once"/>
 
-[`@property CENSearch * (^once)(NSString *event, id handler)`](#once)  
-Inherited From: [Emitter.once](reference-emitter#once)  
-Listen for an event and only fire the handler block a single time.  
+[`once(NSString *event, CENEventHandlerBlock handler)`](#once)  
+Inherited From: [CENEventEmitter.once](reference-emitter#once)  
+Subscribe on particular or multiple (wildcard) `events` which will be emitted by receiver and 
+handle it once with provided event handler.  
 
-#### PARAMETERS
+### Parameters:
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `event`   | NSString | The event name. |
-| `handler` | id       | The handler block to run once. If `event` contain wildcard block in addition to payload pass event name. |  
+| Name      | Type                 | Attributes | Description |
+|:---------:|:--------------------:|:----------:| ----------- |
+| `event`   | NSString *           |  Required  | Name of event which should be handled by `handler`. |
+| `handler` | CENEventHandlerBlock |  Required  | Block / closure which will handle specified `event`. Block / closure pass only one argument - locally emitted event [representation object](reference-emitted-event). | 
 
-#### EXAMPLE
+### Returns:
 
+[Receiver](reference-search) which can be used to chain other methods call.  
+
+### Example
+
+Handle specific event once.
 ```objc
-search.once(@"message", ^(NSDictionary *payload) {
-    NSLog(@"This is only fired once!");
+self.search.once(@"ping", ^(CENEmittedEvent *event) {
+    // Handle 'ping' event from chat's history once.
 });
 ```
+
+Handle one of multiple events once using wildcard.
+```objc
+self.search.once(@"$.error.*", ^(CENEmittedEvent *event) {
+    // Handle any first emitted error.
+});
+```
+
+
+<br/><br/><a id="plugin-exists"/>
+
+[`plugin(id).exists()`](#plugin-exists)  
+Inherited From: [CENObject.plugin](reference-object#plugin-exists)  
+Check whether plugin exists using specified parameters.  
  
 
-<br/><br/><a id="plugin"/>
+<br/><br/><a id="plugin-remove"/>
 
-[`@property CENPluginsBuilderInterface * (^plugin)(id plugin)`](#plugin)  
-Tutorials: [Plugins](concepts-plugins)  
-Binds a plugin to this object.  
-
-#### PARAMETERS
-
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `plugin ` | id       | The plugin class or identifier. |
+[`plugin(id).remove()`](#plugin-remove)  
+Inherited From: [CENObject.plugin](reference-object#plugin-remove)  
+Remove plugin using specified parameters.  
  
-<br/><br/><a id="extension"/>
 
-[`@property CENSearch * (^extension)(id plugin, void(^block)(id extension))`](#extension)  
-Tutorials: [Plugins](concepts-plugins#plugin-extension)  
-Binds a plugin to this object.  
+<br/><br/><a id="plugin-store"/>
 
-#### PARAMETERS
-
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `plugin` | id       | The plugin class or identifier. |
-| `block` | ^(id extension) | Reference on extension execution context block. Block pass one argument - reference on extension instance which can be used. |
+[`plugin(id).identifier(NSString *).configuration(NSDictionary *).store()`](#plugin-store)  
+Inherited From: [CENObject.plugin](reference-object#plugin-store)  
+Create plugin using specified parameters.  
 
 <br/><br/><a id="removeall"/>
 
-[`@property CENSearch * (^removeAll)(NSString *event)`](#removeall)  
-Inherited from: [Emitter.removeAll](reference-emitter#removeall)  
-Stop all handler blocks from listening to an event.  
+[`removeAll(NSString *event)`](#removeall)  
+Inherited from: [CENEventEmitter.removeAll](reference-emitter#removeall)  
+Unsubscribe all `event` or multiple (wildcard) `events` handlers.  
 
-#### PARAMETERS
+### Parameters:
 
-| Name    | Type     | Description     |
-|:-------:|:--------:| --------------- |
-| `event` | NSString | The event name. |
+| Name    | Type       | Attributes | Description     |
+|:-------:|:----------:|:----------:| --------------- |
+| `event` | NSString * |  Required  | Name of event for which has been used to register handler blocks. | 
 
-#### EXAMPLE
+### Returns:
 
+[Receiver](reference-search) which can be used to chain other methods call.  
+
+### Example
+
+Remove specific event handlers
 ```objc
-search.removeAll(@"message");
+self.search.removeAll(@"ping");
+```
+
+Remove multiple event handlers
+```objc
+self.search.removeAll(@"$.error.*");
 ```
 
 <br/><br/><a id="search"/>
 
-[`@property CENSearch * (^search)(void)`](#search)  
-Search for events which conform to configured search criteria.    
+[`search()`](#search)  
+Search through previously emitted events.  
 
-#### EXAMPLE
+### Returns:
+
+[Receiver](reference-search) which can be used to chain other methods call.  
+
+### Example
 
 ```objc
-chat.search().sender(someUser).event(@"whisper").search();
+self.chat.search().event(@"announcement").create().search();
 ```
 
 
-### Events
+## Events
 
 <a id="event-error-search"/>
 
 [`$.error.search`](#event-error-search)  
 There was a problem fetching the history of this chat.
 
-#### PARAMETERS
+### Properties:
 
-| Name    | Type    | Description     |
-|:-------:|:-------:| --------------- |
-| `error` | NSError | Error instance with error information. |
+| Name      | Type       |  Value                          | Description |
+|:---------:|:----------:|:-------------------------------:| ----------- |
+| `event`   | NSString * | `$.error.search`                | Name of handled event. |
+| `emitter` | id         | [CENSearch](reference-search) * | Object, which emitted local event. In this case it will be `self.search` since handler added to listen [search](reference-search) emitted events. |
+| `data`    | id         | `NSError *`                     | Error object which contain information about what exactly went wrong during last API usage. |
 
-#### EXAMPLE
+### Example
 
 ```objc
-search.on(@"$.error.search", ^(NSError *error) {
+self.search.on(@"$.error.search", ^(CENEmittedEvent *event) {
+    NSError *error = event.data;
+    
     NSLog(@"Chat history fetch did fail: %@", error);
 });
 ```
@@ -285,10 +351,18 @@ search.on(@"$.error.search", ^(NSError *error) {
 [`$.search.finish`](#event-search-finish)  
 Search has returned all results or reached the end of history.
 
-#### EXAMPLE
+### Properties:
+
+| Name      | Type       |  Value                          | Description |
+|:---------:|:----------:|:-------------------------------:| ----------- |
+| `event`   | NSString * | `$.search.finish`               | Name of handled event. |
+| `emitter` | id         | [CENSearch](reference-search) * | Object, which emitted local event. In this case it will be `self.search` since handler added to listen [search](reference-search) emitted events. |
+| `data`    | id         | `nil`                           | `$.search.finish` doesn't have any data which can be passed to event handler. |
+
+### Example
 
 ```objc
-search.on(@"$.search.finish", ^{
+self.search.on(@"$.search.finish", ^(CENEmittedEvent *event) {
     NSLog(@"Search completed!");
 });
 ```
@@ -298,10 +372,18 @@ search.on(@"$.search.finish", ^{
 [`$.search.page.request`](#event-search-page-request)  
 Requesting another page from PubNub History.
 
-#### EXAMPLE
+### Properties:
+
+| Name      | Type       |  Value                          | Description |
+|:---------:|:----------:|:-------------------------------:| ----------- |
+| `event`   | NSString * | `$.search.page.request`         | Name of handled event. |
+| `emitter` | id         | [CENSearch](reference-search) * | Object, which emitted local event. In this case it will be `self.search` since handler added to listen [search](reference-search) emitted events. |
+| `data`    | id         | `nil`                           | `$.search.page.request` doesn't have any data which can be passed to event handler. |
+
+### Example
 
 ```objc
-search.on(@"$.search.page.request", ^{
+self.search.on(@"$.search.page.request", ^(CENEmittedEvent *event) {
     // Update search progress.
 });
 ```
@@ -311,10 +393,18 @@ search.on(@"$.search.page.request", ^{
 [`$.search.page.response`](#event-search-page-response)  
 PubNub History returned a response.
 
-#### EXAMPLE
+### Properties:
+
+| Name      | Type       |  Value                          | Description |
+|:---------:|:----------:|:-------------------------------:| ----------- |
+| `event`   | NSString * | `$.search.page.response`        | Name of handled event. |
+| `emitter` | id         | [CENSearch](reference-search) * | Object, which emitted local event. In this case it will be `self.search` since handler added to listen [search](reference-search) emitted events. |
+| `data`    | id         | `nil`                           | `$.search.page.response` doesn't have any data which can be passed to event handler. |
+
+### Example
 
 ```objc
-search.on(@"$.search.page.response", ^{
+self.search.on(@"$.search.page.response", ^(CENEmittedEvent *event) {
     // Prepare to layout new set of events (if any match search criteria).
 });
 ```
@@ -324,10 +414,20 @@ search.on(@"$.search.page.response", ^{
 [`$.search.pause`](#event-search-pause)  
 Search has reached `pages` limit while tried to fetch `limit` events.
 
-#### EXAMPLE
+### Properties:
+
+| Name      | Type       |  Value                          | Description |
+|:---------:|:----------:|:-------------------------------:| ----------- |
+| `event`   | NSString * | `$.search.pause`                | Name of handled event. |
+| `emitter` | id         | [CENSearch](reference-search) * | Object, which emitted local event. In this case it will be `self.search` since handler added to listen [search](reference-search) emitted events. |
+| `data`    | id         | `nil`                           | `$.search.pause` doesn't have any data which can be passed to event handler. |
+
+### Example
 
 ```objc
-search.on(@"$.search.pause", ^{
+self.search.on(@"$.search.pause", ^(CENEmittedEvent *event) {
+    CENSearch *search = event.emitter;
+    
     if (search.hasMore) {
         // Enable next search page button.
     }
@@ -336,13 +436,21 @@ search.on(@"$.search.pause", ^{
 
 <br/><br/><a id="event-search-start"/>
 
-[`$.search. start `](#event-search-start)  
+[`$.search.start`](#event-search-start)  
 Search has started.
 
-#### EXAMPLE
+### Properties:
+
+| Name      | Type       |  Value                          | Description |
+|:---------:|:----------:|:-------------------------------:| ----------- |
+| `event`   | NSString * | `$.search.start`                | Name of handled event. |
+| `emitter` | id         | [CENSearch](reference-search) * | Object, which emitted local event. In this case it will be `self.search` since handler added to listen [search](reference-search) emitted events. |
+| `data`    | id         | `nil`                           | `$.search.start` doesn't have any data which can be passed to event handler. |
+
+### Example
 
 ```objc
-search.on(@"$.search.start", ^{
+self.search.on(@"$.search.start", ^(CENEmittedEvent *event) {
     NSLog(@"Search started!");
 });
 ```

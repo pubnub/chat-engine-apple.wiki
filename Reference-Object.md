@@ -1,68 +1,123 @@
-Base class for all [ChatEngine](reference-chatengine) objects which provide support for [plugins](concepts-plugins) and forward events to [ChatEngine](reference-chatengine).
+# CENObject
 
-### Subclass  
+Generic [CENChatEngine](reference-chatengine) class which provide ability to use event emitter and
+plugins functionality on it's subclasses like: [CENChat](reference-chat), 
+[CENUser](reference-user), [CENMe](reference-me) and [CENSearch](reference-search).
+All emitted events forwarded to [CENChatEngine](reference-chatengine).
 
-* [Emitter](reference-emitter)  
+## Subclass  
 
-### Methods
+* [CENEventEmitter](reference-emitter)  
 
-<a id="off"/>
 
-[`@property CENObject * (^off)(NSString *event, id handlerBlock)`](#off)  
-Inherited from: [Emitter.off](reference-emitter#off)  
-Stop a handler block from listening to an event.  
+## Methods
 
-<a id="offany"/>
+<a id="extension"/>
 
-[`@property CENObject * (^offAny)(id handlerBlock)`](#offany)  
-Inherited from: [Emitter.offAny](reference-emitter#offany)  
-Stop a handler block from listen to any events.   
-
-<a id="on"/>
-
-[`@property CENObject * (^on)(NSString *event, id handlerBlock)`](#on)  
-Inherited from: [Emitter.on](reference-emitter#on)  
-Listen for a specific event and fire a handler block when it's emitted. Supports wildcard matching.  
-
-<a id="onany"/>
-
-[`@property CENObject * (^onAny)(id handlerBlock)`](#onany)  
-Inherited from: [Emitter.onAny](reference-emitter#onany)  
-Listen for any event on this object and fire a handler block when it's emitted.  
-
-<a id="once"/>
-
-[`@property CENObject * (^once)(NSString *event, id handlerBlock)`](#once)  
-Inherited from: [Emitter.once](reference-emitter#once)  
-Listen for an event and only fire the handler block a single time.  
-
-<a id="removeall"/>
-
-[`@property CENObject * (^removeAll)(NSString *event)`](#removeall)  
-Inherited from: [Emitter.removeAll](reference-emitter#removeall)  
-Stop all handler blocks from listening to an event.  
- 
-<a id="plugin"/>
-
-[`@property CENPluginsBuilderInterface * (^plugin)(id plugin)`](#plugin)  
-Tutorials: [Plugins](concepts-plugins)  
-Binds a plugin to this object.  
-
-#### PARAMETERS
-
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `plugin` | id       | The plugin class or identifier. |
- 
-<br/><a id="extension"/>
-
-[`@property CENObject * (^extension)(id plugin, void(^block)(id extension))`](#extension)  
+[`extension(id plugin)`](#extension)  
 Tutorials: [Plugins](concepts-plugins#plugin-extension)  
-Binds a plugin to this object.  
+Access receiver's interface extensions.
 
-#### PARAMETERS
+### Parameters:
 
-| Name      | Type     | Description |
-|:---------:|:--------:| ----------- |
-| `plugin` | id       | The plugin class or identifier. |
-| `block` | ^(id extension) | Reference on extension execution context block. Block pass one argument - reference on extension instance which can be used. |
+| Name      | Type | Attributes | Description |
+|:---------:|:----:|:----------:| ----------- |
+| `plugin`  |  id  |  Required  | [CEPPlugin](referemce-plugin) subclass class or plugin's unique identifier retrieved. |
+
+### Returns:
+
+Extension instance which can be used or `nil` if there is no extension for specified class or 
+`identifier`.
+
+
+<br/><br/><a id="off"/>
+
+[`off(NSString *event, CENEventHandlerBlock handler)`](#off)  
+Inherited From: [CENEventEmitter.off](reference-emitter#off)  
+Unsubscribe from particular or multiple (wildcard) `events` by removing `handler` from listeners 
+list.  
+
+
+<br/><br/><a id="offany"/>
+
+[`offAny(CENEventHandlerBlock handler)`](#offany)  
+Inherited from: [CENEventEmitter.offAny](reference-emitter#offany)  
+Unsubscribe from any events emitted by receiver by removing `handler` from listeners list.  
+
+
+<br/><br/><a id="on"/>
+
+[`on(NSString *event, CENEventHandlerBlock handler)`](#on)  
+Inherited From: [CENEventEmitter.on](reference-emitter#on)  
+Subscribe on particular or multiple (wildcard) `events` which will be emitted by receiver and handle
+it with provided event handler.  
+
+
+<br/><br/><a id="onany"/>
+
+[`onAny(CENEventHandlerBlock handler)`](#onany)  
+Inherited From: [CENEventEmitter.onAny](reference-emitter#onany)  
+Subscribe on any events which will be emitted by receiver and handle them with provided event 
+handler.  
+
+
+<br/><br/><a id="once"/>
+
+[`once(NSString *event, CENEventHandlerBlock handler)`](#once)  
+Inherited From: [CENEventEmitter.once](reference-emitter#once)  
+Subscribe on particular or multiple (wildcard) `events` which will be emitted by receiver and 
+handle it once with provided event handler.  
+
+
+<br/><br/><a id="plugin-exists"/>
+
+[`plugin(id).exists()`](#plugin-exists)  
+Tutorial: [Plugins](concepts-plugins)  
+Check whether plugin / proto plugin exists using specified parameters.  
+
+### Parameters
+
+| Name            | Type               | Attributes | Description |
+|:---------------:|:------------------:|:----------:| ----------- |
+| `plugin`        | Class / NSString * |  Required  | [CEPPlugin](referemce-plugin) subclass class or plugin's unique identifier retrieved. |  
+
+### Returns:
+
+Whether plugin / proto plugin exists or not.
+
+
+<br/><br/><a id="plugin-remove"/>
+
+[`plugin(id).remove()`](#plugin-remove)  
+Tutorial: [Plugins](concepts-plugins)  
+Remove plugin using specified parameters.  
+
+### Parameters
+
+| Name            | Type               | Attributes | Description |
+|:---------------:|:------------------:|:----------:| ----------- |
+| `plugin`        | Class / NSString * |  Required  | [CEPPlugin](referemce-plugin) subclass class or plugin's unique identifier retrieved. |  
+
+
+<br/><br/><a id="plugin-store"/>
+
+[`plugin(id).identifier(NSString *).configuration(NSDictionary *).store()`](#plugin-store)  
+Tutorial: [Plugins](concepts-plugins)  
+Create plugin / proto plugin using specified parameters.  
+
+### Parameters
+
+| Name            | Type           | Attributes | Default               | Description |
+|:---------------:|:--------------:|:----------:|:---------------------:| ----------- |
+| `plugin`        | id             |  Required  |                       | [CEPPlugin](referemce-plugin) subclass class or plugin's unique identifier retrieved. | 
+| `identifier`    | NSString *     |            | `Plugin's identifier` | Plugin identifier under which initialized plugin will be stored and can be retrieved. | 
+| `configuration` | NSDictionary * |            | `@{}`                 | Dictionary with configuration for plugin. | 
+
+**Note:** Builder parameters can be specified in different variations depending from needs.
+
+
+<br/><br/><a id="removeall"/>
+
+[`removeAll(NSString *event)`](#removeall)  
+Inherited from: [CENEventEmitter.removeAll](reference-emitter#removeall)  
+Unsubscribe all `event` or multiple (wildcard) `events` handlers.  

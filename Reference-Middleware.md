@@ -1,97 +1,105 @@
 # CEPMiddleware
 
-Middleware is part of plugin package which provide data modification ability.  
-With middleware it is possible to pre-process and modify payload which has been emitted by user or received from another chat users.
+[CENChatEngine](reference-chatengine) objects events processing middleware base class.  
+Plugins which provide middleware support should bundle classes which is subclass of this base class.
 
-Only developer category on this class provide functionality. These methods should be used by plugin developer to provide client with required information about how it should be used.
+Plugin developers should import class category (`<CENChatEngine/CEPMiddleware+Developer.h>`) which 
+provide interface with explanation about how middleware should be written.  
 
-### Properties
+
+## Properties
 
 <a id="configuration"/>
 
 [`@property NSDictionary *configuration`](#configuration)  
-Dictionary which is passed during plugin registration and may contain middleware configuration information.   
+`NSDictionary` which is passed during plugin registration and contain extension required 
+configuration information.
 
-<br/><a id="events"/>
+
+<br/><br/><a id="events"/>
 
 [`@property NSArray<NSString *> *events`](#events)  
-Class level property which should provide list of events for which middleware should be triggered.  
+`NSArray` of event names for which middleware should be used.  
+List may consist from exact event names or use paths with wildcard (*) or handle all events by 
+passing only '*' in returned list.
 
-##### EXAMPLE
 
-Following example allow to handle any events which is go through configured [location](#location):  
-```objc
-+ (NSArray<NSString *> *)events {
-    return @[@"*"];
-}
-```
-
-Following example allow to handle group of events which is go through configured [location](#location):  
-```objc
-+ (NSArray<NSString *> *)events {
-    return @[@"detector.*"];
-}
-```
-
-Middleware with such configuration will be triggered for events like: `detector.online`, `detector.alarm` and others.
-
-Also it is possible to specify concrete event names for which middleware should trigger.
-
-<br/><a id="location"/>
-
-[`@property NSString *location`](#identifier)  
-Class level property which define middleware mounting location.   
-Available locations described [here](reference-middleware-locations).  
-
-##### EXAMPLE
-
-Example below instruct plugins system what middleware should be mounted at events which goes through [on](reference-middleware-locations#location-on) location:  
-```objc
-+ (NSString *)location {
-    return CEPMiddlewareLocation.on;
-}
-```
-
-<br/><a id="identifier"/>
+<br/><br/><a id="identifier"/>
 
 [`@property NSString *identifier`](#identifier)  
 Unique identifier of plugin which instantiated this middleware.  
 
-### Methods
 
-<a id="runforevent/>
+<br/><br/><a id="object"/>
 
-[`- (void)runForEvent:(NSString *)event withData:(NSMutableDictionary *)data completion:(void(^)(BOOL rejected))block`](#runforevent)  
-Middleware trigger method. This method called each time when plugins system identify this middleware as the one which should handle event. 
-Middleware should use this opportunity to modify provided `data` payload as it required (by plugin logic). Data in `data` object described by [event data keys](reference-event-data).
+[`@property CENObject *object`](#object)  
+[CENObject](reference-object) subclass instance for which middleware has been associated.
 
-**WARNING:** Middleware shouldn't remove any keys added which is already part of provided payload.  
 
-#### PARAMETERS
+<br/><br/><a id="location"/>
 
-| Name       | Type         | Description        |
-|:----------:|:------------:| ------------------ |  
-| `event` | NSString | One of events to which middleware has been registered by providing corresponding information with class [property](#events). |   
-|  `data`  | NSMutableDictionary | Reference on object which has been processed.  |   
-|  `block`  | ^(BOOL rejected) | Reference on block which should be called by middleware at the end of data processing. Additionally possible to pass whether middleware doesn't want to handle payload and pass `YES` into called block.  |   
+[`@property NSString *location`](#location)  
+Middleware installation location.   
+Middleware will be called each time when data will pass through specified location. Available 
+locations (each is field inside of `CEPMiddlewareLocation` _typedef struct_):
+* `emit` - location which is triggered when [CENChatEngine](reference-chatengine) is about to send 
+  any name of emitted event data to [PubNub](https://pubnub.com) real-time network,
+* `on` - location which is triggered when [CENChatEngine](reference-chatengine) receive any data 
+  from [PubNub](https://pubnub.com) real-time network.
+  
 
-<br/><a id="oncreate"/>
+## Methods
+
+<a id="oncreate"/>
 
 [`- (void)onCreate`](#oncreate)  
-Middleware initialization completion handler. This method will be called by ChatEngine plugins system when right after middleware has been registered.    
+Handle middleware instantiation and registration completion for specific [object](#object).  
 
-#### EXAMPLE
+### Example
 
-Bellow is code from [markdown](plugins-markdown) plugin initialization completion block:  
+Bellow is code from [markdown](plugins-markdown-support) plugin initialization completion block:  
 ```objc
 - (void)onCreate {
     
-    NSDictionary *configuration = self.configuration[CENMarkdownConfiguration.parserConfiguration] ?: @{};
-    self.parser = [CENMarkdownParser parserWithConfiguration:configuration];
-}
+    NSDictionary *configuration = self.configuration[CENMarkdownConfiguration.parserConfiguration];
+    void(^parser)(NSString *, void(^)(id)) = self.configuration[CENMarkdownConfiguration.parser];
+    
+    if (!parser) {
+        self.parser = [CENMarkdownParser parserWithConfiguration:(configuration ?: @{})];
+    }
 ```
 
-<br/><a id="ondestruct"/>
+<br/><br/><a id="ondestruct"/>
 
 [`- (void)onDestruct`](#ondestruct)  
-Middleware removal handler. This method will be called by ChatEngine plugins system right before middleware will be unregistered.    
+Handle middleware destruction and unregister from specific [object](#object).  
+
+
+<br/><br/><a id="replaceevents/>
+
+[`+ (void)replaceEventsWith:(NSArray<NSString *> *)events`](#replaceevents)  
+Replace pre-defined by `events` class property list of events on which middleware should be used.  
+This method is useful for cases, when plugin allow to configure list of events on which it should 
+trigger middleware.
+
+### Parameters:
+
+| Name     | Type                  | Description |
+|:--------:|:---------------------:| ----------- |  
+| `events` | NSArray<NSString *> * | `NSArray` of event names for which middleware should be used. |   
+
+
+<br/><br/><a id="runforevent/>
+
+[`- (void)runForEvent:(NSString *)event withData:(NSMutableDictionary *)data completion:(void(^)(BOOL rejected))block`](#runforevent)
+Run middleware's code which will update \c data as it required by it's logic.  
+When multiple middleware(s) process same event, `data` is output of previous middleware and after 
+processing/update will be sent to next one.
+
+### Parameters:
+
+| Name    | Type                  | Description |
+|:-------:|:---------------------:| ----------- |  
+| `event` | NSString *            | Name of event for which middleware should adjust `data` content. |   
+| `data`  | NSMutableDictionary * | `NSMutableDictionary` which contain information about event and result of previous middleware execution. |   
+| `block` | ^(BOOL rejected)      | Payload processing completion block /closure which pass information on whether middleware rejected received (causes further processing termination) data or not.  |   
