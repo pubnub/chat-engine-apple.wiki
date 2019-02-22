@@ -21,7 +21,7 @@ Every Chats is created under a sub namespace dependent on the context and permis
 
 [`globalChannel`](#globalchannel)
 
-This is the channel for [ChatEngine.global](reference-chatengine#global). All 
+This is the channel for [ChatEngine.global](reference-chatengine#chat-global). All 
 [User](reference-user)s have read and write access to this channel.  
 ```objc
 NSLog(@"Global chat channel: '%@'", self.client.global.channel);

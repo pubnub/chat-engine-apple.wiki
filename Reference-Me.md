@@ -38,7 +38,7 @@ be observed by anyone.
 [`@property NSDictionary *state`](#state)  
 Inherited From: [CENUser.state](reference-user#state)  
 `NSDictionary` which represent user's state bound to 
-[CENChatEngine.global](reference-chatengine#global) chat.  
+[CENChatEngine.global](reference-chatengine#chat-global) chat.  
 See [CENMe.update](reference-me#update) for how to assign state values.
 
 
@@ -263,7 +263,7 @@ self.client.me.removeAll(@"$.error.*");
 <br/><br/><a id="update"/>
 
 [`update(NSDictionary *state)`](#update)  
-Update [local user](reference-me) state in a [CENChatEngine.global](reference-chatengine#global) chat.  
+Update [local user](reference-me) state in a [CENChatEngine.global](reference-chatengine#chat-global) chat.  
 All other [users](reference-user) will be notified of this change via 
 [$.state](reference-chat#event-state). 
 Retrieve state at any time with [CENUser.state](reference-user#state).

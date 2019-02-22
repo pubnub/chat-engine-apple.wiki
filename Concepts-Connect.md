@@ -22,7 +22,7 @@ self.client.once(@"$.ready", ^(CENEmittedEvent *event) {
 ```
 
 When the user connects to ChatEngine, it joins a global chat accessed via 
-[CENChatEngine.global](reference-chatengine#global). The user also automatically joins its own 
+[CENChatEngine.global](reference-chatengine#chat-global). The user also automatically joins its own 
 direct chat called [CENMe.direct](reference-me#direct) and feed chat called 
 [CENMe.feed](reference-me#feed).   
 Refer to [Channel Topology](advanced-concepts-pubnub-channel-topology).

@@ -885,7 +885,7 @@ chat.on(@"$.online.join", ^(CENEmittedEvent *event) {
 
 [`$.state`](#event-state)  
 Notify locally what remote [user](reference-user) did change his state.  
-Only [global](reference-chatengine#global) able to emit this kind of event.
+Only [global](reference-chatengine#chat-global) able to emit this kind of event.
 
 ### Properties:
 

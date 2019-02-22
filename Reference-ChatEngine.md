@@ -162,7 +162,7 @@ Connect [local user](reference-me) to real-time service using specified paramete
 | Name      | Type           | Attributes | Default         | Description |
 |:---------:|:--------------:|:----------:|:---------------:| ----------- |  
 | `uuid`    | NSString *     |  Required  |                 | Unique alphanumeric identifier for [local user](reference-me). It can be a device id, username, user id, email, etc. |  
-| `state`   | NSDictionary * |            | `@{}`           | Object with [local user](reference-me) state which will be publicly available from [CENChatEngine.global](reference-chatengine#global) chat.<br/>This object is sent to all other clients on the network, so no passwords! |  
+| `state`   | NSDictionary * |            | `@{}`           | Object with [local user](reference-me) state which will be publicly available from [CENChatEngine.global](reference-chatengine#chat-global) chat.<br/>This object is sent to all other clients on the network, so no passwords! |  
 | `authKey` | NSString *     |            | `[NSUUID UUID]` | User authentication secret key. Will be sent to authentication backend for validation. This is usually an access token. See \b {Authentication authentication} for more. See [Security](concepts-security) for more. |  
 
 **Note:** Builder parameters can be specified in different variations depending from needs.
@@ -553,7 +553,7 @@ Create new [user](reference-user) using specified parameters.
 | Name    | Type           | Attributes | Default | Description |
 |:-------:|:--------------:|:----------:|:-------:| ----------- |  
 | `uuid`  | NSString *     |  Required  |         | Unique alphanumeric identifier for this [user](reference-user). It can be a device id, username, user id, email, etc. |  
-| `state` | NSDictionary * |            | `@{}`   | `NSDictionary` with `user`'s information synchronized between all clients of [CENChatEngine.global](reference-chatengine#global) chat. |  
+| `state` | NSDictionary * |            | `@{}`   | `NSDictionary` with `user`'s information synchronized between all clients of [CENChatEngine.global](reference-chatengine#chat-global) chat. |  
 
 **Note:** Builder parameters can be specified in different variations depending from needs.
 

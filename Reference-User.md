@@ -31,7 +31,7 @@ be observed by anyone.
 
 [`@property NSDictionary *state`](#state)  
 `NSDictionary` which represent user's state bound to 
-[CENChatEngine.global](reference-chatengine#global) chat.  
+[CENChatEngine.global](reference-chatengine#chat-global) chat.  
 See [CENMe.update](reference-me#update) for how to assign state values.
 
 
