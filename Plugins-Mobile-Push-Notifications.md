@@ -160,3 +160,56 @@ Disable all push notifications for [local user](reference-me).
     }];
 }];
 ```
+
+
+<br/><br/><a id="marknotificationasseen">
+
+[`+ (void)markAsSeen:(NSNotification *)notification forUser:(CENMe *)user withCompletion:(nullable CENPushNotificationCallback)block`](#marknotificationasseen)
+Try to hide notification from notification centers on another [local user](reference-me) devices.
+
+### Parameters:
+
+| Name           | Type                        | Attributes | Description |
+|:--------------:|:---------------------------:|:----------:| ----------- |  
+| `notification` | NSNotification *            |  Required  | Received remote notification which should be hidden. |  
+| `user`         | [CENMe](reference-me) *     |  Required  | [Local user](reference-me) for which `notification` should be hidden on another devices. |
+| `block`        | CENPushNotificationCallback |            | Block / closure which will be called at the end of process and pass error (if any). |
+
+### Example    
+
+```objc
+[CENPushNotificationsPlugin markAsSeen:pushNotification forUser:self.client.me
+                        withCompletion:^(NSError *error) {
+                        
+        if (error) {
+            NSLog(@"Request did fail with error: %@", error);
+        }
+    }];
+}];
+```
+
+
+<br/><br/><a id="markallnotificationsasseen">
+
+[`+ (void)markAllAsSeenForUser:(CENMe *)user withCompletion:(nullable CENPushNotificationCallback)block`](#markallnotificationsasseen)
+Try to hide notification from notification centers on another [local user](reference-me) devices.
+
+### Parameters:
+
+| Name    | Type                        | Attributes | Description |
+|:-------:|:---------------------------:|:----------:| ----------- |    
+| `user`  | [CENMe](reference-me) *     |  Required  | [Local user](reference-me) for which `notification` should be hidden on another devices. |
+| `block` | CENPushNotificationCallback |            | Block / closure which will be called at the end of process and pass error (if any). |
+
+### Example    
+
+```objc
+[CENPushNotificationsPlugin markAllAsSeenForUser:self.client.me
+                                  withCompletion:^(NSError *error) {
+                                  
+        if (error) {
+            NSLog(@"Request did fail with error: %@", error);
+        }
+    }];
+}];
+```
